@@ -44,6 +44,8 @@ class BrowserTest extends \Tests\BrowserTestCase
             Livewire::component('first-scroll-page', FirstScrollPage::class);
             Livewire::component('first-scroll-page-with-filament-replace-state-wrapper', FirstScrollPageWithFilamentReplaceStateWrapper::class);
             Livewire::component('second-scroll-page', SecondScrollPage::class);
+            Livewire::component('first-standards-mode-scroll-page', FirstStandardsModeScrollPage::class);
+            Livewire::component('second-standards-mode-scroll-page', SecondStandardsModeScrollPage::class);
             Livewire::component('first-click-handler-page', FirstClickHandlerPage::class);
             Livewire::component('second-click-handler-page', SecondClickHandlerPage::class);
             Livewire::component('parent-component', ParentComponent::class);
@@ -87,6 +89,8 @@ class BrowserTest extends \Tests\BrowserTestCase
             Route::get('/first-scroll', FirstScrollPage::class)->middleware('web');
             Route::get('/first-scroll-with-filament-replace-state-wrapper', FirstScrollPageWithFilamentReplaceStateWrapper::class)->middleware('web');
             Route::get('/second-scroll', SecondScrollPage::class)->middleware('web');
+            Route::get('/first-standards-mode-scroll', FirstStandardsModeScrollPage::class)->middleware('web');
+            Route::get('/second-standards-mode-scroll', SecondStandardsModeScrollPage::class)->middleware('web');
             Route::get('/first-click-handler', FirstClickHandlerPage::class)->middleware('web');
             Route::get('/second-click-handler', SecondClickHandlerPage::class)->middleware('web');
             Route::get('/second-remote-asset', SecondRemoteAsset::class)->middleware('web');
@@ -975,6 +979,53 @@ class BrowserTest extends \Tests\BrowserTestCase
                 ->waitForNavigate()->back()
                 ->waitForText('On first')
                 ->assertInViewPort('@first-target')
+            ;
+        });
+    }
+
+    /**
+     * With a doctype the window scrolls `<html>` (`document.scrollingElement`), and
+     * `document.body.scrollTop` stays 0 however far the page is scrolled.
+     */
+    public function test_navigate_back_restores_window_scroll_in_standards_mode()
+    {
+        $this->browse(function (Browser $browser) {
+            $browser
+                ->visit('/first-standards-mode-scroll')
+                ->assertScript('document.compatMode', 'CSS1Compat')
+                // Without this the browser restores the window itself whenever the
+                // page is swapped back in before it gets to it, which hides the bug...
+                ->script(['history.scrollRestoration = \'manual\'', 'window.scrollTo(0, 500)']);
+
+            $browser
+                ->assertScript('window.scrollY', 500)
+
+                ->waitForNavigate()->click('@link.to.second')
+                ->waitForText('On second')
+                ->assertScript('window.scrollY', 0)
+
+                ->waitForNavigate()->back()
+                ->waitForText('On first')
+                ->pause(100)
+                ->assertScript('window.scrollY', 500)
+            ;
+        });
+    }
+
+    public function test_navigate_link_scrolls_window_to_top_in_standards_mode()
+    {
+        $this->browse(function (Browser $browser) {
+            $browser
+                ->visit('/second-standards-mode-scroll')
+                ->waitForNavigate()->click('@link.to.first')
+                ->waitForText('On first')
+                ->script('window.scrollTo(0, 500)');
+
+            $browser
+                ->waitForNavigate()->click('@link.to.first.again')
+                ->waitForText('On first again')
+                ->pause(100)
+                ->assertScript('window.scrollY', 0)
             ;
         });
     }
@@ -2430,6 +2481,49 @@ class SecondClickHandlerPage extends Component
             <div>On second</div>
 
             <script>window.foo_seen_on_second_page = window.foo;</script>
+        </div>
+        HTML;
+    }
+}
+
+#[Layout('test-views::standards-mode-layout')]
+class FirstStandardsModeScrollPage extends Component
+{
+    public $again = false;
+
+    public function mount()
+    {
+        $this->again = request()->has('again');
+    }
+
+    public function render()
+    {
+        return <<<'HTML'
+        <div>
+            <div style="position: fixed; top: 0; right: 0;">
+                <div>{{ $again ? 'On first again' : 'On first' }}</div>
+
+                <a href="/second-standards-mode-scroll" wire:navigate dusk="link.to.second">Go to second page</a>
+
+                <a href="/first-standards-mode-scroll?again" wire:navigate dusk="link.to.first.again">Go to first page again</a>
+            </div>
+
+            <div style="height: 300vh;">spacer</div>
+        </div>
+        HTML;
+    }
+}
+
+#[Layout('test-views::standards-mode-layout')]
+class SecondStandardsModeScrollPage extends Component
+{
+    public function render()
+    {
+        return <<<'HTML'
+        <div>
+            <div>On second</div>
+
+            <a href="/first-standards-mode-scroll" wire:navigate dusk="link.to.first">Go to first page</a>
         </div>
         HTML;
     }
