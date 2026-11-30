@@ -124,15 +124,17 @@ export default function (Alpine) {
 
             restoreScroll && storeScrollInformationInHtmlBeforeNavigatingAway()
 
-            cleanupAlpineElementsOnThePageThatArentInsideAPersistedElement()
-
-            // Only update the current page's history state if we're pushing to history.
-            // For popstate-triggered navigations (shouldPushToHistoryState = false),
-            // the history state has already changed and we shouldn't overwrite it.
-            shouldPushToHistoryState && updateCurrentPageHtmlInHistoryStateForLaterBackButtonClicks()
-
             preventAlpineFromPickingUpDomChanges(Alpine, andAfterAllThis => {
                 transitionPageSwap(html, () => {
+                    // Tear Alpine down only now, so a view transition captures the
+                    // outgoing page as the user last saw it...
+                    cleanupAlpineElementsOnThePageThatArentInsideAPersistedElement()
+
+                    // Only update the current page's history state if we're pushing to history.
+                    // For popstate-triggered navigations (shouldPushToHistoryState = false),
+                    // the history state has already changed and we shouldn't overwrite it.
+                    shouldPushToHistoryState && updateCurrentPageHtmlInHistoryStateForLaterBackButtonClicks()
+
                     enablePersist && storePersistantElementsForLater(persistedEl => {
                         packUpPersistedTeleports(persistedEl)
                         packUpPersistedPopovers(persistedEl)
@@ -229,15 +231,17 @@ export default function (Alpine) {
                 onSwap: (callback) => swapCallbacks.push(callback)
             })
 
-            cleanupAlpineElementsOnThePageThatArentInsideAPersistedElement()
-
-            // Update the snapshot (not the history state, as the history state has
-            // already changed to the new page due to the popstate event).
-            // This ensures the current HTML has the latest snapshot.
-            updateCurrentPageHtmlInSnapshotCacheForLaterBackButtonClicks(currentPageKey, currentPageUrl)
-
             preventAlpineFromPickingUpDomChanges(Alpine, andAfterAllThis => {
                 transitionPageSwap(html, () => {
+                    // Tear Alpine down only now, so a view transition captures the
+                    // outgoing page as the user last saw it...
+                    cleanupAlpineElementsOnThePageThatArentInsideAPersistedElement()
+
+                    // Update the snapshot (not the history state, as the history state has
+                    // already changed to the new page due to the popstate event).
+                    // This ensures the current HTML has the latest snapshot.
+                    updateCurrentPageHtmlInSnapshotCacheForLaterBackButtonClicks(currentPageKey, currentPageUrl)
+
                     enablePersist && storePersistantElementsForLater(persistedEl => {
                         packUpPersistedTeleports(persistedEl)
                         packUpPersistedPopovers(persistedEl)

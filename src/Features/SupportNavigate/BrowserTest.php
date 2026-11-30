@@ -551,6 +551,27 @@ class BrowserTest extends \Tests\BrowserTestCase
         });
     }
 
+    public function test_alpine_is_not_torn_down_before_the_view_transition_captures_the_outgoing_page()
+    {
+        $this->browse(function (Browser $browser) {
+            $browser
+                ->visit('/first-transition')
+                ->tap(fn ($b) => $b->script("
+                    window.__boundClassWhenTransitionStarted = [];
+                    let orig = document.startViewTransition.bind(document);
+                    document.startViewTransition = function() {
+                        window.__boundClassWhenTransitionStarted.push(document.querySelector('[data-bound]').classList.contains('bound'));
+                        return orig.apply(document, arguments);
+                    };
+                "))
+                ->waitForNavigate()->click('@link.opt-in')
+                ->assertSee('On opted-in transition page')
+                ->waitForNavigate()->back()
+                ->assertSee('On first transition page')
+                ->assertScript('window.__boundClassWhenTransitionStarted', [true, true]);
+        });
+    }
+
     public function test_named_elements_visibly_transition_between_pages()
     {
         $this->browse(function (Browser $browser) {
@@ -1915,6 +1936,8 @@ class FirstTransitionPage extends Component
 
             <a href="/second-transition" wire:navigate dusk="link.plain">Plain link</a>
             <a href="/second-transition-opt-in" wire:navigate dusk="link.opt-in">Opt-in page</a>
+
+            <div x-data :class="'bound'" data-bound></div>
         </div>
         HTML;
     }
@@ -1941,6 +1964,8 @@ class SecondTransitionOptInPage extends Component
         return <<<'HTML'
         <div wire:transition.navigate>
             <div>On opted-in transition page</div>
+
+            <div x-data :class="'bound'" data-bound></div>
         </div>
         HTML;
     }
