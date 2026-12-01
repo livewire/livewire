@@ -618,12 +618,22 @@ class UnitTest extends \LegacyTests\Unit\TestCase
 
     function test_testing_does_not_create_dynamic_properties_on_test_response()
     {
-        $this->withoutDeprecationHandling();
+        $previousHandler = set_error_handler(function ($level, $message, $file, $line) use (&$previousHandler) {
+            if ($level === E_DEPRECATED && str_contains($message, 'Creation of dynamic property')) {
+                throw new \ErrorException($message, 0, $level, $file, $line);
+            }
 
-        Livewire::test(HasMountArguments::class, ['name' => 'foo'])
-            ->assertSee('foo')
-            ->set('name', 'bar')
-            ->assertSee('bar');
+            return $previousHandler ? $previousHandler($level, $message, $file, $line) : false;
+        });
+
+        try {
+            Livewire::test(HasMountArguments::class, ['name' => 'foo'])
+                ->assertSee('foo')
+                ->set('name', 'bar')
+                ->assertSee('bar');
+        } finally {
+            restore_error_handler();
+        }
     }
 }
 
