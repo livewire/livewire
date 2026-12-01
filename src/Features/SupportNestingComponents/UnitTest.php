@@ -155,7 +155,7 @@ class UnitTest extends \Tests\TestCase
                 'components' => collect($snapshots)->map(fn ($snapshot) => [
                     'snapshot' => json_encode($snapshot),
                     'updates' => [],
-                    'calls' => [['method' => '$refresh', 'params' => [], 'metadata' => []]],
+                    'calls' => [],
                 ])->all(),
             ]);
     }
