@@ -462,11 +462,13 @@ function sendMessages() {
                                 && snapshot.checksum !== message.component.snapshot.checksum
 
                             if (stale) {
-                                effects = { ...effects, html: null, scripts: null, childScriptModules: null }
+                                effects = { ...effects, html: null }
 
                                 if (message.hasActionForComponent()) {
                                     effects.islandFragments = null
                                     effects.slotFragments = null
+                                    effects.scripts = null
+                                    effects.childScriptModules = null
                                 }
                             }
 
