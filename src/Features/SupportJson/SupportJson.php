@@ -3,7 +3,6 @@
 namespace Livewire\Features\SupportJson;
 
 use function Livewire\on;
-use function Livewire\store;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -17,8 +16,14 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class SupportJson extends ComponentHook
 {
+    protected static array $exceptionForMethod = [];
+
     public static function provide()
     {
+        on('flush-state', function () {
+            static::$exceptionForMethod = [];
+        });
+
         on('call', function ($component, $method, $params, $context, $returnEarly, $metadata, $index) {
             if (! static::isJsonMethod($component, $method)) return;
 
@@ -34,7 +39,7 @@ class SupportJson extends ComponentHook
 
             if (! $authorized) {
                 $status = static::getStatusCode(
-                    store($component)->find('exceptionForJsonMethod', $method, new AuthorizationException)
+                    static::$exceptionForMethod[$method] ?? new AuthorizationException
                 );
 
                 $existingMeta = $context->effects['returnsMeta'] ?? [];
@@ -66,6 +71,11 @@ class SupportJson extends ComponentHook
                 $returnEarly(null);
             }
         });
+    }
+
+    public static function setExceptionForMethod($e, $method)
+    {
+        static::$exceptionForMethod[$method] = $e;
     }
 
     public static function isJsonMethod($component, $method)
