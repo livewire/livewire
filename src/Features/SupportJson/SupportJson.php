@@ -38,9 +38,11 @@ class SupportJson extends ComponentHook
             $component->skipRender();
 
             if (! $authorized) {
-                $status = static::getStatusCode(
-                    static::$exceptionForMethod[$method] ?? new AuthorizationException
-                );
+                $exception = static::$exceptionForMethod[$method] ?? new AuthorizationException;
+
+                unset(static::$exceptionForMethod[$method]);
+
+                $status = static::getStatusCode($exception);
 
                 $existingMeta = $context->effects['returnsMeta'] ?? [];
                 $existingMeta[$index] = ['status' => $status];
