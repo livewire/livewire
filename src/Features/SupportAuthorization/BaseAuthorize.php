@@ -37,14 +37,11 @@ class BaseAuthorize extends LivewireAttribute
                 $shouldPropagate = false;
             };
 
-            // Indicates the caller is SupportJson which doesnt need exception()
-            if (! $returnEarly && $this->isJsonMethod()) {
-                SupportJson::setExceptionForMethod($e, $this->getName());
-
-                return false;
-            }
-
             trigger('exception', $this->component, $e, $stopPropagation);
+
+            if (! $shouldPropagate && $this->isJsonMethod()) {
+                SupportJson::setExceptionForMethod($e, $this->getName());
+            }
 
             $shouldPropagate && throw $e;
         }

@@ -1022,29 +1022,6 @@ class UnitTest extends TestCase
         $this->assertStatusCode($component, 400);
     }
 
-    public function test_json_method_still_returns_json_response_without_stop_propagation_called()
-    {
-        Gate::policy(AuthorizationPost::class, AuthorizationPostPolicy::class);
-
-        $component = Livewire::actingAs(AuthorizationUser::find(2))
-            ->test(new class extends TestComponent {
-                public bool $called = false;
-
-                #[\Livewire\Attributes\Json]
-                #[Authorize('edit', 'post')]
-                public function editWithAuthorize(AuthorizationPost $post)
-                {
-                    $this->called = true;
-                }
-            });
-
-        $component->call('editWithAuthorize', post: 1)
-            ->assertSetStrict('called', false)
-            ->assertOk();
-
-        $this->assertStatusCode($component, 403);
-    }
-
     public function test_can_authorize_using_attribute_and_trait_method_at_the_same_time()
     {
         Gate::policy(AuthorizationPost::class, AuthorizationPostPolicy::class);
