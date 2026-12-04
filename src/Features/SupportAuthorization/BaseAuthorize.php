@@ -28,25 +28,25 @@ class BaseAuthorize extends LivewireAttribute
 
         $authorized = false;
 
-        // Normal method path
-        if (! $this->isJsonMethod() || $returnEarly) {
-            wrap($this->component)->tap(function () use ($parameters, &$authorized) {
+        // Json method path
+        if ($this->isJsonMethod()) {
+            try {
                 $authorized = $this->runAuthorization($parameters);
-            });
-
-            // When the component's exception() hook stops propagation, return early,
-            // the same as when $this->authorize() throws inside the method...
-            if (! $authorized && $returnEarly) $returnEarly();
+            } catch (\Throwable $e) {
+                SupportJson::setExceptionForMethod($e, $this->getName());
+            }
 
             return $authorized;
         }
 
-        // Json method path
-        try {
+        // Normal method path
+        wrap($this->component)->tap(function () use ($parameters, &$authorized) {
             $authorized = $this->runAuthorization($parameters);
-        } catch (\Throwable $e) {
-            SupportJson::setExceptionForMethod($e, $this->getName());
-        }
+        });
+
+        // When the component's exception() hook stops propagation, return early,
+        // the same as when $this->authorize() throws inside the method...
+        if (! $authorized && $returnEarly) $returnEarly();
 
         return $authorized;
     }
