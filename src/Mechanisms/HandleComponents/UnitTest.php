@@ -368,6 +368,132 @@ class UnitTest extends \Tests\TestCase
         $this->assertCount(1, $reported);
     }
 
+    public function test_update_to_unknown_property_returns_419_when_debug_is_disabled()
+    {
+        config()->set('app.debug', false);
+        config()->set('livewire.payload.max_nesting_depth', 10);
+
+        $component = Livewire::test(TestComponent::class);
+
+        $response = $this->withHeaders(['X-Livewire' => 'true'])
+            ->postJson(EndpointResolver::updatePath(), ['components' => [
+                [
+                    'snapshot' => json_encode($component->snapshot),
+                    'updates' => ['doesNotExist' => 'x'],
+                    'calls' => [],
+                ],
+            ]]);
+
+        $response->assertStatus(419);
+    }
+
+    public function test_property_not_found_exception_is_not_reported_when_debug_is_disabled()
+    {
+        config()->set('app.debug', false);
+
+        $reported = [];
+        app(ExceptionHandler::class)
+            ->reportable(function (PublicPropertyNotFoundException $e) use (&$reported) {
+                $reported[] = $e;
+
+                return false;
+            });
+
+        app(ExceptionHandler::class)->report(new PublicPropertyNotFoundException('doesNotExist', 'test-component'));
+
+        $this->assertEmpty($reported);
+    }
+
+    public function test_update_to_unknown_property_throws_property_not_found_when_debug_is_enabled()
+    {
+        config()->set('app.debug', true);
+        config()->set('livewire.payload.max_nesting_depth', 10);
+
+        $this->expectException(PublicPropertyNotFoundException::class);
+
+        Livewire::test(TestComponent::class)->set('doesNotExist', 'x');
+    }
+
+    public function test_property_not_found_exception_is_reported_when_debug_is_enabled()
+    {
+        config()->set('app.debug', true);
+
+        $reported = [];
+        app(ExceptionHandler::class)
+            ->reportable(function (PublicPropertyNotFoundException $e) use (&$reported) {
+                $reported[] = $e;
+
+                return false;
+            });
+
+        app(ExceptionHandler::class)->report(new PublicPropertyNotFoundException('doesNotExist', 'test-component'));
+
+        $this->assertCount(1, $reported);
+    }
+
+    public function test_update_to_over_deep_property_path_returns_419_when_debug_is_disabled()
+    {
+        config()->set('app.debug', false);
+        config()->set('livewire.payload.max_nesting_depth', 10);
+
+        $component = Livewire::test(TestComponent::class);
+
+        $response = $this->withHeaders(['X-Livewire' => 'true'])
+            ->postJson(EndpointResolver::updatePath(), ['components' => [
+                [
+                    'snapshot' => json_encode($component->snapshot),
+                    'updates' => ['data'.str_repeat('.a', 10) => 'x'],
+                    'calls' => [],
+                ],
+            ]]);
+
+        $response->assertStatus(419);
+    }
+
+    public function test_max_nesting_depth_exception_is_not_reported_when_debug_is_disabled()
+    {
+        config()->set('app.debug', false);
+
+        $reported = [];
+        app(ExceptionHandler::class)
+            ->reportable(function (MaxNestingDepthExceededException $e) use (&$reported) {
+                $reported[] = $e;
+
+                return false;
+            });
+
+        app(ExceptionHandler::class)->report(new MaxNestingDepthExceededException('data', 10));
+
+        $this->assertEmpty($reported);
+    }
+
+    public function test_update_to_over_deep_property_path_throws_max_nesting_depth_when_debug_is_enabled()
+    {
+        config()->set('app.debug', true);
+        config()->set('livewire.payload.max_nesting_depth', 10);
+
+        $this->expectException(MaxNestingDepthExceededException::class);
+
+        Livewire::test(TestComponent::class)->set('data'.str_repeat('.a', 10), 'x');
+    }
+
+    public function test_max_nesting_depth_exception_is_reported_when_debug_is_enabled()
+    {
+        config()->set('app.debug', true);
+
+        $reported = [];
+        app(ExceptionHandler::class)
+            ->reportable(function (MaxNestingDepthExceededException $e) use (&$reported) {
+                $reported[] = $e;
+
+                return false;
+            });
+
+        app(ExceptionHandler::class)->report(new MaxNestingDepthExceededException('data', 10));
+
+        $this->assertCount(1, $reported);
+    }
+
     public function test_shared_view_state_is_reverted_when_render_throws()
     {
         try {
@@ -414,63 +540,6 @@ class UnitTest extends \Tests\TestCase
         $this->assertNull(view()->shared('__livewire'));
     }
 
-    public function test_update_to_unknown_property_returns_419_on_production()
-    {
-        config()->set('app.debug', false);
-
-        $component = Livewire::test(TestComponent::class);
-
-        $response = $this->withHeaders(['X-Livewire' => 'true'])
-            ->postJson(EndpointResolver::updatePath(), ['components' => [
-                [
-                    'snapshot' => json_encode($component->snapshot),
-                    'updates' => ['doesNotExist' => 'x'],
-                    'calls' => [],
-                ],
-            ]]);
-
-        $response->assertStatus(419);
-    }
-
-    public function test_update_to_unknown_property_throws_property_not_found_on_debug_mode()
-    {
-        config()->set('app.debug', true);
-
-        $component = Livewire::test(TestComponent::class);
-
-        $this->expectException(PublicPropertyNotFoundException::class);
-
-        $component->set('doesNotExist', 'x');
-    }
-
-    public function test_update_to_over_deep_property_path_returns_419_on_production()
-    {
-        config()->set('app.debug', false);
-
-        $component = Livewire::test(TestComponent::class);
-
-        $response = $this->withHeaders(['X-Livewire' => 'true'])
-            ->postJson(EndpointResolver::updatePath(), ['components' => [
-                [
-                    'snapshot' => json_encode($component->snapshot),
-                    'updates' => ['count'.str_repeat('.a', 10) => 'x'],
-                    'calls' => [],
-                ],
-            ]]);
-
-        $response->assertStatus(419);
-    }
-
-    public function test_update_to_over_deep_property_path_throws_max_nesting_depth_on_debug_mode()
-    {
-        config()->set('app.debug', true);
-
-        $component = Livewire::test(TestComponent::class);
-
-        $this->expectException(MaxNestingDepthExceededException::class);
-
-        $component->set('count'.str_repeat('.a', 10), 'x');
-    }
 }
 
 class BasicComponent extends TestComponent
