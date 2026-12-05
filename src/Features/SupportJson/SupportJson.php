@@ -28,11 +28,7 @@ class SupportJson extends ComponentHook
 
             // This listener runs the method itself, before the regular "call" hooks
             // would authorize it, so run any authorization checks first...
-            $authorized = $component->getAttributes()
-                ->filter(fn ($i) => $i instanceof BaseAuthorize)
-                ->filter(fn ($i) => $i->getName() === $method)
-                ->filter(fn ($i) => $i->getLevel() === AttributeLevel::METHOD)
-                ->every(fn ($i) => $i->call($params));
+            $authorized = static::handleAuthorization($component, $method, $params);
 
             $component->skipRender();
 
@@ -82,9 +78,21 @@ class SupportJson extends ComponentHook
             ->isNotEmpty();
     }
 
-    public static function setExceptionForMethod($e, $method)
+    protected static function handleAuthorization($component, $method, $params)
     {
-        static::$exceptionForMethod[$method] = $e;
+        $authorized = false;
+
+        try {
+            $authorized = $component->getAttributes()
+                ->filter(fn ($i) => $i instanceof BaseAuthorize)
+                ->filter(fn ($i) => $i->getName() === $method)
+                ->filter(fn ($i) => $i->getLevel() === AttributeLevel::METHOD)
+                ->every(fn ($i) => $i->handleAuthorization($params));
+        } catch (\Throwable $e) {
+            static::$exceptionForMethod[$method] = $e;
+        }
+
+        return $authorized;
     }
 
     protected static function getStatusCode(\Throwable $e)
