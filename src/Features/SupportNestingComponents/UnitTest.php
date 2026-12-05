@@ -5,6 +5,7 @@ namespace Livewire\Features\SupportNestingComponents;
 use Livewire\Attributes\Lazy;
 use Livewire\Component;
 use Livewire\Features\SupportLazyLoading\SupportLazyLoading;
+use Livewire\Livewire;
 use Livewire\Mechanisms\HandleComponents\CorruptComponentPayloadException;
 use Livewire\Mechanisms\HandleRequests\EndpointResolver;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -263,6 +264,60 @@ class UnitTest extends \Tests\TestCase
         $component
             ->call('__lazyLoad', $matches[1])
             ->assertSee('Child: foo');
+    }
+
+    public function test_child_can_be_updated_alongside_the_parent_that_renders_it()
+    {
+        config()->set('app.debug', false);
+
+        [$parent, $children] = $this->mountParentWithChildren();
+
+        $this->updateTogether($parent, $children['foo'])->assertOk();
+    }
+
+    public function test_child_updated_alongside_a_parent_must_match_its_parent_and_key()
+    {
+        config()->set('app.debug', false);
+
+        [$parent, $children] = $this->mountParentWithChildren();
+        [$otherParent] = $this->mountParentWithChildren();
+
+        $parent['memo']['children']['bar'][1] = $children['foo']['memo']['id'];
+
+        $this->updateTogether($parent, $children['foo'])->assertStatus(419);
+
+        $otherParent['memo']['children']['foo'][1] = $children['foo']['memo']['id'];
+
+        $this->updateTogether($otherParent, $children['foo'])->assertStatus(419);
+    }
+
+    protected function mountParentWithChildren()
+    {
+        Livewire::component('child', ChildComponentForNestingStub::class);
+
+        $parent = Livewire::test(ParentComponentForNestingChildrenWithWireKeyStub::class, ['children' => ['foo', 'bar']]);
+
+        preg_match_all('/wire:snapshot="([^"]+)"/', $parent->html(), $matches);
+
+        $children = collect($matches[1])
+            ->map(fn ($raw) => json_decode(htmlspecialchars_decode($raw, ENT_QUOTES), true))
+            ->filter(fn ($snapshot) => $snapshot['memo']['name'] === 'child')
+            ->keyBy(fn ($snapshot) => $snapshot['data']['name'])
+            ->all();
+
+        return [$parent->snapshot, $children];
+    }
+
+    protected function updateTogether(...$snapshots)
+    {
+        return $this->withHeaders(['X-Livewire' => 'true'])
+            ->postJson(EndpointResolver::updatePath(), [
+                'components' => collect($snapshots)->map(fn ($snapshot) => [
+                    'snapshot' => json_encode($snapshot),
+                    'updates' => [],
+                    'calls' => [['method' => '$refresh', 'params' => [], 'metadata' => []]],
+                ])->all(),
+            ]);
     }
 }
 
