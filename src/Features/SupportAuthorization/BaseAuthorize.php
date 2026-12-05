@@ -24,7 +24,9 @@ class BaseAuthorize extends LivewireAttribute
     public function call(array $parameters, ?\Closure $returnEarly = null) : bool
     {
         // SupportJson already authorized this call before running the method...
-        if ($this->isJsonMethod() && $returnEarly) return true;
+        if ($returnEarly && SupportJson::isJsonMethod($this->component, $this->getName())){
+            return true;
+        }
 
         $authorized = false;
 
@@ -101,10 +103,5 @@ class BaseAuthorize extends LivewireAttribute
         }
 
         return [$this->normalizeGuessedAbilityName($this->getName()), $ability];
-    }
-
-    protected function isJsonMethod(): bool
-    {
-        return SupportJson::isJsonMethod($this->component, $this->getName());
     }
 }
