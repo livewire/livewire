@@ -15,29 +15,19 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class SupportJson extends ComponentHook
 {
-    protected static array $exceptionForMethod = [];
-
     public static function provide()
     {
-        on('flush-state', function () {
-            static::$exceptionForMethod = [];
-        });
-
         on('call', function ($component, $method, $params, $context, $returnEarly, $metadata, $index) {
             if (! static::isJsonMethod($component, $method)) return;
 
             // This listener runs the method itself, before the regular "call" hooks
             // would authorize it, so run any authorization checks first...
-            $authorized = static::handleAuthorization($component, $method, $params);
+            $authorizationException = static::handleAuthorization($component, $method, $params);
 
             $component->skipRender();
 
-            if (! $authorized) {
-                $exception = static::$exceptionForMethod[$method] ?? new AuthorizationException;
-
-                unset(static::$exceptionForMethod[$method]);
-
-                $status = static::getStatusCode($exception);
+            if ($authorizationException) {
+                $status = static::getStatusCode($authorizationException);
 
                 $existingMeta = $context->effects['returnsMeta'] ?? [];
                 $existingMeta[$index] = ['status' => $status];
@@ -80,19 +70,19 @@ class SupportJson extends ComponentHook
 
     protected static function handleAuthorization($component, $method, $params)
     {
-        $authorized = false;
+        $exception = null;
 
         try {
-            $authorized = $component->getAttributes()
+            $component->getAttributes()
                 ->filter(fn ($i) => $i instanceof BaseAuthorize)
                 ->filter(fn ($i) => $i->getName() === $method)
                 ->filter(fn ($i) => $i->getLevel() === AttributeLevel::METHOD)
                 ->every(fn ($i) => $i->handleAuthorization($params));
         } catch (\Throwable $e) {
-            static::$exceptionForMethod[$method] = $e;
+            $exception = $e;
         }
 
-        return $authorized;
+        return $exception;
     }
 
     protected static function getStatusCode(\Throwable $e)
