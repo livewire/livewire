@@ -62,7 +62,7 @@ class AuthorizeParameterBindingUnitTest extends TestCase
         Livewire::actingAs(ReproUser::find(1))
             ->test(ReproComponent::class)
             ->update(calls: [['method' => 'jsonDeleteOthersPost', 'params' => [], 'path' => '']])
-            ->assertForbidden();
+            ->assertOk();
 
         $this->assertSame([], ReproComponent::$touched);
     }

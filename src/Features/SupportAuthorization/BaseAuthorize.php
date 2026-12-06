@@ -5,6 +5,7 @@ namespace Livewire\Features\SupportAuthorization;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Arr;
 use Livewire\Features\SupportAttributes\Attribute as LivewireAttribute;
+use Livewire\Features\SupportJson\SupportJson;
 use Livewire\ImplicitlyBoundMethod;
 
 use function Illuminate\Support\enum_value;
@@ -22,37 +23,13 @@ class BaseAuthorize extends LivewireAttribute
 
     public function call(array $parameters, ?\Closure $returnEarly = null) : bool
     {
+        // SupportJson already handled the authorization before its method invoked...
+        if (SupportJson::isJsonMethod($this->component, $this->getName())) return true;
+
         $authorized = false;
 
         wrap($this->component)->tap(function () use ($parameters, &$authorized) {
-            // Authorize defined gate or class name
-            if (is_null($this->argument)) {
-                $this->authorize($this->ability);
-
-                $authorized = true;
-    
-                return;
-            }
-    
-            // Resolve method dependencies lazily, then reuse them for multi-argument authorization checks...
-            $methodDependencies = null;
-            $resolveMethodDependencies = function () use (&$methodDependencies, $parameters): array {
-                return $methodDependencies ??= ImplicitlyBoundMethod::resolveMethodDependencies(
-                    app(),
-                    [$this->component, $this->getName()],
-                    $parameters,
-                );
-            };
-    
-            // Resolve each argument (prioritize method parameters first, then component properties)
-            $resolved = [];
-            foreach (Arr::wrap($this->argument) as $arg) {
-                $resolved[] = $this->resolveArgument($arg, $resolveMethodDependencies);
-            }
-    
-            $this->authorize($this->ability, $resolved);
-
-            $authorized = true;
+            $authorized = $this->handleAuthorization($parameters);
         });
 
         // When the component's exception() hook stops propagation, return early,
@@ -60,6 +37,36 @@ class BaseAuthorize extends LivewireAttribute
         if (! $authorized && $returnEarly) $returnEarly();
 
         return $authorized;
+    }
+
+    public function handleAuthorization($parameters): bool
+    {
+        // Authorize defined gate or class name
+        if (is_null($this->argument)) {
+            $this->authorize($this->ability);
+
+            return true;
+        }
+
+        // Resolve method dependencies lazily, then reuse them for multi-argument authorization checks...
+        $methodDependencies = null;
+        $resolveMethodDependencies = function () use (&$methodDependencies, $parameters): array {
+            return $methodDependencies ??= ImplicitlyBoundMethod::resolveMethodDependencies(
+                app(),
+                [$this->component, $this->getName()],
+                $parameters,
+            );
+        };
+
+        // Resolve each argument (prioritize method parameters first, then component properties)
+        $resolved = [];
+        foreach (Arr::wrap($this->argument) as $arg) {
+            $resolved[] = $this->resolveArgument($arg, $resolveMethodDependencies);
+        }
+
+        $this->authorize($this->ability, $resolved);
+
+        return true;
     }
 
     protected function resolveArgument(string $arg, \Closure $resolveMethodDependencies): mixed
