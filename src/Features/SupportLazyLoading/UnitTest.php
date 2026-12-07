@@ -53,12 +53,13 @@ class UnitTest extends \Tests\TestCase
 
         Livewire::component('lazy-alpha', LazyAlpha::class);
 
-        $html = html_entity_decode(Livewire::mount('lazy-alpha', ['level' => 5]));
-        preg_match("/__lazyLoad\('([^']+)'\)/", $html, $matches);
+        $component = Livewire::test('lazy-alpha', ['level' => 5]);
+
+        preg_match("/__lazyLoad\('([^']+)'\)/", html_entity_decode($component->html()), $matches);
 
         $this->assertNotEmpty($matches[1] ?? null);
 
-        Livewire::test('lazy-alpha')
+        $component
             ->call('__lazyLoad', $matches[1])
             ->assertSee('level:5');
     }
@@ -129,6 +130,43 @@ class UnitTest extends \Tests\TestCase
         $this->expectException(CorruptComponentPayloadException::class);
 
         Livewire::test('lazy-beta')->call('__lazyLoad', $matches[1]);
+    }
+
+    public function test_a_mount_params_container_is_scoped_to_its_own_instance()
+    {
+        SupportLazyLoading::$disableWhileTesting = false;
+
+        Livewire::component('lazy-alpha', LazyAlpha::class);
+
+        $first = Livewire::test('lazy-alpha', ['level' => 1]);
+        $second = Livewire::test('lazy-alpha', ['level' => 2]);
+
+        preg_match("/__lazyLoad\('([^']+)'\)/", html_entity_decode($first->html()), $matches);
+
+        $this->expectException(CorruptComponentPayloadException::class);
+
+        $second->call('__lazyLoad', $matches[1]);
+    }
+
+    public function test_a_lazy_component_only_accepts_its_load_call_before_it_has_loaded()
+    {
+        SupportLazyLoading::$disableWhileTesting = false;
+
+        Livewire::component('lazy-alpha', LazyAlpha::class);
+
+        foreach ([
+            fn ($component) => $component->call('$refresh'),
+            fn ($component) => $component->set('level', 2),
+            fn ($component) => $component->commit(),
+        ] as $request) {
+            try {
+                $request(Livewire::test('lazy-alpha', ['level' => 1]));
+
+                $this->fail('The request should have been refused.');
+            } catch (CorruptComponentPayloadException) {
+                $this->addToAssertionCount(1);
+            }
+        }
     }
 }
 
