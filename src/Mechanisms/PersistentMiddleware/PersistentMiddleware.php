@@ -10,6 +10,7 @@ use function Livewire\on;
 use Illuminate\Support\Str;
 use Livewire\Drawer\Utils;
 use Livewire\Mechanisms\HandleRequests\HandleRequests;
+use Illuminate\Routing\Exceptions\UrlGenerationException;
 
 class PersistentMiddleware extends Mechanism
 {
@@ -28,6 +29,7 @@ class PersistentMiddleware extends Mechanism
     protected $method;
     protected $origin;
     protected $routeContext;
+    protected $updateUri;
 
     function boot()
     {
@@ -39,6 +41,11 @@ class PersistentMiddleware extends Mechanism
             $context->addMemo('method', $method);
             $context->addMemo('origin', $isLivewireRoute ? $this->origin : request()->getSchemeAndHttpHost());
             $context->addMemo('route', $isLivewireRoute ? $this->routeContext : $this->getRouteContext(request()->route()));
+
+            // An update route with parameters (a tenant, a locale) only accepts the URI this page was given...
+            if ($this->updateRouteHasParameters()) {
+                $context->addMemo('update', $isLivewireRoute ? $this->updateUri : $this->currentUpdateUri());
+            }
         });
 
         on('snapshot-verified', function ($snapshot) {
@@ -46,6 +53,12 @@ class PersistentMiddleware extends Mechanism
             if (! app(HandleRequests::class)->isLivewireRoute()) return;
 
             $this->extractRequestContextFromSnapshot($snapshot);
+
+            if ($this->updateRouteHasParameters()) {
+                $this->updateUri = $snapshot['memo']['update'] ?? null;
+
+                if ($this->updateUri === null || $this->updateUri !== $this->currentUpdateUri()) abort(404);
+            }
 
             $this->applyPersistentMiddleware();
         });
@@ -56,6 +69,7 @@ class PersistentMiddleware extends Mechanism
             $this->method = null;
             $this->origin = null;
             $this->routeContext = null;
+            $this->updateUri = null;
         });
     }
 
@@ -72,6 +86,24 @@ class PersistentMiddleware extends Mechanism
     function getPersistentMiddleware()
     {
         return static::$persistentMiddleware;
+    }
+
+    protected function updateRouteHasParameters()
+    {
+        return (app(HandleRequests::class)->getUpdateRoute()?->parameterNames() ?? []) !== [];
+    }
+
+    protected function currentUpdateUri()
+    {
+        try {
+            if (! app(HandleRequests::class)->isLivewireRoute()) return app('livewire')->getUpdateUri();
+
+            $route = request()->route();
+
+            return (string) str(app('url')->toRoute($route, $route->originalParameters(), false))->start('/');
+        } catch (UrlGenerationException) {
+            return null;
+        }
     }
 
     protected function extractPathAndMethodFromRequest()
