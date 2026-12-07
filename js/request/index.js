@@ -456,6 +456,22 @@ function sendMessages() {
                             // This response has landed, so any older response it overlapped must not land later...
                             supersedeOlderMessages(message)
 
+                            // An async response that lands after another update on the same component
+                            // must not revert its snapshot or markup. Return values and other effects still run...
+                            let stale = message.staleSnapshot
+                                && snapshot.checksum !== message.component.snapshot.checksum
+
+                            if (stale) {
+                                effects = { ...effects, html: null }
+
+                                if (message.hasActionForComponent()) {
+                                    effects.islandFragments = null
+                                    effects.slotFragments = null
+                                    effects.scripts = null
+                                    effects.childScriptModules = null
+                                }
+                            }
+
                             message.responsePayload = { snapshot, effects }
 
                             message.invokeOnSuccess()
@@ -466,7 +482,12 @@ function sendMessages() {
                             let morphed = false
 
                             Alpine.transaction(async () => {
-                                message.component.mergeNewSnapshot(snapshotEncoded, effects, message.updates)
+                                if (! stale) {
+                                    let previousChecksum = message.component.snapshot.checksum
+
+                                    message.component.mergeNewSnapshot(snapshotEncoded, effects, message.updates)
+                                    markStaleAsyncMessages(message, snapshot.checksum !== previousChecksum)
+                                }
 
                                 message.invokeOnSync()
                                 if (message.isCancelled()) return
@@ -512,6 +533,21 @@ function sendMessages() {
             },
         })
     })
+}
+
+function markStaleAsyncMessages(message, snapshotChanged) {
+    // Older overlapping async requests always lose. A newer async request started
+    // while a non-async request was in flight only becomes stale if that response changed state...
+    for (let pending of messageBus.activeMessages) {
+        if (pending === message) {
+            if (message.isAsync() || ! snapshotChanged) break
+            continue
+        }
+
+        if (pending.component !== message.component || ! pending.isAsync()) continue
+
+        pending.staleSnapshot = true
+    }
 }
 
 function discardIfSuperseded(message) {
