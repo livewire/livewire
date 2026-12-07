@@ -272,6 +272,10 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
             $suffix .= '<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?>';
         }
 
+        if (static::$shouldInjectLoopMarkers && preg_match('/@endforelse(?![a-zA-Z])/i', $found)) {
+            $suffix .= '<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoopIfNotEmpty(); ?>';
+        }
+
         if ($prefix === '' && $suffix === '') {
             return $template;
         }
@@ -366,7 +370,7 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
     {
         $loopDirectives = [
             'endforeach',
-            // This `endforelse` should NOT be included here, but it is left here for documentation purposes. The close of a `@forelse` loop is handled by the `@empty` directive...
+            // This `endforelse` should NOT be included here, but it is left here for documentation purposes. The close of a `@forelse` loop is handled by the `@empty` directive, or by `@endforelse` when there are items...
             // 'endforelse',
             'endfor',
             'endwhile',
