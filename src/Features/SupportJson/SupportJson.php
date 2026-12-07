@@ -70,19 +70,17 @@ class SupportJson extends ComponentHook
 
     protected static function handleAuthorization($component, $method, $params)
     {
-        $exception = null;
-
         try {
             $component->getAttributes()
                 ->filter(fn ($i) => $i instanceof BaseAuthorize)
                 ->filter(fn ($i) => $i->getName() === $method)
                 ->filter(fn ($i) => $i->getLevel() === AttributeLevel::METHOD)
-                ->every(fn ($i) => $i->handleAuthorization($params));
+                ->every(fn ($i) => $i->call($params));
         } catch (\Throwable $e) {
-            $exception = $e;
+            return $e;
         }
 
-        return $exception;
+        return null;
     }
 
     protected static function getStatusCode(\Throwable $e)

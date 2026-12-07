@@ -23,8 +23,11 @@ class BaseAuthorize extends LivewireAttribute
 
     public function call(array $parameters, ?\Closure $returnEarly = null) : bool
     {
-        // SupportJson already handled the authorization before its method invoked...
-        if ($returnEarly && SupportJson::isJsonMethod($this->component, $this->getName())) return true;
+        // Skip attribute hook: SupportJson already handled the authorization...
+        if ($returnEarly && $this->isJsonMethod()) return true;
+
+        // Skip wrapper: SupportJson handles its own exception...
+        if ($this->isJsonMethod()) return $this->handleAuthorization($parameters);
 
         $authorized = false;
 
@@ -39,7 +42,7 @@ class BaseAuthorize extends LivewireAttribute
         return $authorized;
     }
 
-    public function handleAuthorization($parameters): bool
+    protected function handleAuthorization($parameters): bool
     {
         // Authorize defined gate or class name
         if (is_null($this->argument)) {
@@ -101,5 +104,10 @@ class BaseAuthorize extends LivewireAttribute
         }
 
         return [$this->normalizeGuessedAbilityName($this->getName()), $ability];
+    }
+
+    protected function isJsonMethod()
+    {
+        return SupportJson::isJsonMethod($this->component, $this->getName());
     }
 }
