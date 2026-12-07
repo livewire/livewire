@@ -59,11 +59,12 @@ class AuthorizeParameterBindingUnitTest extends TestCase
 
     public function test_json_method_is_authorized_before_it_runs()
     {
-        Livewire::actingAs(ReproUser::find(1))
+        $component = Livewire::actingAs(ReproUser::find(1))
             ->test(ReproComponent::class)
             ->update(calls: [['method' => 'jsonDeleteOthersPost', 'params' => [], 'path' => '']])
             ->assertOk();
 
+        $this->assertSame(403, $component->effects['returnsMeta'][0]['status']);
         $this->assertSame([], ReproComponent::$touched);
     }
 }
