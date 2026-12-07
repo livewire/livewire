@@ -7,7 +7,10 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\RouteCollection;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Facade;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Livewire\Component as BaseComponent;
 use Livewire\Drawer\Utils;
 use Livewire\Livewire;
@@ -393,6 +396,54 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         return Utils::extractAttributeDataFromHtml($response->getContent(), 'wire:snapshot');
     }
 
+    public function test_a_parameterized_update_route_only_accepts_the_uri_its_page_was_given()
+    {
+        Livewire::setUpdateRoute(static fn ($handle, $path) => Route::post('/{team}'.$path, $handle));
+        Livewire::component('empty-component', EmptyComponent::class);
+
+        Route::get('/{team}/page', static fn () => Blade::render('<livewire:empty-component />'))->middleware('web');
+
+        URL::defaults(['team' => 'one']);
+
+        $snapshot = Utils::extractAttributeDataFromHtml($this->get('/one/page')->getContent(), 'wire:snapshot');
+
+        $this->updateOn('/two'.EndpointResolver::updatePath(), [$snapshot])->assertNotFound();
+        $this->updateOn('/one'.EndpointResolver::updatePath(), [$snapshot])->assertSuccessful();
+    }
+
+    public function test_a_model_resolved_under_one_route_is_not_reused_under_another()
+    {
+        foreach (['one', 'two'] as $database) {
+            UseRecordDatabase::use($database, fresh: true);
+        }
+
+        Livewire::component('shows-record', ShowsRecord::class);
+        Livewire::addPersistentMiddleware(UseRecordDatabase::class);
+
+        foreach (['one', 'two'] as $database) {
+            Route::get("/{$database}/record", static fn () => Blade::render('<livewire:shows-record :record="$record" />', ['record' => PersistentRecord::find(1)]))
+                ->middleware(['web', UseRecordDatabase::class.':'.$database]);
+        }
+
+        $one = Utils::extractAttributeDataFromHtml($this->get('/one/record')->getContent(), 'wire:snapshot');
+        $two = Utils::extractAttributeDataFromHtml($this->get('/two/record')->getContent(), 'wire:snapshot');
+
+        $response = $this->updateOn(EndpointResolver::updatePath(), [$one, $two])->assertSuccessful();
+
+        $this->assertStringContainsString('record two', $response->json('components.1.effects.html'));
+    }
+
+    private function updateOn(string $uri, array $snapshots)
+    {
+        return $this->withHeaders(['X-Livewire' => 'true'])->postJson($uri, [
+            'components' => array_map(fn ($snapshot) => [
+                'snapshot' => json_encode($snapshot, JSON_THROW_ON_ERROR),
+                'updates' => [],
+                'calls' => [['method' => '$refresh', 'params' => []]],
+            ], $snapshots),
+        ]);
+    }
+
     private function updateComponent(string $host, array $snapshot)
     {
         return $this->withHeaders(['X-Livewire' => 'true'])->postJson("http://{$host}".EndpointResolver::updatePath(), [
@@ -491,5 +542,45 @@ class ProtectedActionComponent extends BaseComponent
     public function render(): string
     {
         return '<div>Ready</div>';
+    }
+}
+
+class UseRecordDatabase
+{
+    public static function use($database, $fresh = false)
+    {
+        $path = sys_get_temp_dir()."/livewire-persistent-records-{$database}.sqlite";
+
+        if ($fresh) file_put_contents($path, '');
+
+        config()->set('database.connections.records', ['driver' => 'sqlite', 'database' => $path, 'prefix' => '']);
+        DB::purge('records');
+
+        if ($fresh) {
+            Schema::connection('records')->create('persistent_records', fn ($table) => $table->id() && $table->string('name'));
+            DB::connection('records')->table('persistent_records')->insert(['id' => 1, 'name' => "record {$database}"]);
+        }
+    }
+
+    public function handle($request, $next, $database)
+    {
+        static::use($database);
+
+        return $next($request);
+    }
+}
+
+class PersistentRecord extends \Illuminate\Database\Eloquent\Model
+{
+    protected $connection = 'records';
+}
+
+class ShowsRecord extends BaseComponent
+{
+    public PersistentRecord $record;
+
+    public function render()
+    {
+        return '<div>{{ $record->name }}</div>';
     }
 }
