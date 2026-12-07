@@ -272,6 +272,10 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
             $suffix .= '<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?>';
         }
 
+        if (static::$shouldInjectLoopMarkers && preg_match('/@endforelse(?![a-zA-Z])/i', $found)) {
+            $suffix .= '<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoopIfNotEmpty(); ?>';
+        }
+
         if ($prefix === '' && $suffix === '') {
             return $template;
         }
