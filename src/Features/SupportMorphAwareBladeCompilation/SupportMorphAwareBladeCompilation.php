@@ -370,7 +370,7 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
     {
         $loopDirectives = [
             'endforeach',
-            // This `endforelse` should NOT be included here, but it is left here for documentation purposes. The close of a `@forelse` loop is handled by the `@empty` directive...
+            // This `endforelse` should NOT be included here, but it is left here for documentation purposes. The close of a `@forelse` loop is handled by the `@empty` directive, or by `@endforelse` when there are items...
             // 'endforelse',
             'endfor',
             'endwhile',

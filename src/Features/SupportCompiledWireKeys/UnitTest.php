@@ -652,7 +652,7 @@ class UnitTest extends \Tests\TestCase
         ], $childKeys);
     }
 
-    public function test_a_child_after_a_for_else_statement_keeps_its_key_when_the_list_grows()
+    public function test_when_using_a_for_else_statement_a_child_after_it_keeps_its_key_when_items_are_added()
     {
         app('livewire')->component('keys-parent-with-for-else-and-sibling', KeysParentWithForElseAndSibling::class);
         app('livewire')->component('keys-child', KeysChild::class);
