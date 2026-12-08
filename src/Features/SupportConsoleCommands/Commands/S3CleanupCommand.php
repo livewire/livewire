@@ -85,11 +85,11 @@ class S3CleanupCommand extends Command
                 'Bucket' => $bucket,
             ]);
         } catch (S3Exception $e) {
-            // if no configuration exists, we'll just ignore the error and continue.
             if ($e->getAwsErrorCode() !== 'NoSuchLifecycleConfiguration') {
                 throw $e;
             }
 
+            // if no configuration exists, we'll just ignore the error and continue.
             $existingConfiguration = null;
         }
 
