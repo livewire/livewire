@@ -4,6 +4,7 @@ namespace Livewire\Features\SupportAuthorization;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\Access\Response;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Auth\User as AuthUser;
@@ -1034,6 +1035,32 @@ class UnitTest extends TestCase
         $this->assertSame(['ok'], $component->effects['returns']);
     }
 
+    public function test_json_method_authorization_does_not_trigger_exception_hook()
+    {
+        Gate::define('cannot-run', fn () : bool => false);
+
+        $component = Livewire::actingAs(AuthorizationUser::find(1))
+            ->test(new class extends TestComponent {
+                #[\Livewire\Attributes\Json]
+                #[BaseAuthorize('cannot-run')]
+                public function json()
+                {
+                    Session::put('json-ran', true);
+                }
+
+                public function exception($e, $stopPropagation)
+                {
+                    Session::put('exception-hook-triggered', true);
+                }
+            });
+
+        $component->call('json')->assertOk();
+
+        $this->assertStatusCode($component, 403);
+        $this->assertFalse(Session::has('exception-hook-triggered'));
+        $this->assertFalse(Session::has('json-ran'));
+    }
+
     public function test_can_authorize_using_attribute_and_trait_method_at_the_same_time()
     {
         Gate::policy(AuthorizationPost::class, AuthorizationPostPolicy::class);
@@ -1193,5 +1220,18 @@ class ComponentWithJsonMethod extends TestComponent
         Session::put('published', true);
 
         return 'ok';
+    }
+
+    #[\Livewire\Attributes\Json]
+    #[BaseAuthorize('broken')]
+    public function brokenAuthorization()
+    {
+        $this->called = true;
+    }
+
+    #[\Livewire\Attributes\Json]
+    public function brokenMethod()
+    {
+        throw new \RuntimeException('Method broke');
     }
 }
