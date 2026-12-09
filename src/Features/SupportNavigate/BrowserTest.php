@@ -127,6 +127,7 @@ class BrowserTest extends \Tests\BrowserTestCase
             Route::get('/no-javascript', fn () => '<div dusk="no-javascript-side">No javascript side triggered.</div>')
                 ->middleware('web')->name('no-javascript');
             Route::get('/page-with-link-to-an-error-page', PageWithLinkToAnErrorPage::class)->middleware('web');
+            Route::get('/plain-text', fn () => response('<b dusk="bold">Plain</b>')->header('Content-Type', 'text/plain'))->middleware('web');
         };
     }
 
@@ -1822,6 +1823,19 @@ class BrowserTest extends \Tests\BrowserTestCase
         });
     }
 
+    public function test_a_navigate_link_to_a_plain_text_response_is_loaded_by_the_browser()
+    {
+        $this->browse(function (Browser $browser) {
+            $browser
+                ->visit('/first')
+                ->waitForText('On first')
+                ->click('@link.to.plain.text')
+                ->waitForLocation('/plain-text')
+                ->waitForText('<b dusk="bold">Plain</b>')
+                ->assertMissing('@bold');
+        });
+    }
+
     public function test_data_current_is_automatically_added_to_wire_navigate_links()
     {
         $this->browse(function ($browser) {
@@ -2025,6 +2039,7 @@ class FirstPage extends Component
             <a href="/first" download wire:navigate dusk="link.to.download">Download first page</a>
             <a href="mailto:team@example.com" wire:navigate dusk="link.to.mailto">Email team</a>
             <a href="tel:+123456789" wire:navigate dusk="link.to.tel">Call team</a>
+            <a href="/plain-text" wire:navigate dusk="link.to.plain.text">Plain text</a>
             <a href="/second" wire:navigate.hover dusk="link.to.second">Go to second page</a>
             <a href="/third" wire:navigate.hover dusk="link.to.third">Go to slow third page</a>
             <a href="/second-remote-asset" wire:navigate.hover dusk="link.to.asset">Go to asset page</a>
