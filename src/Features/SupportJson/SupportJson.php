@@ -59,7 +59,7 @@ class SupportJson extends ComponentHook
         });
     }
 
-    protected static function isJsonMethod($component, $method)
+    public static function isJsonMethod($component, $method)
     {
         return $component->getAttributes()
             ->filter(fn ($attr) => $attr instanceof BaseJson)

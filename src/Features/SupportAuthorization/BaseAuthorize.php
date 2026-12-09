@@ -5,6 +5,7 @@ namespace Livewire\Features\SupportAuthorization;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Arr;
 use Livewire\Features\SupportAttributes\Attribute as LivewireAttribute;
+use Livewire\Features\SupportJson\SupportJson;
 use Livewire\ImplicitlyBoundMethod;
 
 use function Illuminate\Support\enum_value;
@@ -22,6 +23,9 @@ class BaseAuthorize extends LivewireAttribute
 
     public function call(array $parameters, ?\Closure $returnEarly = null) : bool
     {
+        // Skip attribute call hook: SupportJson already handled the authorization...
+        if ($returnEarly && $this->isJsonMethod()) return true;
+
         $authorized = false;
 
         wrap($this->component)->tap(function () use ($parameters, &$authorized) {
@@ -94,5 +98,10 @@ class BaseAuthorize extends LivewireAttribute
         }
 
         return [$this->normalizeGuessedAbilityName($this->getName()), $ability];
+    }
+
+    protected function isJsonMethod()
+    {
+        return SupportJson::isJsonMethod($this->component, $this->getName());
     }
 }
