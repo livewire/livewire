@@ -16,6 +16,12 @@ class Checksum {
         // Check if this IP is already blocked due to too many failures
         static::enforceRateLimit();
 
+        if (! is_array($snapshot) || ! isset($snapshot['checksum']) || ! is_string($snapshot['checksum'])) {
+            static::recordFailure();
+
+            throw new CorruptComponentPayloadException;
+        }
+
         $checksum = $snapshot['checksum'];
 
         unset($snapshot['checksum']);
@@ -85,7 +91,7 @@ class Checksum {
         // if the "children" tracking is tampered with. This way JavaScript can
         // modify children as it needs to for dom-diffing purposes...
         unset($snapshot['memo']['children']);
-        
+
         $checksum = hash_hmac('sha256', json_encode($snapshot), $hashKey);
 
         trigger('checksum.generate', $checksum, $snapshot);

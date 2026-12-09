@@ -191,6 +191,38 @@ class ChecksumRateLimitUnitTest extends TestCase
         // tooManyAttempts should be called twice (once per request)
         RateLimiter::shouldHaveReceived('tooManyAttempts')->twice();
     }
+    public function test_null_snapshot_throws_corrupt_component_payload_exception()
+    {
+        $this->expectException(CorruptComponentPayloadException::class);
+
+        Checksum::verify(null);
+    }
+
+    public function test_missing_checksum_throws_corrupt_component_payload_exception()
+    {
+        $this->expectException(CorruptComponentPayloadException::class);
+
+        Checksum::verify([]);
+    }
+
+    public function test_invalid_checksum_type_throws_corrupt_component_payload_exception()
+    {
+        $this->expectException(CorruptComponentPayloadException::class);
+
+        Checksum::verify(['checksum' => []]);
+    }
+    public function test_malformed_snapshot_failure_is_recorded()
+    {
+        try {
+            Checksum::verify(null);
+
+            $this->fail('Expected CorruptComponentPayloadException.');
+        } catch (CorruptComponentPayloadException $e) {
+            // Expected
+        }
+
+        $this->assertEquals(1, RateLimiter::attempts('livewire-checksum-failures:127.0.0.1'));
+    }
 }
 
 class ChecksumRateLimitTestComponent extends Component
