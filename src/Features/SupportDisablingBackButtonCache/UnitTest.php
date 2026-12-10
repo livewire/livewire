@@ -3,6 +3,10 @@
 namespace Livewire\Features\SupportDisablingBackButtonCache;
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\ViewException;
+use Livewire\Attributes\Locked;
+use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
+use Livewire\Livewire;
 use Tests\TestComponent;
 
 class UnitTest extends \Tests\TestCase
@@ -46,6 +50,42 @@ class UnitTest extends \Tests\TestCase
         // so just testing for one that isn't normally in a Laravel request
         $this->assertFalse($response->baseResponse->headers->hasCacheControlDirective('must-revalidate'));
     }
+
+    public function test_ensure_disable_browser_cache_middleware_is_disabled_after_a_testing_mount_that_throws()
+    {
+        Route::get('test-route-without-livewire-component', function () { return 'ok'; });
+
+        try {
+            Livewire::test(ThrowsOnMount::class);
+
+            $this->fail('The component did not throw on mount.');
+        } catch (ViewException $e) {
+            $this->assertSame('Thrown on mount.', $e->getPrevious()?->getMessage());
+        }
+
+        $response = $this->get('test-route-without-livewire-component')->assertSuccessful();
+
+        $this->assertFalse($response->baseResponse->headers->hasCacheControlDirective('must-revalidate'));
+    }
+
+    public function test_ensure_disable_browser_cache_middleware_is_disabled_after_a_testing_update_that_throws()
+    {
+        Route::get('test-route-without-livewire-component', function () { return 'ok'; });
+
+        $component = Livewire::test(HasLockedProperty::class);
+
+        try {
+            $component->set('count', 2);
+
+            $this->fail('The locked property update did not throw.');
+        } catch (CannotUpdateLockedPropertyException) {
+            //
+        }
+
+        $response = $this->get('test-route-without-livewire-component')->assertSuccessful();
+
+        $this->assertFalse($response->baseResponse->headers->hasCacheControlDirective('must-revalidate'));
+    }
 }
 
 class DisableBrowserCache extends TestComponent
@@ -56,3 +96,17 @@ class DisableBrowserCache extends TestComponent
     }
 }
 
+
+class ThrowsOnMount extends TestComponent
+{
+    public function mount()
+    {
+        throw new \RuntimeException('Thrown on mount.');
+    }
+}
+
+class HasLockedProperty extends TestComponent
+{
+    #[Locked]
+    public $count = 1;
+}
