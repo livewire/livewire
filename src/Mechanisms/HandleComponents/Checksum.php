@@ -17,8 +17,9 @@ class Checksum {
         static::enforceRateLimit();
 
         if (! is_array($snapshot) || ! isset($snapshot['checksum']) || ! is_string($snapshot['checksum'])) {
-            static::recordFailure();
-
+            // Malformed snapshots may occur during legitimate client requests.
+            // Only actual checksum mismatches trigger checksum.fail and count
+            // toward the checksum failure rate limit.
             throw new CorruptComponentPayloadException;
         }
 
@@ -91,7 +92,7 @@ class Checksum {
         // if the "children" tracking is tampered with. This way JavaScript can
         // modify children as it needs to for dom-diffing purposes...
         unset($snapshot['memo']['children']);
-
+        
         $checksum = hash_hmac('sha256', json_encode($snapshot), $hashKey);
 
         trigger('checksum.generate', $checksum, $snapshot);

@@ -8,8 +8,11 @@ use Livewire\Features\SupportReleaseTokens\ReleaseToken;
 use Livewire\Livewire;
 use Livewire\Mechanisms\HandleComponents\Checksum;
 use Livewire\Mechanisms\HandleComponents\CorruptComponentPayloadException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Tests\TestCase;
+
+use function Livewire\on;
 
 class ChecksumRateLimitUnitTest extends TestCase
 {
@@ -191,37 +194,82 @@ class ChecksumRateLimitUnitTest extends TestCase
         // tooManyAttempts should be called twice (once per request)
         RateLimiter::shouldHaveReceived('tooManyAttempts')->twice();
     }
-    public function test_null_snapshot_throws_corrupt_component_payload_exception()
+
+    #[DataProvider('malformedSnapshotProvider')]
+    public function test_malformed_snapshot_throws_corrupt_component_payload_exception($snapshot)
     {
         $this->expectException(CorruptComponentPayloadException::class);
 
-        Checksum::verify(null);
+        Checksum::verify($snapshot);
     }
 
-    public function test_missing_checksum_throws_corrupt_component_payload_exception()
+    #[DataProvider('malformedSnapshotProvider')]
+    public function test_malformed_snapshots_do_not_record_failures($snapshot)
+    {
+        for ($i = 0; $i < 11; $i++) {
+            // Clear the flag to simulate a new request
+            request()->attributes->remove('livewire_rate_limit_checked');
+
+            try {
+                Checksum::verify($snapshot);
+
+                $this->fail('Expected CorruptComponentPayloadException.');
+            } catch (CorruptComponentPayloadException $e) {
+                // Expected
+            }
+        }
+
+        $this->assertEquals(0, RateLimiter::attempts('livewire-checksum-failures:127.0.0.1'));
+    }
+
+    public function test_from_snapshot_rejects_non_array_snapshot()
     {
         $this->expectException(CorruptComponentPayloadException::class);
 
-        Checksum::verify([]);
+        app(HandleComponents::class)->fromSnapshot(null);
     }
 
-    public function test_invalid_checksum_type_throws_corrupt_component_payload_exception()
+    public function test_checksum_mismatch_triggers_failure_hook()
     {
-        $this->expectException(CorruptComponentPayloadException::class);
+        $snapshot = [
+            'memo' => ['name' => 'test-component', 'release' => ReleaseToken::generate(ChecksumRateLimitTestComponent::class)],
+            'data' => ['foo' => 'bar'],
+        ];
 
-        Checksum::verify(['checksum' => []]);
-    }
-    public function test_malformed_snapshot_failure_is_recorded()
-    {
+        $expectedChecksum = Checksum::generate($snapshot);
+        $receivedArguments = null;
+
+        $off = on('checksum.fail', function ($checksum, $comparitor, $tamperedSnapshot) use (&$receivedArguments) {
+            $receivedArguments = [$checksum, $comparitor, $tamperedSnapshot];
+        });
+
         try {
-            Checksum::verify(null);
+            Checksum::verify(array_merge($snapshot, [
+                'checksum' => 'invalid-checksum',
+            ]));
 
             $this->fail('Expected CorruptComponentPayloadException.');
         } catch (CorruptComponentPayloadException $e) {
-            // Expected
+            $this->assertSame([
+                'invalid-checksum',
+                $expectedChecksum,
+                $snapshot,
+            ], $receivedArguments);
+        } finally {
+            $off();
         }
+    }
 
-        $this->assertEquals(1, RateLimiter::attempts('livewire-checksum-failures:127.0.0.1'));
+    public static function malformedSnapshotProvider(): array
+    {
+        return [
+            'null snapshot' => [null],
+            'non-array snapshot' => ['invalid-snapshot'],
+            'missing checksum' => [[]],
+            'array checksum' => [['checksum' => []]],
+            'null checksum' => [['checksum' => null]],
+            'integer checksum' => [['checksum' => 123]],
+        ];
     }
 }
 
