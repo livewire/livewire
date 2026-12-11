@@ -54,6 +54,11 @@ export function findComponentByEl(el, strict = true) {
     let componentId = walkUpwards(el, (node, { stop }) => {
         if (node.__livewire) return stop(node.__livewire.id)
 
+        // Only a slot start marker among the previous siblings can hand this node to
+        // another component. Most parents hold none, so skip the sibling walk there:
+        // walking it for every element makes start-up quadratic in long lists.
+        if (! mayHoldSlotStartMarker(node.parentNode)) return
+
         let endMarkers = []
 
         let slotParentId = walkBackwards(node, (siblingNode, { stop }) => {
@@ -93,6 +98,77 @@ export function findComponentByEl(el, strict = true) {
     }
 
     return component
+}
+
+// parent node => whether any of its child nodes is a slot start marker
+let slotMarkerParents = new WeakMap()
+let slotMarkerObserver = null
+
+function mayHoldSlotStartMarker(parent) {
+    // A tree outside the document cannot be observed: walk it as before.
+    if (! parent || ! parent.isConnected || typeof MutationObserver === 'undefined') return true
+
+    if (! slotMarkerObserver) {
+        slotMarkerObserver = new MutationObserver(forgetChangedParents)
+
+        slotMarkerObserver.observe(document, { childList: true, characterData: true, subtree: true })
+    }
+
+    // Apply the DOM changes made since the last lookup before trusting the cache.
+    forgetChangedParents(slotMarkerObserver.takeRecords())
+
+    let holds = slotMarkerParents.get(parent)
+
+    if (holds === undefined) {
+        holds = false
+
+        for (let child = parent.firstChild; child; child = child.nextSibling) {
+            if (isSlotStartMarker(child)) {
+                holds = true
+
+                break
+            }
+        }
+
+        slotMarkerParents.set(parent, holds)
+    }
+
+    return holds
+}
+
+function forgetChangedParents(records) {
+    for (let record of records) {
+        if (record.type === 'characterData') {
+            if (record.target.parentNode) slotMarkerParents.delete(record.target.parentNode)
+
+            continue
+        }
+
+        slotMarkerParents.delete(record.target)
+
+        // A subtree put back into the document may have changed while it was out of it.
+        for (let node of record.addedNodes) {
+            if (node.nodeType === 1 && node.firstChild && subtreeHasSlotStartMarker(node)) {
+                slotMarkerParents = new WeakMap()
+
+                return
+            }
+        }
+    }
+}
+
+function subtreeHasSlotStartMarker(el) {
+    let walker = document.createTreeWalker(el, NodeFilter.SHOW_COMMENT)
+
+    while (walker.nextNode()) {
+        if (isSlotStartMarker(walker.currentNode)) return true
+    }
+
+    return false
+}
+
+function isSlotStartMarker(node) {
+    return isStartFragmentMarker(node) && extractFragmentMetadataFromMarkerNode(node).type === 'slot'
 }
 
 export function componentsByName(name) {
