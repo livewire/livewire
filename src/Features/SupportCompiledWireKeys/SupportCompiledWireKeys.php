@@ -34,6 +34,27 @@ class SupportCompiledWireKeys extends ComponentHook
         static::registerPrecompilers();
     }
 
+    // Each component's render starts with its own loop state, so a child's key
+    // doesn't depend on loops in components rendered before it, or around it.
+    // An update renders the component on its own and needs the same keys...
+    public function render()
+    {
+        $loopStack = static::$loopStack;
+        $currentLoop = static::$currentLoop;
+
+        static::$loopStack = [];
+        static::$currentLoop = [
+            'count' => null,
+            'index' => null,
+            'key' => null,
+        ];
+
+        return function () use ($loopStack, $currentLoop) {
+            static::$loopStack = $loopStack;
+            static::$currentLoop = $currentLoop;
+        };
+    }
+
     public static function registerPrecompilers()
     {
         Blade::precompiler(function ($contents) {
