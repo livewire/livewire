@@ -652,6 +652,66 @@ class UnitTest extends \Tests\TestCase
         ], $childKeys);
     }
 
+    public function test_a_loop_in_one_component_does_not_change_the_child_keys_of_a_component_rendered_after_it()
+    {
+        app('livewire')->component('keys-list-with-loop', KeysListWithLoop::class);
+        app('livewire')->component('keys-panel-with-child', KeysPanelWithChild::class);
+        app('livewire')->component('keys-child', KeysChild::class);
+
+        $html = Blade::render('<livewire:keys-list-with-loop /><livewire:keys-panel-with-child />');
+
+        // An update renders the panel on its own, so its child must get the same key it got on the page...
+        $standalone = Livewire::test(KeysPanelWithChild::class);
+
+        $this->assertEquals(
+            array_keys(invade($standalone)->lastState->getSnapshot()['memo']['children']),
+            array_keys($this->snapshotFromHtml($html, 'keys-panel-with-child')['memo']['children']),
+        );
+    }
+
+    public function test_a_child_rendered_inside_a_loop_does_not_change_the_keys_of_its_own_children()
+    {
+        app('livewire')->component('keys-parent-with-panels-in-a-loop', KeysParentWithPanelsInALoop::class);
+        app('livewire')->component('keys-panel-with-child', KeysPanelWithChild::class);
+        app('livewire')->component('keys-child', KeysChild::class);
+
+        $html = Blade::render('<livewire:keys-parent-with-panels-in-a-loop />');
+
+        $standalone = Livewire::test(KeysPanelWithChild::class);
+
+        $this->assertEquals(
+            array_keys(invade($standalone)->lastState->getSnapshot()['memo']['children']),
+            array_keys($this->snapshotFromHtml($html, 'keys-panel-with-child')['memo']['children']),
+        );
+    }
+
+    public function test_loops_inside_a_child_do_not_change_the_keys_of_its_siblings()
+    {
+        app('livewire')->component('keys-parent-with-panel-and-sibling', KeysParentWithPanelAndSibling::class);
+        app('livewire')->component('keys-parent-with-loopless-panel-and-sibling', KeysParentWithLooplessPanelAndSibling::class);
+        app('livewire')->component('keys-panel-with-child', KeysPanelWithChild::class);
+        app('livewire')->component('keys-loopless-panel', KeysLooplessPanel::class);
+        app('livewire')->component('keys-child', KeysChild::class);
+
+        // The two parents only differ in whether the panel they render has a loop of its own...
+        $withLoops = Livewire::test(KeysParentWithPanelAndSibling::class);
+        $withoutLoops = Livewire::test(KeysParentWithLooplessPanelAndSibling::class);
+
+        $childKeys = fn ($component) => array_map(
+            fn ($key) => preg_replace('/^lw-\d+-/', 'lw-XXXXXXXX-', $key),
+            array_keys(invade($component)->lastState->getSnapshot()['memo']['children']),
+        );
+
+        $this->assertEquals([
+            'lw-XXXXXXXX-0',
+            'lw-XXXXXXXX-1',
+        ], $childKeys($withoutLoops));
+
+        $this->assertEquals($childKeys($withoutLoops), $childKeys($withLoops));
+
+        $this->assertEquals([], SupportCompiledWireKeys::$loopStack);
+    }
+
     public function test_loop_stack_defaults_are_correctly_set()
     {
         $this->assertEquals([], SupportCompiledWireKeys::$loopStack);
@@ -1286,6 +1346,21 @@ class UnitTest extends \Tests\TestCase
         $this->assertEquals($expected, count(explode($needle, $haystack)) - 1);
     }
 
+    protected function snapshotFromHtml($html, $name)
+    {
+        preg_match_all('/wire:snapshot="([^"]*)"/', $html, $matches);
+
+        foreach ($matches[1] as $encoded) {
+            $snapshot = json_decode(htmlspecialchars_decode($encoded, ENT_QUOTES), true);
+
+            if ($snapshot['memo']['name'] === $name) {
+                return $snapshot;
+            }
+        }
+
+        $this->fail("No snapshot found for [{$name}]");
+    }
+
     protected function assertKeysMatchPattern($expected, $keys)
     {
         for ($i = 0; $i < count($expected); $i++) {
@@ -1513,5 +1588,97 @@ class KeysChild extends Component
     public function render()
     {
         return '<div>Child: {{ $item }}</div>';
+    }
+}
+
+class KeysListWithLoop extends Component
+{
+    public $items = ['A', 'B'];
+
+    public function render()
+    {
+        return <<<'HTML'
+        <div>
+            @foreach ($items as $item)
+                <span>{{ $item }}</span>
+            @endforeach
+        </div>
+        HTML;
+    }
+}
+
+class KeysPanelWithChild extends Component
+{
+    public $items = ['A', 'B'];
+
+    public function render()
+    {
+        return <<<'HTML'
+        <div>
+            @foreach ($items as $item)
+                <span>{{ $item }}</span>
+            @endforeach
+
+            <livewire:keys-child item="panel" />
+        </div>
+        HTML;
+    }
+}
+
+class KeysParentWithPanelsInALoop extends Component
+{
+    public $items = ['A', 'B'];
+
+    public function render()
+    {
+        return <<<'HTML'
+        <div>
+            @foreach ($items as $item)
+                <livewire:keys-panel-with-child />
+            @endforeach
+
+            <livewire:keys-child item="after" />
+        </div>
+        HTML;
+    }
+}
+
+class KeysParentWithPanelAndSibling extends Component
+{
+    public function render()
+    {
+        return <<<'HTML'
+        <div>
+            <livewire:keys-panel-with-child />
+
+            <livewire:keys-child item="sibling" />
+        </div>
+        HTML;
+    }
+}
+
+class KeysParentWithLooplessPanelAndSibling extends Component
+{
+    public function render()
+    {
+        return <<<'HTML'
+        <div>
+            <livewire:keys-loopless-panel />
+
+            <livewire:keys-child item="sibling" />
+        </div>
+        HTML;
+    }
+}
+
+class KeysLooplessPanel extends Component
+{
+    public function render()
+    {
+        return <<<'HTML'
+        <div>
+            <livewire:keys-child item="panel" />
+        </div>
+        HTML;
     }
 }
