@@ -388,6 +388,142 @@ class UnitTest extends \Tests\TestCase
         $this->assertInstanceOf(Component::class, new $class);
     }
 
+    public function test_does_not_redeclare_anonymous_class_across_cache_manager_instances()
+    {
+        $source = __DIR__ . '/Fixtures/sfc-component.blade.php';
+
+        $firstCompiler = new Compiler(new CacheManager($this->cacheDir));
+        $firstClass = $firstCompiler->compile($source);
+
+        $declaredCount = count(get_declared_classes());
+
+        $secondCompiler = new Compiler(new CacheManager($this->cacheDir));
+        $secondClass = $secondCompiler->compile($source);
+
+        $this->assertSame($firstClass, $secondClass);
+        $this->assertSame($declaredCount, count(get_declared_classes()));
+    }
+
+    public function test_reloads_compiled_class_when_class_file_is_rewritten_within_same_second()
+    {
+        $cacheManager = new CacheManager($this->cacheDir);
+        $sourcePath = $this->tempPath . '/same-second-component.blade.php';
+
+        $cacheManager->writeClassFile($sourcePath, <<<'PHP'
+<?php
+return new class extends \Livewire\Component {
+    public string $version = 'v1';
+};
+PHP);
+
+        $firstClass = $cacheManager->getClassName($sourcePath);
+        $this->assertSame('v1', (new $firstClass)->version);
+
+        $cacheManager->writeClassFile($sourcePath, <<<'PHP'
+<?php
+return new class extends \Livewire\Component {
+    public string $version = 'v2';
+};
+PHP);
+
+        $secondClass = $cacheManager->getClassName($sourcePath);
+        $this->assertSame('v2', (new $secondClass)->version);
+        $this->assertNotSame($firstClass, $secondClass);
+    }
+
+    public function test_reloads_compiled_class_when_class_file_changes_externally()
+    {
+        $cacheManager = new CacheManager($this->cacheDir);
+        $sourcePath = $this->tempPath . '/external-change-component.blade.php';
+
+        $cacheManager->writeClassFile($sourcePath, <<<'PHP'
+<?php
+return new class extends \Livewire\Component {
+    public string $version = 'v1';
+};
+PHP);
+
+        $firstClass = $cacheManager->getClassName($sourcePath);
+        $this->assertSame('v1', (new $firstClass)->version);
+
+        $classPath = $cacheManager->getClassPath($sourcePath);
+        file_put_contents($classPath, <<<'PHP'
+<?php
+return new class extends \Livewire\Component {
+    public string $version = 'v2';
+};
+PHP);
+
+        $secondClass = $cacheManager->getClassName($sourcePath);
+        $this->assertSame('v2', (new $secondClass)->version);
+        $this->assertNotSame($firstClass, $secondClass);
+    }
+
+    public function test_shares_and_invalidates_cached_class_names_when_cache_directory_has_trailing_slash()
+    {
+        $source = __DIR__ . '/Fixtures/sfc-component.blade.php';
+
+        $firstCacheManager = new CacheManager($this->cacheDir);
+        $secondCacheManager = new CacheManager($this->cacheDir . '/');
+
+        $firstClass = (new Compiler($firstCacheManager))->compile($source);
+
+        $declaredCount = count(get_declared_classes());
+
+        $secondClass = (new Compiler($secondCacheManager))->compile($source);
+
+        $this->assertSame($firstClass, $secondClass);
+        $this->assertSame($declaredCount, count(get_declared_classes()));
+
+        $property = new \ReflectionProperty(CacheManager::class, 'classNames');
+        $normalizedKey = rtrim(preg_replace('#/+#', '/', str_replace('\\', '/', $firstCacheManager->getClassPath($source))), '/');
+
+        $this->assertArrayHasKey($normalizedKey, $property->getValue());
+
+        $secondCacheManager->clearCompiledFiles();
+
+        $this->assertArrayNotHasKey($normalizedKey, $property->getValue());
+    }
+
+    public function test_clear_compiled_files_invalidates_cached_class_names()
+    {
+        $cacheManager = new CacheManager($this->cacheDir);
+        $otherCacheManager = new CacheManager($this->tempPath . '/other-cache');
+        $sourcePath = $this->tempPath . '/cleared-component.blade.php';
+
+        $contents = <<<'PHP'
+<?php
+return new class extends \Livewire\Component {
+    public string $version = 'v1';
+};
+PHP;
+
+        $cacheManager->writeClassFile($sourcePath, $contents);
+        $otherCacheManager->writeClassFile($sourcePath, $contents);
+
+        $classPath = rtrim(preg_replace('#/+#', '/', str_replace('\\', '/', $cacheManager->getClassPath($sourcePath))), '/');
+        $otherClassPath = rtrim(preg_replace('#/+#', '/', str_replace('\\', '/', $otherCacheManager->getClassPath($sourcePath))), '/');
+
+        $firstClass = $cacheManager->getClassName($sourcePath);
+        $otherClass = $otherCacheManager->getClassName($sourcePath);
+        $this->assertSame('v1', (new $firstClass)->version);
+        $this->assertSame('v1', (new $otherClass)->version);
+
+        $property = new \ReflectionProperty(CacheManager::class, 'classNames');
+
+        $this->assertArrayHasKey($classPath, $property->getValue());
+        $this->assertArrayHasKey($otherClassPath, $property->getValue());
+
+        $cacheManager->clearCompiledFiles();
+
+        $this->assertArrayNotHasKey($classPath, $property->getValue());
+        $this->assertArrayHasKey($otherClassPath, $property->getValue());
+
+        $otherCacheManager->clearCompiledFiles();
+
+        $this->assertArrayNotHasKey($otherClassPath, $property->getValue());
+    }
+
     public function test_generated_blade_view_does_not_render_stale_contents_after_being_rewritten_within_same_second()
     {
         $cacheManager = new CacheManager($this->cacheDir);
