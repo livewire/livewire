@@ -7,15 +7,36 @@ use function Livewire\store;
 use function Livewire\on;
 use Livewire\ComponentHook;
 use Livewire\Drawer\Utils;
+use Livewire\Mechanisms\HandleComponents\CorruptComponentPayloadException;
 
 class SupportNestingComponents extends ComponentHook
 {
+    public static $stubbedChildren = [];
+
     static function provide()
     {
+        on('flush-state', function () {
+            static::$stubbedChildren = [];
+        });
+
+        // A child that a parent renders again in this request must have been
+        // mounted by that same parent under that same key...
+        on('snapshot-verified', function ($snapshot) {
+            $id = $snapshot['memo']['id'];
+
+            if (! array_key_exists($id, static::$stubbedChildren)) return;
+
+            if (($snapshot['memo']['parent'] ?? null) !== static::$stubbedChildren[$id]) {
+                throw new CorruptComponentPayloadException;
+            }
+        });
+
         on('pre-mount', function ($name, $params, $key, $parent, $hijack, $slots, $attributes) {
             // If this has already been rendered spoof it...
             if ($parent && static::hasPreviouslyRenderedChild($parent, $key)) {
                 [$tag, $childId] = static::getPreviouslyRenderedChild($parent, $key);
+
+                static::$stubbedChildren[$childId] = static::parentMemo($parent, $key);
 
                 $finish = trigger('mount.stub', $tag, $childId, $params, $parent, $key, $slots, $attributes);
 
@@ -34,6 +55,8 @@ class SupportNestingComponents extends ComponentHook
         on('mount', function ($component, $params, $key, $parent) {
             $start = null;
             if ($parent && config('app.debug')) $start = microtime(true);
+
+            if ($parent) store($component)->set('parent', static::parentMemo($parent, $key));
 
             static::setParametersToMatchingProperties($component, $params);
 
@@ -63,6 +86,8 @@ class SupportNestingComponents extends ComponentHook
 
         static::setPreviouslyRenderedChildren($this->component, $children);
 
+        if (isset($memo['parent'])) $this->storeSet('parent', $memo['parent']);
+
         $this->ifThisComponentIsAChildThatHasBeenRemovedByTheParent(function () {
             // Let's skip its render so that we aren't wasting extra rendering time
             // on a component that has already been thrown-away by its parent...
@@ -79,7 +104,11 @@ class SupportNestingComponents extends ComponentHook
         $this->storeRemovedChildrenToReferenceWhenThoseChildrenHydrateSoWeCanSkipTheirRenderAndAvoideUselessWork();
 
         $context->addMemo('children', $this->getChildren());
+
+        if ($this->storeHas('parent')) $context->addMemo('parent', $this->storeGet('parent'));
     }
+
+    static function parentMemo($parent, $key) { return [$parent->getId(), (string) $key]; }
 
     function getChildren() { return $this->storeGet('children', []); }
     function setChild($key, $tag, $id) { $this->storePush('children', [$tag, $id], $key); }
