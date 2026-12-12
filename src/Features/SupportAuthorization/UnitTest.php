@@ -3,6 +3,7 @@
 namespace Livewire\Features\SupportAuthorization;
 
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as AuthUser;
 use Illuminate\Routing\UrlGenerator;
@@ -959,6 +960,35 @@ class UnitTest extends TestCase
         $component->dispatch('some-event')->assertOk()->assertSet('listenerRan', false);
         $component->call('json')->assertOk();
 
+        $this->assertFalse(Session::has('json-ran'));
+    }
+
+    public function test_json_method_returns_404_when_model_not_found()
+    {
+        Gate::policy(AuthorizationPost::class, AuthorizationPostPolicy::class);
+
+        $component = Livewire::actingAs(AuthorizationUser::find(1))
+            ->test(new class extends TestComponent {
+                #[\Livewire\Attributes\Json]
+                #[Authorize('edit', 'post')]
+                public function editPost(AuthorizationPost $post)
+                {
+                    Session::put('json-ran', true);
+                }
+
+                public function exception($e, $stopPropagation)
+                {
+                    if ($e instanceof ModelNotFoundException) $stopPropagation();
+                }
+            })
+            ->call('editPost', post: 3)
+            ->assertOk();
+
+        $returnsMeta = $component->effects['returnsMeta'] ?? [];
+
+        $this->assertArrayHasKey(0, $returnsMeta);
+        $this->assertArrayHasKey('status', $returnsMeta[0]);
+        $this->assertSame(404, $returnsMeta[0]['status']);
         $this->assertFalse(Session::has('json-ran'));
     }
 
