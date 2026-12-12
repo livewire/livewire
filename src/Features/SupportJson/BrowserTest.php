@@ -302,6 +302,12 @@ class BrowserTest extends BrowserTestCase
                 throw new \Illuminate\Database\Eloquent\ModelNotFoundException();
             }
 
+            #[Json]
+            public function customStatus()
+            {
+                abort(response(status: 409));
+            }
+
             public function render()
             {
                 return <<<'HTML'
@@ -309,6 +315,7 @@ class BrowserTest extends BrowserTestCase
                     <button dusk="call-forbidden" @click="$wire.forbidden().catch(e => { $wire.status = String(e.status); $wire.body = 'rejected' })">Call forbidden</button>
                     <button dusk="call-deniedAsNotFound" @click="$wire.deniedAsNotFound().catch(e => { $wire.status = String(e.status); $wire.body = 'denied as not found' })">Call deniedAsNotFound</button>
                     <button dusk="call-modelNotFound" @click="$wire.modelNotFound().catch(e => { $wire.status = String(e.status); $wire.body = 'not found' })">Call modelNotFound</button>
+                    <button dusk="call-customStatus" @click="$wire.customStatus().catch(e => { $wire.status = String(e.status); $wire.body = 'custom status' })">Call customStatus</button>
 
                     <span dusk="status" wire:text="status"></span>
                     <span dusk="body" wire:text="body"></span>
@@ -333,6 +340,12 @@ class BrowserTest extends BrowserTestCase
         ->click('@call-modelNotFound')
         ->waitForTextIn('@body', 'not found')
         ->assertSeeIn('@status', '404')
+        ->assertMissing('#livewire-error')
+
+        // response exception
+        ->click('@call-customStatus')
+        ->waitForTextIn('@body', 'custom status')
+        ->assertSeeIn('@status', '409')
         ->assertMissing('#livewire-error')
         ;
     }

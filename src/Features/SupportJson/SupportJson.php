@@ -6,6 +6,7 @@ use function Livewire\on;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\RecordsNotFoundException;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Livewire\ComponentHook;
 use Livewire\Features\SupportAttributes\AttributeLevel;
 use Livewire\Features\SupportAuthorization\BaseAuthorize;
@@ -74,6 +75,7 @@ class SupportJson extends ComponentHook
     {
         return match (true) {
             $e instanceof HttpExceptionInterface => $e->getStatusCode(),
+            $e instanceof HttpResponseException => $e->getResponse()->getStatusCode(),
             $e instanceof AuthorizationException => $e->status() ?? 403,
             $e instanceof RecordsNotFoundException => 404,
             default => 500
