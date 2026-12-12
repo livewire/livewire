@@ -4,6 +4,8 @@ namespace Livewire\Features\SupportJson;
 
 use function Livewire\on;
 
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\RecordsNotFoundException;
 use Livewire\ComponentHook;
 use Livewire\Features\SupportAttributes\AttributeLevel;
 use Livewire\Features\SupportAuthorization\BaseAuthorize;
