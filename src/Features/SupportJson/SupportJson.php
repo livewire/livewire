@@ -3,6 +3,10 @@
 namespace Livewire\Features\SupportJson;
 
 use function Livewire\on;
+
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\RecordsNotFoundException;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Livewire\ComponentHook;
 use Livewire\Features\SupportAttributes\AttributeLevel;
 use Livewire\Features\SupportAuthorization\BaseAuthorize;
@@ -48,7 +52,7 @@ class SupportJson extends ComponentHook
                 // Return null so the returns array stays aligned
                 $returnEarly(null);
             } catch (\Throwable $e) {
-                $status = $e instanceof HttpExceptionInterface ? $e->getStatusCode() : 500;
+                $status = static::getExceptionStatusCode($e);
 
                 $existingMeta = $context->effects['returnsMeta'] ?? [];
                 $existingMeta[$index] = ['status' => $status];
@@ -65,5 +69,16 @@ class SupportJson extends ComponentHook
             ->filter(fn ($attr) => $attr instanceof BaseJson)
             ->filter(fn ($attr) => $attr->getName() === $method)
             ->isNotEmpty();
+    }
+
+    protected static function getExceptionStatusCode(\Throwable $e)
+    {
+        return match (true) {
+            $e instanceof HttpExceptionInterface => $e->getStatusCode(),
+            $e instanceof HttpResponseException => $e->getResponse()->getStatusCode(),
+            $e instanceof AuthorizationException => $e->status() ?? 403,
+            $e instanceof RecordsNotFoundException => 404,
+            default => 500
+        };
     }
 }
