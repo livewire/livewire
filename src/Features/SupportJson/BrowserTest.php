@@ -277,4 +277,63 @@ class BrowserTest extends BrowserTestCase
         ->assertSeeIn('@error', 'error: 422')
         ;
     }
+
+    public function test_json_method_rejects_promise_with_correct_status_code()
+    {
+        Livewire::visit(new class extends Component {
+            public $status = '';
+            public $body = '';
+
+            #[Json]
+            public function forbidden()
+            {
+                throw new \Illuminate\Auth\Access\AuthorizationException();
+            }
+
+            #[Json]
+            public function deniedAsNotFound()
+            {
+                throw new \Illuminate\Auth\Access\AuthorizationException()->withStatus(404);
+            }
+
+            #[Json]
+            public function modelNotFound()
+            {
+                throw new \Illuminate\Database\Eloquent\ModelNotFoundException();
+            }
+
+            public function render()
+            {
+                return <<<'HTML'
+                <div>
+                    <button dusk="call-forbidden" @click="$wire.forbidden().catch(e => { $wire.status = String(e.status); $wire.body = 'rejected' })">Call forbidden</button>
+                    <button dusk="call-deniedAsNotFound" @click="$wire.deniedAsNotFound().catch(e => { $wire.status = String(e.status); $wire.body = 'denied as not found' })">Call deniedAsNotFound</button>
+                    <button dusk="call-modelNotFound" @click="$wire.modelNotFound().catch(e => { $wire.status = String(e.status); $wire.body = 'not found' })">Call modelNotFound</button>
+
+                    <span dusk="status" wire:text="status"></span>
+                    <span dusk="body" wire:text="body"></span>
+                </div>
+                HTML;
+            }
+        })
+        ->waitForLivewireToLoad()
+        // general authorization exception
+        ->click('@call-forbidden')
+        ->waitForTextIn('@body', 'rejected')
+        ->assertSeeIn('@status', '403')
+        ->assertMissing('#livewire-error')
+
+        // authorization denied as not found
+        ->click('@call-deniedAsNotFound')
+        ->waitForTextIn('@body', 'denied as not found')
+        ->assertSeeIn('@status', '404')
+        ->assertMissing('#livewire-error')
+
+        // model not found exception
+        ->click('@call-modelNotFound')
+        ->waitForTextIn('@body', 'not found')
+        ->assertSeeIn('@status', '404')
+        ->assertMissing('#livewire-error')
+        ;
+    }
 }
