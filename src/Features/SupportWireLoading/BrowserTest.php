@@ -8,6 +8,50 @@ use Livewire\Livewire;
 
 class BrowserTest extends \Tests\BrowserTestCase
 {
+    public function setUp(): void
+    {
+        parent::setUp();
+
+        @unlink(static::releasedRequestFile());
+        @unlink(static::heldRequestsFile());
+    }
+
+    // Some tests below hold their Livewire request open on the server until the test releases it, so loading states are
+    // asserted while a request is known to be in flight instead of racing a fixed sleep against Dusk's own timing...
+    public static function holdRequestUntilReleased()
+    {
+        file_put_contents(static::heldRequestsFile(), "held\n", FILE_APPEND | LOCK_EX);
+
+        // Give up eventually so a request that is never released can't block the test server forever...
+        $giveUpAt = microtime(true) + 10;
+
+        // Each release lets exactly one held request through...
+        while (! @unlink(static::releasedRequestFile()) && microtime(true) < $giveUpAt) {
+            usleep(10 * 1000);
+        }
+    }
+
+    public static function releaseHeldRequest()
+    {
+        // Not touch(): the held request may delete the file between touch()'s create and its timestamp update...
+        file_put_contents(static::releasedRequestFile(), '');
+    }
+
+    public static function heldRequestCount()
+    {
+        return count(@file(static::heldRequestsFile()) ?: []);
+    }
+
+    protected static function releasedRequestFile()
+    {
+        return sys_get_temp_dir().'/livewire-wire-loading-released-request';
+    }
+
+    protected static function heldRequestsFile()
+    {
+        return sys_get_temp_dir().'/livewire-wire-loading-held-requests';
+    }
+
     function test_can_wire_target_to_a_form_object_property()
     {
         Livewire::visit(new class extends Component {
@@ -708,7 +752,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         Livewire::visit([
             new class extends \Livewire\Component {
                 public function slowRequest() {
-                    usleep(500 * 1000); // 500ms
+                    BrowserTest::holdRequestUntilReleased();
                 }
 
                 public function render() {
@@ -733,12 +777,12 @@ class BrowserTest extends \Tests\BrowserTestCase
             ->assertMissing('@island-loading')
 
             ->click('@component-slow-request')
-            // Wait for the Livewire request to start...
-            ->pause(10)
-            ->assertVisible('@component-loading')
+            // Wait for the Livewire request to start (it is held on the server until released)...
+            ->waitFor('@component-loading')
             ->assertMissing('@island-loading')
 
-            // Wait for the Livewire request to finish...
+            // Let the Livewire request finish...
+            ->tap(fn () => static::releaseHeldRequest())
             ->waitUntilMissingText('Loading...')
 
             ->assertMissing('@component-loading')
@@ -751,7 +795,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         Livewire::visit([
             new class extends \Livewire\Component {
                 public function slowRequest() {
-                    usleep(500 * 1000); // 500ms
+                    BrowserTest::holdRequestUntilReleased();
                 }
 
                 public function render() {
@@ -776,12 +820,12 @@ class BrowserTest extends \Tests\BrowserTestCase
             ->assertMissing('@island-loading')
 
             ->click('@island-slow-request')
-            // Wait for the Livewire request to start...
-            ->pause(10)
+            // Wait for the Livewire request to start (it is held on the server until released)...
+            ->waitFor('@island-loading')
             ->assertMissing('@component-loading')
-            ->assertVisible('@island-loading')
 
-            // Wait for the Livewire request to finish...
+            // Let the Livewire request finish...
+            ->tap(fn () => static::releaseHeldRequest())
             ->waitUntilMissingText('Island loading...')
 
             ->assertMissing('@component-loading')
@@ -794,7 +838,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         Livewire::visit([
             new class extends \Livewire\Component {
                 public function slowRequest() {
-                    usleep(500 * 1000); // 500ms
+                    BrowserTest::holdRequestUntilReleased();
                 }
 
                 public function render() {
@@ -821,27 +865,24 @@ class BrowserTest extends \Tests\BrowserTestCase
             // Run the component request and then the island request...
 
             ->click('@component-slow-request')
-            // Wait for the component request to start...
-            ->pause(10)
-            ->assertVisible('@component-loading')
+            // Wait for the component request to start (it is held on the server until released)...
+            ->waitFor('@component-loading')
             ->assertMissing('@island-loading')
-
-            // Wait a bit before starting the island request...
-            ->pause(200)
 
             ->click('@island-slow-request')
             // Wait for the island request to start...
-            ->pause(10)
+            ->waitFor('@island-loading')
             ->assertVisible('@component-loading')
-            ->assertVisible('@island-loading')
 
-            // Wait for the component request to finish...
+            // Let the component request finish (the island request is held next)...
+            ->tap(fn () => static::releaseHeldRequest())
             ->waitUntilMissingText('Loading...')
 
             ->assertMissing('@component-loading')
             ->assertVisible('@island-loading')
 
-            // Wait for the island request to finish...
+            // Let the island request finish...
+            ->tap(fn () => static::releaseHeldRequest())
             ->waitUntilMissingText('Island loading...')
 
             ->assertMissing('@component-loading')
@@ -850,27 +891,24 @@ class BrowserTest extends \Tests\BrowserTestCase
             // Run the island request and then the component request...
 
             ->click('@island-slow-request')
-            // Wait for the island request to start...
-            ->pause(10)
+            // Wait for the island request to start (it is held on the server until released)...
+            ->waitFor('@island-loading')
             ->assertMissing('@component-loading')
-            ->assertVisible('@island-loading')
-
-            // Wait a bit before starting the component request...
-            ->pause(200)
 
             ->click('@component-slow-request')
             // Wait for the component request to start...
-            ->pause(10)
-            ->assertVisible('@component-loading')
+            ->waitFor('@component-loading')
             ->assertVisible('@island-loading')
 
-            // Wait for the island request to finish...
+            // Let the island request finish (the component request is held next)...
+            ->tap(fn () => static::releaseHeldRequest())
             ->waitUntilMissingText('Island loading...')
 
             ->assertVisible('@component-loading')
             ->assertMissing('@island-loading')
 
-            // Wait for the component request to finish...
+            // Let the component request finish...
+            ->tap(fn () => static::releaseHeldRequest())
             ->waitUntilMissingText('Loading...')
 
             ->assertMissing('@component-loading')
@@ -883,7 +921,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         Livewire::visit([
             new class extends \Livewire\Component {
                 public function slowRequest() {
-                    usleep(500 * 1000); // 500ms
+                    BrowserTest::holdRequestUntilReleased();
                 }
 
                 public function render() {
@@ -916,16 +954,16 @@ class BrowserTest extends \Tests\BrowserTestCase
             ->assertMissing('@island-loading-targeted-other')
 
             ->click('@component-slow-request')
-            // Wait for the component request to start...
-            ->pause(10)
-            ->assertVisible('@component-loading')
+            // Wait for the component request to start (it is held on the server until released)...
+            ->waitFor('@component-loading')
             ->assertVisible('@component-loading-targeted')
             ->assertMissing('@component-loading-targeted-other')
             ->assertMissing('@island-loading')
             ->assertVisible('@island-loading-targeted')
             ->assertMissing('@island-loading-targeted-other')
 
-            // Wait for the component request to finish...
+            // Let the component request finish...
+            ->tap(fn () => static::releaseHeldRequest())
             ->waitUntilMissingText('Loading...')
 
             ->assertMissing('@component-loading')
@@ -942,7 +980,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         Livewire::visit([
             new class extends \Livewire\Component {
                 public function slowRequest() {
-                    usleep(500 * 1000); // 500ms
+                    BrowserTest::holdRequestUntilReleased();
                 }
 
                 public function render() {
@@ -975,16 +1013,16 @@ class BrowserTest extends \Tests\BrowserTestCase
             ->assertMissing('@island-loading-targeted-other')
 
             ->click('@island-slow-request')
-            // Wait for the island request to start...
-            ->pause(10)
+            // Wait for the island request to start (it is held on the server until released)...
+            ->waitFor('@island-loading')
             ->assertMissing('@component-loading')
             ->assertVisible('@component-loading-targeted')
             ->assertMissing('@component-loading-targeted-other')
-            ->assertVisible('@island-loading')
             ->assertVisible('@island-loading-targeted')
             ->assertMissing('@island-loading-targeted-other')
 
-            // Wait for the island request to finish...
+            // Let the island request finish...
+            ->tap(fn () => static::releaseHeldRequest())
             ->waitUntilMissingText('Island loading...')
 
             ->assertMissing('@component-loading')
@@ -1001,7 +1039,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         Livewire::visit([
             new class extends \Livewire\Component {
                 public function slowRequest() {
-                    usleep(500 * 1000); // 500ms
+                    BrowserTest::holdRequestUntilReleased();
                 }
 
                 public function render() {
@@ -1026,27 +1064,23 @@ class BrowserTest extends \Tests\BrowserTestCase
             ->assertMissing('@island-loading')
 
             ->click('@component-slow-request')
-            // Wait for the component request to start...
-            ->pause(10)
-            ->assertVisible('@component-loading')
+            // Wait for the component request to start (it is held on the server until released)...
+            ->waitFor('@component-loading')
             ->assertMissing('@island-loading')
 
-            // Pause for a bit before starting the second request...
-            ->pause(300)
-
+            // Start the second request while the first one is still running...
             ->click('@component-slow-request')
-            // Wait for the component request to start...
-            ->pause(10)
             ->assertVisible('@component-loading')
             ->assertMissing('@island-loading')
 
-            // Pause for long enough for the first request to finish if it were to continue to run...
-            ->pause(300)
+            // Let the first request finish, and wait for the second one to reach the server...
+            ->tap(fn () => static::releaseHeldRequest())
+            ->waitUsing(5, 25, fn () => static::heldRequestCount() === 2)
             ->assertVisible('@component-loading')
             ->assertMissing('@island-loading')
 
-            // Pause for long enough for the second request to finish if it were to continue to run...
-            ->pause(300)
+            // Let the second request finish...
+            ->tap(fn () => static::releaseHeldRequest())
             ->waitUntilMissingText('Loading...')
             ->assertMissing('@component-loading')
             ->assertMissing('@island-loading')
@@ -1058,7 +1092,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         Livewire::visit([
             new class extends \Livewire\Component {
                 public function slowRequest() {
-                    usleep(500 * 1000); // 500ms
+                    BrowserTest::holdRequestUntilReleased();
                 }
 
                 public function render() {
@@ -1083,27 +1117,23 @@ class BrowserTest extends \Tests\BrowserTestCase
             ->assertMissing('@island-loading')
 
             ->click('@island-slow-request')
-            // Wait for the island request to start...
-            ->pause(10)
+            // Wait for the island request to start (it is held on the server until released)...
+            ->waitFor('@island-loading')
             ->assertMissing('@component-loading')
-            ->assertVisible('@island-loading')
 
-            // Pause for a bit before starting the second request...
-            ->pause(300)
-
+            // Start the second request while the first one is still running...
             ->click('@island-slow-request')
-            // Wait for the island request to start...
-            ->pause(10)
             ->assertMissing('@component-loading')
             ->assertVisible('@island-loading')
 
-            // Pause for long enough for the first request to finish if it were to continue to run...
-            ->pause(300)
+            // Let the first request finish, and wait for the second one to reach the server...
+            ->tap(fn () => static::releaseHeldRequest())
+            ->waitUsing(5, 25, fn () => static::heldRequestCount() === 2)
             ->assertMissing('@component-loading')
             ->assertVisible('@island-loading')
 
-            // Pause for long enough for the second request to finish if it were to continue to run...
-            ->pause(300)
+            // Let the second request finish...
+            ->tap(fn () => static::releaseHeldRequest())
             ->waitUntilMissingText('Island loading...')
             ->assertMissing('@component-loading')
             ->assertMissing('@island-loading')
@@ -1115,7 +1145,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         Livewire::visit([
             new class extends \Livewire\Component {
                 public function slowRequest() {
-                    usleep(500 * 1000); // 500ms
+                    BrowserTest::holdRequestUntilReleased();
                 }
 
                 public function render() {
@@ -1134,9 +1164,7 @@ class BrowserTest extends \Tests\BrowserTestCase
                     @script
                     <script>
                         this.interceptMessage(({ message }) => {
-                            setTimeout(() => {
-                                message.cancel();
-                            }, 200);
+                            window.cancelMessage = () => message.cancel()
                         })
                     </script>
                     @endscript
@@ -1149,15 +1177,17 @@ class BrowserTest extends \Tests\BrowserTestCase
             ->assertMissing('@island-loading')
 
             ->click('@component-slow-request')
-            // Wait for the component request to start...
-            ->pause(10)
-            ->assertVisible('@component-loading')
+            // Wait for the component request to start (it is held on the server until released)...
+            ->waitFor('@component-loading')
             ->assertMissing('@island-loading')
 
-            // The request is scheduled to be cancelled after 200ms, so we pause for a bit longer than that...
-            ->pause(300)
-            ->assertMissing('@component-loading')
+            // Cancel the request while it is still held on the server, so only the cancellation can clear loading...
+            ->tap(fn ($browser) => $browser->script('window.cancelMessage()'))
+            ->waitUntilMissing('@component-loading')
             ->assertMissing('@island-loading')
+
+            // Let the server finish the abandoned request...
+            ->tap(fn () => static::releaseHeldRequest())
             ;
     }
 
@@ -1166,7 +1196,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         Livewire::visit([
             new class extends \Livewire\Component {
                 public function slowRequest() {
-                    usleep(500 * 1000); // 500ms
+                    BrowserTest::holdRequestUntilReleased();
                 }
 
                 public function render() {
@@ -1185,9 +1215,7 @@ class BrowserTest extends \Tests\BrowserTestCase
                     @script
                     <script>
                         this.interceptMessage(({ message }) => {
-                            setTimeout(() => {
-                                message.cancel();
-                            }, 200);
+                            window.cancelMessage = () => message.cancel()
                         })
                     </script>
                     @endscript
@@ -1200,13 +1228,17 @@ class BrowserTest extends \Tests\BrowserTestCase
             ->assertMissing('@island-loading')
 
             ->click('@island-slow-request')
+            // Wait for the island request to start (it is held on the server until released)...
+            ->waitFor('@island-loading')
             ->assertMissing('@component-loading')
-            ->waitUntil("document.querySelector('[dusk=\"island-loading\"]')?.offsetParent !== null")
 
-            // The request is scheduled to be cancelled after 200ms...
-            ->waitUntil("document.querySelector('[dusk=\"island-loading\"]')?.offsetParent === null")
+            // Cancel the request while it is still held on the server, so only the cancellation can clear loading...
+            ->tap(fn ($browser) => $browser->script('window.cancelMessage()'))
+            ->waitUntilMissing('@island-loading')
             ->assertMissing('@component-loading')
-            ->assertMissing('@island-loading')
+
+            // Let the server finish the abandoned request...
+            ->tap(fn () => static::releaseHeldRequest())
             ;
     }
 
