@@ -6,16 +6,25 @@ use PHPUnit\Framework\Assert as PHPUnit;
 
 trait TestsEvents
 {
+    /**
+     * @return $this
+     */
     public function dispatch($event, ...$parameters)
     {
         return $this->call('__dispatch', $event, $parameters);
     }
 
+    /**
+     * @return $this
+     */
     public function fireEvent($event, ...$parameters)
     {
         return $this->dispatch($event, ...$parameters);
     }
 
+    /**
+     * @return $this
+     */
     public function assertDispatched($event, ...$params)
     {
         $result = $this->testDispatched($event, $params);
@@ -25,6 +34,9 @@ trait TestsEvents
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function assertNotDispatched($event, ...$params)
     {
         $result = $this->testDispatched($event, $params);
@@ -34,6 +46,9 @@ trait TestsEvents
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function assertDispatchedTo($target, $event, ...$params)
     {
         $this->assertDispatched($event, ...$params);
