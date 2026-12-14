@@ -130,9 +130,7 @@ class CacheManager
         $this->ensureCacheDirectoryExists();
         File::makeDirectory($this->cacheDirectory . '/views', 0777, true, true);
 
-        File::replace($viewPath, $contents);
-
-        $this->prepareGeneratedFileForCompilation($viewPath);
+        $this->writeGeneratedBladeFile($viewPath, $contents);
     }
 
     public function writeScriptFile(string $sourcePath, string $contents): void
@@ -172,9 +170,7 @@ class CacheManager
         $this->ensureCacheDirectoryExists();
         File::makeDirectory($this->cacheDirectory . '/placeholders', 0777, true, true);
 
-        File::replace($placeholderPath, $contents);
-
-        $this->prepareGeneratedFileForCompilation($placeholderPath);
+        $this->writeGeneratedBladeFile($placeholderPath, $contents);
     }
 
     public function writeIslandFile(string $sourcePath, string $contents): void
@@ -184,9 +180,23 @@ class CacheManager
         $this->ensureCacheDirectoryExists();
         File::makeDirectory($this->cacheDirectory . '/views', 0777, true, true);
 
-        File::replace($viewPath, $contents);
+        $this->writeGeneratedBladeFile($viewPath, $contents);
+    }
 
-        $this->prepareGeneratedFileForCompilation($viewPath);
+    protected function writeGeneratedBladeFile(string $path, string $contents): void
+    {
+        // If the file already holds these exact contents (another request compiled the
+        // same component a moment ago), that request may be about to include the
+        // compiled Blade view. So instead of deleting it, we only refresh the timestamp...
+        if (file_exists($path) && file_get_contents($path) === $contents) {
+            touch($path, time() - 1);
+
+            return;
+        }
+
+        File::replace($path, $contents);
+
+        $this->prepareGeneratedFileForCompilation($path);
     }
 
     public function invalidateOpCache(string $sourcePath): void
