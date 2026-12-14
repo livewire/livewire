@@ -81,9 +81,10 @@ export default function (Alpine) {
         showProgressBar && showAndStartProgressBar()
 
         fetchHtmlOrUsePrefetchedHtml(destination, (html, finalDestination) => {
-            // The request may have been redirected off to another origin. We can't
-            // swap that page into this document, so let the browser visit it...
-            if (! isSameOrigin(finalDestination)) return visitNatively(finalDestination)
+            // The request may have been redirected off to another origin, or answered
+            // with something other than a page. We can't swap either into this
+            // document, so let the browser visit it...
+            if (html === null || ! isSameOrigin(finalDestination)) return visitNatively(finalDestination)
 
             // Fire the navigating event, allowing listeners to register onSwap callbacks
             let swapCallbacks = []

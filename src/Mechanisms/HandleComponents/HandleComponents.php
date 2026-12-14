@@ -400,7 +400,7 @@ class HandleComponents extends Mechanism
 
         // If we don't, let's check to see if it's a typed property and fetch the synth that way...
         $parent = str($path)->contains('.')
-            ? data_get($context->component, str($path)->beforeLast('.')->toString())
+            ? $this->getFromPath($context->component, str($path)->beforeLast('.')->toString())
             : $context->component;
 
         $childKey = str($path)->afterLast('.');
@@ -418,6 +418,29 @@ class HandleComponents extends Mechanism
         }
 
         return $value;
+    }
+
+    // Read a dot path that came from the browser. It starts at a public
+    // property and steps through each value's synth, like an update does...
+    public function getFromPath($component, $path)
+    {
+        $segments = explode('.', $path);
+
+        $properties = $component->all();
+
+        if (! array_key_exists($property = array_shift($segments), $properties)) return null;
+
+        $target = $properties[$property];
+
+        $context = new ComponentContext($component);
+
+        foreach ($segments as $segment) {
+            if (! is_array($target) && ! is_object($target)) return null;
+
+            $target = $this->propertySynth($target, $context, $path)->get($target, $segment);
+        }
+
+        return $target;
     }
 
     protected function getMetaForPath($raw, $path)

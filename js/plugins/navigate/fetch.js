@@ -41,6 +41,11 @@ export function performFetch(uri, callback) {
 
         status = response.status
 
+        // Only an HTML page can be swapped into this document.
+        let contentType = (response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()
+
+        if (contentType !== 'text/html') return null
+
         return response.text()
     }).then(html => {
         callback(html, finalDestination, status)
