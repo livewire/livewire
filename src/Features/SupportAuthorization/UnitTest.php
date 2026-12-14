@@ -989,6 +989,25 @@ class UnitTest extends TestCase
 
         $this->assertFalse(Session::has('exception-hook-triggered'));
     }
+
+    public function test_json_method_is_not_authorized_again_after_method_runs()
+    {
+        Gate::define('publish', fn () => Session::missing('published'));
+
+        Livewire::actingAs(AuthorizationUser::find(1))
+            ->test(new class extends TestComponent {
+                #[\Livewire\Attributes\Json]
+                #[BaseAuthorize('publish')]
+                public function publish()
+                {
+                    Session::put('published', true);
+                }
+            })
+            ->call('publish')
+            ->assertOk();
+
+        $this->assertTrue(Session::has('published'));
+    }
 }
 
 class AuthorizationUser extends AuthUser
