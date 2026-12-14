@@ -124,9 +124,9 @@ class ComponentHookRegistry
                 }
             }
 
-            return function (...$forwards) use ($forwardCallbacks) {
+            return function (&$forward = null, ...$extras) use ($forwardCallbacks) {
                 foreach ($forwardCallbacks as $callback) {
-                    $callback(...$forwards);
+                    $callback($forward, ...$extras);
                 }
             };
         };
