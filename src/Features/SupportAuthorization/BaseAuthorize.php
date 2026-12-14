@@ -20,39 +20,54 @@ class BaseAuthorize extends LivewireAttribute
         public array|string|null $argument = null,
     ) {}
 
+    protected $exception;
+
+    public function getException()
+    {
+        return $this->exception;
+    }
+
     public function call(array $parameters, ?\Closure $returnEarly = null) : bool
     {
         $authorized = false;
 
+        $this->exception = null;
+
         wrap($this->component)->tap(function () use ($parameters, &$authorized) {
-            // Authorize defined gate or class name
-            if (is_null($this->argument)) {
-                $this->authorize($this->ability);
+            try {
+                // Authorize defined gate or class name
+                if (is_null($this->argument)) {
+                    $this->authorize($this->ability);
+
+                    $authorized = true;
+    
+                    return;
+                }
+    
+                // Resolve method dependencies lazily, then reuse them for multi-argument authorization checks...
+                $methodDependencies = null;
+                $resolveMethodDependencies = function () use (&$methodDependencies, $parameters): array {
+                    return $methodDependencies ??= ImplicitlyBoundMethod::resolveMethodDependencies(
+                        app(),
+                        [$this->component, $this->getName()],
+                        $parameters,
+                    );
+                };
+    
+                // Resolve each argument (prioritize method parameters first, then component properties)
+                $resolved = [];
+                foreach (Arr::wrap($this->argument) as $arg) {
+                    $resolved[] = $this->resolveArgument($arg, $resolveMethodDependencies);
+                }
+    
+                $this->authorize($this->ability, $resolved);
 
                 $authorized = true;
-    
-                return;
-            }
-    
-            // Resolve method dependencies lazily, then reuse them for multi-argument authorization checks...
-            $methodDependencies = null;
-            $resolveMethodDependencies = function () use (&$methodDependencies, $parameters): array {
-                return $methodDependencies ??= ImplicitlyBoundMethod::resolveMethodDependencies(
-                    app(),
-                    [$this->component, $this->getName()],
-                    $parameters,
-                );
-            };
-    
-            // Resolve each argument (prioritize method parameters first, then component properties)
-            $resolved = [];
-            foreach (Arr::wrap($this->argument) as $arg) {
-                $resolved[] = $this->resolveArgument($arg, $resolveMethodDependencies);
-            }
-    
-            $this->authorize($this->ability, $resolved);
+            } catch (\Throwable $e) {
+                $this->exception = $e;
 
-            $authorized = true;
+                throw $e;
+            }
         });
 
         // When the component's exception() hook stops propagation, return early,
