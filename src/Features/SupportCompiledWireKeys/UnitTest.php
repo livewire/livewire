@@ -652,6 +652,23 @@ class UnitTest extends \Tests\TestCase
         ], $childKeys);
     }
 
+    public function test_when_using_a_for_else_statement_a_child_after_it_keeps_its_key_when_items_are_added()
+    {
+        app('livewire')->component('keys-parent-with-for-else-and-sibling', KeysParentWithForElseAndSibling::class);
+        app('livewire')->component('keys-child', KeysChild::class);
+
+        $component = Livewire::test(KeysParentWithForElseAndSibling::class);
+
+        $keysBefore = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
+
+        $component->call('add');
+
+        $keysAfter = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
+
+        $this->assertEquals($keysBefore, $keysAfter);
+        $this->assertEquals([], SupportCompiledWireKeys::$loopStack);
+    }
+
     public function test_loop_stack_defaults_are_correctly_set()
     {
         $this->assertEquals([], SupportCompiledWireKeys::$loopStack);
@@ -1483,6 +1500,30 @@ class KeysParentWithForElse extends Component
                     <livewire:keys-child item="empty" />
                 </div>
             @endforelse
+        </div>
+        HTML;
+    }
+}
+
+class KeysParentWithForElseAndSibling extends Component
+{
+    public $items = ['B', 'D'];
+
+    public function add() {
+        $this->items[] = 'E';
+    }
+
+    public function render()
+    {
+        return <<<'HTML'
+        <div>
+            @forelse ($items as $item)
+                <span>{{ $item }}</span>
+            @empty
+                <span>Nothing</span>
+            @endforelse
+
+            <livewire:keys-child item="sibling" />
         </div>
         HTML;
     }
