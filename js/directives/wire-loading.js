@@ -107,7 +107,7 @@ function applyDelay(directive) {
 }
 
 function whenTargetsArePartOfRequest(component, el, targets, inverted, [ startLoading, endLoading ]) {
-    return interceptMessage(({ message, onSend, onSuccess, onFinish }) => {
+    return interceptMessage(({ message, onSend, onSuccess, onCancel, onError, onFailure, onFinish }) => {
         if (component !== message.component) return
 
         // When explicit targets are set via wire:target, skip island scope filtering
@@ -169,7 +169,21 @@ function whenTargetsArePartOfRequest(component, el, targets, inverted, [ startLo
             })
         })
 
-        // Clear loading on cancel/error/failure (onFinish fires immediately on these paths)
+        // Clear loading as soon as a request is cancelled, errors or fails. This must happen
+        // before any interceptor's onFinish runs (like the one that re-enables a form locked
+        // by wire:submit), otherwise the attribute we restore here would be the stale,
+        // already-disabled state captured when loading started and would be re-applied
+        // after the form was unlocked...
+        let clearOnUnsuccessful = () => {
+            stopWaitingForNavigation()
+
+            finishLoading()
+        }
+
+        onCancel(clearOnUnsuccessful)
+        onError(clearOnUnsuccessful)
+        onFailure(clearOnUnsuccessful)
+
         onFinish(() => {
             stopWaitingForNavigation()
 
