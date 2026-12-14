@@ -312,6 +312,15 @@ class UnitTest extends \Tests\TestCase
         })->call('triggerRedirect');
     }
 
+    public function test_mount_redirect_on_page_route_ignores_request_headers()
+    {
+        Route::get('/redirects-on-mount', TriggersRedirectOnMountStub::class)->middleware('web');
+
+        $this->withHeader('X-Livewire', 'true')
+            ->get('/redirects-on-mount')
+            ->assertRedirect('/local');
+    }
+
     protected function registerNamedRoute()
     {
         Route::get('foo', function () {

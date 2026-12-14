@@ -58,7 +58,7 @@ class SupportRedirects extends ComponentHook
             $to = static::resolveComponentUrl($to);
         }
 
-        if ($to && ! app(HandleRequests::class)->isLivewireRequest()) {
+        if ($to && ! app(HandleRequests::class)->isLivewireRoute()) {
             abort(redirect($to));
         }
 
