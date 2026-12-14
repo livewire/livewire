@@ -2,6 +2,7 @@
 
 namespace Livewire\Features\SupportConsoleCommands\Commands;
 
+use Aws\S3\Exception\S3Exception;
 use Aws\S3\S3Client;
 use function array_merge;
 use function Livewire\invade;
@@ -83,7 +84,11 @@ class S3CleanupCommand extends Command
             $existingConfiguration = $client->getBucketLifecycleConfiguration([
                 'Bucket' => $bucket,
             ]);
-        } catch (\Exception $e) {
+        } catch (S3Exception $e) {
+            if ($e->getAwsErrorCode() !== 'NoSuchLifecycleConfiguration') {
+                throw $e;
+            }
+
             // if no configuration exists, we'll just ignore the error and continue.
             $existingConfiguration = null;
         }
