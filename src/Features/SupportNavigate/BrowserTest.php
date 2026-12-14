@@ -2039,13 +2039,13 @@ class FirstPage extends Component
             <a href="/first" download wire:navigate dusk="link.to.download">Download first page</a>
             <a href="mailto:team@example.com" wire:navigate dusk="link.to.mailto">Email team</a>
             <a href="tel:+123456789" wire:navigate dusk="link.to.tel">Call team</a>
-            <a href="/plain-text" wire:navigate dusk="link.to.plain.text">Plain text</a>
             <a href="/second" wire:navigate.hover dusk="link.to.second">Go to second page</a>
             <a href="/third" wire:navigate.hover dusk="link.to.third">Go to slow third page</a>
             <a href="/second-remote-asset" wire:navigate.hover dusk="link.to.asset">Go to asset page</a>
             <button type="button" wire:click="redirectToPageTwoUsingNavigate" dusk="redirect.to.second">Redirect to second page</button>
             <a href="/redirect-to-second" wire:navigate dusk="redirect.to.second.link">Redirect to second page from link</a>
             <button type="button" wire:click="redirectToPageTwoUsingNavigateAndDestroyingSession" dusk="redirect.to.second.and.destroy.session">Redirect to second page and destroy session</button>
+            <a href="/plain-text" wire:navigate dusk="link.to.plain.text">Plain text</a>
 
             <a href="/first" wire:navigate dusk="link.to.first.no.wire.current">First (no wire:current)</a>
             <a href="/second" wire:navigate dusk="link.to.second.no.wire.current">Second (no wire:current)</a>
