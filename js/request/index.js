@@ -344,27 +344,19 @@ function sendMessages() {
             stream: async ({ response }) => {
                 request.invokeOnStream({ response })
 
-                let finalResponse = ''
+                if (request.isCancelled()) return ''
 
-                try {
-                    finalResponse = await interceptStreamAndReturnFinalResponse(response, async json => {
-                        let componentId = json.id
+                return await interceptStreamAndReturnFinalResponse(response, async json => {
+                    let componentId = json.id
 
-                        for (let message of request.messages) {
-                            if (message.component.id === componentId) {
-                                await message.invokeOnStream({ json })
-                            }
+                    for (let message of request.messages) {
+                        if (message.component.id === componentId) {
+                            await message.invokeOnStream({ json })
                         }
+                    }
 
-                        trigger('stream', json)
-                    })
-                } catch (e) {
-                    request.cancel()
-
-                    throw e
-                }
-
-                return finalResponse
+                    trigger('stream', json)
+                })
             },
             parsed: ({ response, responseBody }) => {
                 request.invokeOnParsed({ response, body: responseBody })
@@ -554,14 +546,29 @@ async function sendRequest(request, handlers) {
         return
     }
 
+    if (request.isCancelled()) return
+
     handlers.response({ response })
+
+    if (request.isCancelled()) return
 
     let responseBody = null
 
-    if (response.headers.has('X-Livewire-Stream')) {
-        responseBody = await handlers.stream({ response })
-    } else {
-        responseBody = await response.text()
+    try {
+        if (response.headers.has('X-Livewire-Stream')) {
+            responseBody = await handlers.stream({ response })
+        } else {
+            responseBody = await response.text()
+        }
+    } catch (e) {
+        if (request.isCancelled()) return
+
+        request.controller.abort()
+
+        handlers.failure({ error: e })
+        handlers.finish()
+
+        return
     }
 
     if (request.isCancelled()) return
@@ -628,21 +635,27 @@ async function interceptStreamAndReturnFinalResponse(response, callback) {
     let reader = response.body.getReader()
     let remainingResponse = ''
 
-    while (true) {
-        let { done, value: chunk } = await reader.read()
+    try {
+        while (true) {
+            let { done, value: chunk } = await reader.read()
 
-        let decoder = new TextDecoder
-        let output = decoder.decode(chunk)
+            let decoder = new TextDecoder
+            let output = decoder.decode(chunk)
 
-        let [ streams, remaining ] = extractStreamObjects(remainingResponse + output)
+            let [ streams, remaining ] = extractStreamObjects(remainingResponse + output)
 
-        for (let stream of streams) {
-            await callback(stream)
+            for (let stream of streams) {
+                await callback(stream)
+            }
+
+            remainingResponse = remaining
+
+            if (done) return remainingResponse
         }
+    } catch (e) {
+        Promise.resolve(reader.cancel?.()).catch(() => {})
 
-        remainingResponse = remaining
-
-        if (done) return remainingResponse
+        throw e
     }
 }
 
