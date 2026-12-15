@@ -72,7 +72,11 @@ export class MessageRequest {
     invokeOnFailure({ error }) {
         this.interceptors.forEach(interceptor => interceptor.onFailure({ error }))
 
-        this.messages.forEach(message => message.invokeOnFailure(error))
+        this.messages.forEach(message => {
+            if (message.isCancelled()) return
+
+            message.invokeOnFailure(error)
+        })
     }
 
     invokeOnResponse({ response }) {
