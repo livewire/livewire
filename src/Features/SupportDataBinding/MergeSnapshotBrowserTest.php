@@ -328,4 +328,34 @@ class MergeSnapshotBrowserTest extends BrowserTestCase
             ->assertSeeIn('@items-count', 'Items: 2')
             ->assertSeeIn('@tags-count', 'Tags: 1');
     }
+
+    function test_resetting_empty_array_property_clears_wire_model_input_and_ephemeral_state()
+    {
+        Livewire::visit(new class extends Component {
+            public array $formData = [];
+
+            public function resetForm(): void
+            {
+                $this->reset('formData');
+            }
+
+            public function render()
+            {
+                return <<<'BLADE'
+                    <div>
+                        <input dusk="firstname" type="text" wire:model="formData.firstname" />
+                        <div dusk="ephemeral" x-text="$wire.formData.firstname || 'EMPTY'"></div>
+                        <button dusk="reset" type="button" wire:click="resetForm">Reset</button>
+                    </div>
+                BLADE;
+            }
+        })
+            ->type('@firstname', 'John')
+            ->pause(50)
+            ->assertValue('@firstname', 'John')
+            ->assertSeeIn('@ephemeral', 'John')
+            ->waitForLivewire()->click('@reset')
+            ->assertValue('@firstname', '')
+            ->assertSeeIn('@ephemeral', 'EMPTY');
+    }
 }
