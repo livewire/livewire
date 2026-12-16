@@ -129,7 +129,10 @@ export function dataSet(object, key, value) {
     // This prevents JavaScript from filling intermediate indices with nulls
     // (e.g., arr[1000] = true creates 1000 null entries in a JS array).
     // We only convert when the key would create gaps (key > length), not when appending.
-    if (isArray(object[firstSegment]) && isNumeric(nextSegment) && parseInt(nextSegment) > object[firstSegment].length) {
+    // Also convert when setting a non-numeric key: arrays can't hold string keys
+    // when JSON-serialized, so setting `arr.foo` on `[]` would silently lose `foo`
+    // (PHP treats it as an associative array, which JSON-encodes as an object).
+    if (isArray(object[firstSegment]) && (! isNumeric(nextSegment) || parseInt(nextSegment) > object[firstSegment].length)) {
         object[firstSegment] = { ...object[firstSegment] }
     }
 
@@ -386,7 +389,10 @@ export function diffAndPatchRecursive(left, right, target) {
         let bNum = parseInt(b) || 0
         return bNum - aNum
     }).forEach(key => {
-        if (isArray(target)) {
+        // Arrays only use numeric indices, so string keys (e.g. set via
+        // wire:model="formData.firstname" on an empty array) must be deleted,
+        // not spliced.
+        if (isArray(target) && isNumeric(key)) {
             target.splice(parseInt(key), 1)
         } else {
             delete target[key]
