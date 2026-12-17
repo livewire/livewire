@@ -16,7 +16,7 @@ use Tests\TestComponent;
 
 class UnitTest extends \LegacyTests\Unit\TestCase
 {
-    function test_render_assertions_follow_the_latest_request()
+    public function test_render_assertions_follow_the_latest_request()
     {
         Livewire::test(NotificationBadgeForRenderAssertions::class)
             ->assertRenderNotSkipped()
@@ -37,7 +37,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertSee('Replacement');
     }
 
-    function test_render_skipped_assertion_fails_when_rendering_was_not_skipped()
+    public function test_render_skipped_assertion_fails_when_rendering_was_not_skipped()
     {
         $this->expectException(ExpectationFailedException::class);
         $this->expectExceptionMessage('Failed asserting that component rendering was skipped.');
@@ -47,7 +47,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertRenderSkipped();
     }
 
-    function test_render_not_skipped_assertion_fails_when_rendering_was_skipped()
+    public function test_render_not_skipped_assertion_fails_when_rendering_was_skipped()
     {
         $this->expectException(ExpectationFailedException::class);
         $this->expectExceptionMessage('Failed asserting that component rendering was not skipped.');
@@ -57,7 +57,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertRenderNotSkipped();
     }
 
-    function test_render_skipped_assertion_does_not_pass_for_a_failed_request()
+    public function test_render_skipped_assertion_does_not_pass_for_a_failed_request()
     {
         $this->expectException(ExpectationFailedException::class);
 
@@ -66,7 +66,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertRenderSkipped();
     }
 
-    function test_render_not_skipped_assertion_does_not_pass_for_a_failed_request()
+    public function test_render_not_skipped_assertion_does_not_pass_for_a_failed_request()
     {
         $this->expectException(ExpectationFailedException::class);
 
@@ -75,12 +75,12 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertRenderNotSkipped();
     }
 
-    function test_can_assert_see_livewire_on_standard_blade_view()
+    public function test_can_assert_see_livewire_on_standard_blade_view()
     {
         Artisan::call('make:livewire', ['name' => 'foo', '--class' => true]);
 
         $fakeClass = new class {
-            function getContent()
+            public function getContent()
             {
                 return view('render-component', [
                     'component' => 'foo',
@@ -93,7 +93,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $testResponse->assertSeeLivewire('foo');
     }
 
-    function test_can_test_component_using_magic_render()
+    public function test_can_test_component_using_magic_render()
     {
         mkdir($this->livewireViewsPath());
         file_put_contents($this->livewireViewsPath().'/foo.blade.php', <<<'PHP'
@@ -119,12 +119,12 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         Livewire::test('foo')->assertSee('Im foo');
     }
 
-    function test_can_assert_see_livewire_on_standard_blade_view_using_class_name()
+    public function test_can_assert_see_livewire_on_standard_blade_view_using_class_name()
     {
         Artisan::call('make:livewire', ['name' => 'foo', '--class' => true]);
 
         $fakeClass = new class {
-            function getContent()
+            public function getContent()
             {
                 return view('render-component', [
                     'component' => 'foo',
@@ -137,14 +137,14 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $testResponse->assertSeeLivewire(\App\Livewire\Foo::class);
     }
 
-    function test_assert_see_livewire_fails_when_the_component_is_not_present()
+    public function test_assert_see_livewire_fails_when_the_component_is_not_present()
     {
         $this->expectException(ExpectationFailedException::class);
 
         Artisan::call('make:livewire', ['name' => 'foo', '--class' => true]);
 
         $fakeClass = new class {
-            function getContent()
+            public function getContent()
             {
                 return view('null-view')->render();
             }
@@ -155,14 +155,14 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $testResponse->assertSeeLivewire('foo');
     }
 
-    function test_assert_see_livewire_fails_when_the_component_is_not_present_using_class_name()
+    public function test_assert_see_livewire_fails_when_the_component_is_not_present_using_class_name()
     {
         $this->expectException(ExpectationFailedException::class);
 
         Artisan::call('make:livewire', ['name' => 'foo', '--class' => true]);
 
         $fakeClass = new class {
-            function getContent()
+            public function getContent()
             {
                 return view('null-view')->render();
             }
@@ -173,10 +173,10 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $testResponse->assertSeeLivewire(\App\Livewire\Foo::class);
     }
 
-    function test_can_assert_dont_see_livewire_on_standard_blade_view()
+    public function test_can_assert_dont_see_livewire_on_standard_blade_view()
     {
         $fakeClass = new class {
-            function getContent()
+            public function getContent()
             {
                 return view('null-view')->render();
             }
@@ -187,14 +187,14 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $testResponse->assertDontSeeLivewire('foo');
     }
 
-    function test_assert_dont_see_livewire_fails_when_the_component_is_present()
+    public function test_assert_dont_see_livewire_fails_when_the_component_is_present()
     {
         $this->expectException(ExpectationFailedException::class);
 
         Artisan::call('make:livewire', ['name' => 'foo', '--class' => true]);
 
         $fakeClass = new class {
-            function getContent()
+            public function getContent()
             {
                 return view('render-component', [
                     'component' => 'foo',
@@ -207,14 +207,14 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $testResponse->assertDontSeeLivewire('foo');
     }
 
-    function test_assert_dont_see_livewire_fails_when_the_component_is_present_using_class_name()
+    public function test_assert_dont_see_livewire_fails_when_the_component_is_present_using_class_name()
     {
         $this->expectException(ExpectationFailedException::class);
 
         Artisan::call('make:livewire', ['name' => 'foo', '--class' => true]);
 
         $fakeClass = new class {
-            function getContent()
+            public function getContent()
             {
                 return view('render-component', [
                     'component' => 'foo',
@@ -227,12 +227,12 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $testResponse->assertDontSeeLivewire(\App\Livewire\Foo::class);
     }
 
-    function test_can_assert_dont_see_livewire_on_standard_blade_view_using_class_name()
+    public function test_can_assert_dont_see_livewire_on_standard_blade_view_using_class_name()
     {
         Artisan::call('make:livewire', ['name' => 'foo', '--class' => true]);
 
         $fakeClass = new class {
-            function getContent()
+            public function getContent()
             {
                 return view('null-view')->render();
             }
@@ -243,7 +243,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $testResponse->assertDontSeeLivewire(\App\Livewire\Foo::class);
     }
 
-    function test_can_assert_see_livewire_on_test_view()
+    public function test_can_assert_see_livewire_on_test_view()
     {
         Artisan::call('make:livewire', ['name' => 'foo', '--class' => true]);
 
@@ -254,7 +254,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $testView->assertSeeLivewire('foo');
     }
 
-    function test_can_assert_see_livewire_on_test_view_refering_by_subfolder_without_dot_index()
+    public function test_can_assert_see_livewire_on_test_view_refering_by_subfolder_without_dot_index()
     {
         Artisan::call('make:livewire', ['name' => 'bar.index', '--class' => true]);
 
@@ -265,7 +265,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $testView->assertSeeLivewire('bar');
     }
 
-    function test_can_assert_dont_see_livewire_on_test_view()
+    public function test_can_assert_dont_see_livewire_on_test_view()
     {
         Artisan::call('make:livewire', ['name' => 'foo', '--class' => true]);
 
@@ -273,14 +273,14 @@ class UnitTest extends \LegacyTests\Unit\TestCase
 
         $testView->assertDontSeeLivewire('foo');
     }
-    function test_cant_test_non_livewire_components()
+    public function test_cant_test_non_livewire_components()
     {
         $this->expectException(\Exception::class);
 
         Livewire::test(\stdClass::class);
     }
 
-    function test_livewire_route_works_with_user_route_with_the_same_signature()
+    public function test_livewire_route_works_with_user_route_with_the_same_signature()
     {
         Route::get('/{param1}/{param2}', function() {
             throw new \Exception('I shouldn\'t get executed!');
@@ -291,21 +291,21 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $this->assertTrue(true);
     }
 
-    function test_method_accepts_arguments_to_pass_to_mount()
+    public function test_method_accepts_arguments_to_pass_to_mount()
     {
         $component = Livewire::test(HasMountArguments::class, ['name' => 'foo']);
 
         $this->assertStringContainsString('foo', $component->html());
     }
 
-    function test_set_multiple_with_array()
+    public function test_set_multiple_with_array()
     {
         Livewire::test(HasMountArguments::class, ['name' => 'foo'])
             ->set(['name' => 'bar'])
             ->assertSetStrict('name', 'bar');
     }
 
-    function test_set_for_backed_enums()
+    public function test_set_for_backed_enums()
     {
         Livewire::test(ComponentWithEnums::class)
             ->set('backedFooBarEnum', BackedFooBarEnum::FOO->value)
@@ -314,7 +314,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertSetStrict('backedFooBarEnum', BackedFooBarEnum::FOO);
     }
 
-    function test_assert_set()
+    public function test_assert_set()
     {
         $component = Livewire::test(HasMountArguments::class, ['name' => 'foo'])
             ->assertSet('name', 'foo')
@@ -337,7 +337,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $component->assertSetStrict('name', null);
     }
 
-    function test_assert_not_set()
+    public function test_assert_not_set()
     {
         $component = Livewire::test(HasMountArguments::class, ['name' => 'bar'])
             ->assertNotSet('name', 'foo')
@@ -352,7 +352,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $component->assertNotSet('name', null);
     }
 
-    function test_assert_set_strict()
+    public function test_assert_set_strict()
     {
         $component = Livewire::test(HasMountArguments::class, ['name' => 'foo'])
             ->set('name', '')
@@ -363,7 +363,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $component->assertSetStrict('name', null);
     }
 
-    function test_assert_not_set_strict()
+    public function test_assert_not_set_strict()
     {
         $component = Livewire::test(HasMountArguments::class, ['name' => 'bar'])
             ->set('name', '')
@@ -374,7 +374,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $component->assertNotSetStrict('name', '');
     }
 
-    function test_assert_snapshot_set_strict()
+    public function test_assert_snapshot_set_strict()
     {
         $component = Livewire::test(HasMountArguments::class, ['name' => 'foo'])
             ->set('name', '')
@@ -385,7 +385,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $component->assertSnapshotSetStrict('name', null);
     }
 
-    function test_assert_snapshot_not_set_strict()
+    public function test_assert_snapshot_not_set_strict()
     {
         $component = Livewire::test(HasMountArguments::class, ['name' => 'foo'])
             ->set('name', '')
@@ -396,7 +396,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $component->assertSnapshotNotSetStrict('name', '');
     }
 
-    function test_assert_count()
+    public function test_assert_count()
     {
         Livewire::test(HasMountArgumentsButDoesntPassThemToBladeView::class, ['name' => ['foo']])
             ->assertCount('name', 1)
@@ -408,55 +408,55 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertCount('name', 0);
     }
 
-    function test_assert_see()
+    public function test_assert_see()
     {
         Livewire::test(HasMountArguments::class, ['name' => 'should see me'])
             ->assertSee('should see me');
     }
 
-    function test_assert_see_unescaped()
+    public function test_assert_see_unescaped()
     {
         Livewire::test(HasHtml::class)
                 ->assertSee('<p style', false);
     }
 
-    function test_assert_see_multiple()
+    public function test_assert_see_multiple()
     {
         Livewire::test(HasMountArguments::class, ['name' => 'should see me'])
             ->assertSee(['should', 'see', 'me']);
     }
 
-    function test_assert_see_html()
+    public function test_assert_see_html()
     {
         Livewire::test(HasHtml::class)
             ->assertSeeHtml('<p style="display: none">Hello HTML</p>');
     }
 
-    function test_assert_dont_see_html()
+    public function test_assert_dont_see_html()
     {
         Livewire::test(HasHtml::class)
             ->assertDontSeeHtml('<span style="display: none">Hello HTML</span>');
     }
 
-    function test_assert_dont_see()
+    public function test_assert_dont_see()
     {
         Livewire::test(HasMountArguments::class, ['name' => 'should see me'])
             ->assertDontSee('no one should see this');
     }
 
-    function test_assert_dont_see_unescaped()
+    public function test_assert_dont_see_unescaped()
     {
         Livewire::test(HasHtml::class)
                 ->assertDontSee('<span>', false);
     }
 
-    function test_assert_dont_see_multiple()
+    public function test_assert_dont_see_multiple()
     {
         Livewire::test(HasMountArguments::class, ['name' => 'should see me'])
             ->assertDontSee(['nobody', 'really', 'knows']);
     }
 
-    function test_assert_see_doesnt_include_wire_id_and_wire_data_attribute()
+    public function test_assert_see_doesnt_include_wire_id_and_wire_data_attribute()
     {
         /*
         * See for more info: https://github.com/calebporzio/livewire/issues/62
@@ -466,7 +466,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertDontSee('shouldnt see me');
     }
 
-    function test_assert_dispatched()
+    public function test_assert_dispatched()
     {
         Livewire::test(DispatchesEventsComponentStub::class)
             ->call('dispatchFoo')
@@ -485,7 +485,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             });
     }
 
-    function test_assert_dispatched_to()
+    public function test_assert_dispatched_to()
     {
         Livewire::component('some-component', SomeComponentStub::class);
 
@@ -503,7 +503,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         ;
     }
 
-    function test_assert_not_dispatched()
+    public function test_assert_not_dispatched()
     {
         Livewire::test(DispatchesEventsComponentStub::class)
             ->assertNotDispatched('foo')
@@ -523,7 +523,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             });
     }
 
-    function test_assert_has_errors()
+    public function test_assert_has_errors()
     {
         Livewire::test(ValidatesDataWithSubmitStub::class)
             ->call('submit')
@@ -541,7 +541,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         ;
     }
 
-    function test_assert_has_errors_with_validation_class()
+    public function test_assert_has_errors_with_validation_class()
     {
         Livewire::test(ValidatesDataWithCustomRuleStub::class)
             ->call('submit')
@@ -563,14 +563,14 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         ;
     }
 
-    function test_assert_has_error_with_manually_added_error()
+    public function test_assert_has_error_with_manually_added_error()
     {
         Livewire::test(ValidatesDataWithSubmitStub::class)
             ->call('manuallyAddError')
             ->assertHasErrors('bob');
     }
 
-    function test_assert_has_error_with_submit_validation()
+    public function test_assert_has_error_with_submit_validation()
     {
         Livewire::test(ValidatesDataWithSubmitStub::class)
             ->call('submit')
@@ -582,7 +582,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ]);
     }
 
-    function test_assert_has_error_with_real_time_validation()
+    public function test_assert_has_error_with_real_time_validation()
     {
         Livewire::test(ValidatesDataWithRealTimeStub::class)
             // ->set('foo', 'bar-baz')
@@ -601,7 +601,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertHasErrors(['foo', 'bar']);
     }
 
-    function test_it_ignores_rules_with_params()
+    public function test_it_ignores_rules_with_params()
     {
         Livewire::test(ValidatesDataWithRulesHasParams::class)
             ->call('submit')
@@ -612,7 +612,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertHasNoErrors(['foo' => 'min:2']);
     }
 
-    function test_assert_response_of_calling_method()
+    public function test_assert_response_of_calling_method()
     {
         Livewire::test(ComponentWithMethodThatReturnsData::class)
             ->call('foo')
@@ -620,7 +620,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertReturned(fn ($data) => $data === 'bar');
     }
 
-    function test_type_errors_thrown_from_component_actions_are_rethrown()
+    public function test_type_errors_thrown_from_component_actions_are_rethrown()
     {
         config()->set('app.debug', false);
 
@@ -631,7 +631,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->call('save');
     }
 
-    function test_type_errors_thrown_while_binding_component_action_parameters_are_rethrown()
+    public function test_type_errors_thrown_while_binding_component_action_parameters_are_rethrown()
     {
         config()->set('app.debug', false);
 
@@ -642,7 +642,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->call('saveItems', 'not-an-array');
     }
 
-    function test_exception_handling_and_middleware_are_restored_after_component_exceptions()
+    public function test_exception_handling_and_middleware_are_restored_after_component_exceptions()
     {
         config()->set('app.debug', false);
 
@@ -721,7 +721,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertSetStrict('nameCookie', 'Taylor');
     }
 
-    function test_testing_does_not_create_dynamic_properties_on_test_response()
+    public function test_testing_does_not_create_dynamic_properties_on_test_response()
     {
         $previousHandler = set_error_handler(function ($level, $message, $file, $line) use (&$previousHandler) {
             if ($level === E_DEPRECATED && str_contains($message, 'Creation of dynamic property')) {
@@ -741,7 +741,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         }
     }
 
-    function test_compiler_cache_directory_is_synced_during_parallel_test_set_up()
+    public function test_compiler_cache_directory_is_synced_during_parallel_test_set_up()
     {
         // Regression test for https://github.com/livewire/livewire/issues/10262.
         // Resolve the singleton at one path (freezing it), then change config
@@ -783,12 +783,12 @@ class HasMountArguments extends Component
 {
     public $name;
 
-    function mount($name)
+    public function mount($name)
     {
         $this->name = $name;
     }
 
-    function render()
+    public function render()
     {
         return app('view')->make('show-name-with-this');
     }
@@ -796,7 +796,7 @@ class HasMountArguments extends Component
 
 class HasHtml extends Component
 {
-    function render()
+    public function render()
     {
         return '<div><p style="display: none">Hello HTML</p></div>';
     }
@@ -810,7 +810,7 @@ class HasMountArgumentsButDoesntPassThemToBladeView extends TestComponent
 {
     public $name;
 
-    function mount($name)
+    public function mount($name)
     {
         $this->name = $name;
     }
@@ -818,27 +818,27 @@ class HasMountArgumentsButDoesntPassThemToBladeView extends TestComponent
 
 class DispatchesEventsComponentStub extends TestComponent
 {
-    function dispatchFoo()
+    public function dispatchFoo()
     {
         $this->dispatch('foo');
     }
 
-    function dispatchFooWithParam($param)
+    public function dispatchFooWithParam($param)
     {
         $this->dispatch('foo', $param);
     }
 
-    function dispatchFooToSomeComponent()
+    public function dispatchFooToSomeComponent()
     {
         $this->dispatch('foo')->to('some-component');
     }
 
-    function dispatchFooToSomeComponentWithParam($param)
+    public function dispatchFooToSomeComponentWithParam($param)
     {
         $this->dispatch('foo', $param)->to('some-component');
     }
 
-    function dispatchFooToAComponentAsAModel()
+    public function dispatchFooToAComponentAsAModel()
     {
         $this->dispatch('foo')->to(ComponentWhichReceivesEvent::class);
     }
@@ -858,7 +858,7 @@ class ValidatesDataWithCustomRuleStub extends TestComponent
 {
     public bool $foo = false;
 
-    function submit()
+    public function submit()
     {
         $this->validate([
             'foo' => new CustomValidationRule,
@@ -871,7 +871,7 @@ class ValidatesDataWithSubmitStub extends TestComponent
     public $foo;
     public $bar;
 
-    function submit()
+    public function submit()
     {
         $this->validate([
             'foo' => 'required',
@@ -879,7 +879,7 @@ class ValidatesDataWithSubmitStub extends TestComponent
         ]);
     }
 
-    function manuallyAddError()
+    public function manuallyAddError()
     {
         $this->addError('bob', 'lob');
     }
@@ -890,7 +890,7 @@ class ValidatesDataWithRealTimeStub extends TestComponent
     public $foo;
     public $bar;
 
-    function updated($field)
+    public function updated($field)
     {
         $this->validateOnly($field, [
             'foo' => 'required|min:6',
@@ -903,7 +903,7 @@ class ValidatesDataWithRulesHasParams extends TestComponent
 {
     public $foo, $bar;
 
-    function submit()
+    public function submit()
     {
         $this->validate([
             'foo' => 'string|min:2',
@@ -917,7 +917,7 @@ class ComponentWhichReceivesEvent extends Component
 
 class ComponentWithMethodThatReturnsData extends TestComponent
 {
-    function foo()
+    public function foo()
     {
         return 'bar';
     }
@@ -925,12 +925,12 @@ class ComponentWithMethodThatReturnsData extends TestComponent
 
 class ComponentWithActionThatThrowsTypeError extends TestComponent
 {
-    function save()
+    public function save()
     {
         array_merge(collect(), []);
     }
 
-    function saveItems(array $items)
+    public function saveItems(array $items)
     {
     }
 }

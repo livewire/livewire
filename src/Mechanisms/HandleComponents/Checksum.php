@@ -12,7 +12,7 @@ class Checksum {
     protected static $decaySeconds = 600; // 10 minutes
     protected static $rateLimitingEnabledForTesting = false;
 
-    static function verify($snapshot) {
+    public static function verify($snapshot) {
         // Check if this IP is already blocked due to too many failures
         static::enforceRateLimit();
 
@@ -31,12 +31,12 @@ class Checksum {
         }
     }
 
-    static function enableRateLimitingForTesting()
+    public static function enableRateLimitingForTesting()
     {
         static::$rateLimitingEnabledForTesting = true;
     }
 
-    static function disableRateLimitingForTesting()
+    public static function disableRateLimitingForTesting()
     {
         static::$rateLimitingEnabledForTesting = false;
     }
@@ -78,7 +78,7 @@ class Checksum {
         return 'livewire-checksum-failures:' . request()->ip();
     }
 
-    static function generate($snapshot) {
+    public static function generate($snapshot) {
         $hashKey = app('encrypter')->getKey();
 
         // Remove the children from the memo in the snapshot, as it is actually Ok

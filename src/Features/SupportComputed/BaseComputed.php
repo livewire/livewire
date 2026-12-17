@@ -12,7 +12,7 @@ class BaseComputed extends Attribute
 {
     protected $requestCachedValue;
 
-    function __construct(
+    public function __construct(
         public $persist = false,
         public $seconds = 3600, // 1 hour...
         public $cache = false,
@@ -20,7 +20,7 @@ class BaseComputed extends Attribute
         public $tags = null,
     ) {}
 
-    function call()
+    public function call()
     {
         throw new CannotCallComputedDirectlyException(
             $this->component->getName(),

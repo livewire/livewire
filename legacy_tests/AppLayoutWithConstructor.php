@@ -6,11 +6,10 @@ use Illuminate\View\Component;
 
 class AppLayoutWithConstructor extends Component
 {
-    public $foo;
-
-    public function __construct($foo = 'bar')
+    public function __construct(
+        public $foo = 'bar',
+    )
     {
-        $this->foo = $foo;
     }
 
     public function render()

@@ -62,7 +62,7 @@ class UnitTest extends \Tests\TestCase
         Route::get('/test', TriggersRedirectStub::class);
 
         Livewire::test(new class extends TestComponent {
-            function triggerRedirect()
+            public function triggerRedirect()
             {
                 $this->redirect(TriggersRedirectStub::class);
             }
@@ -77,7 +77,7 @@ class UnitTest extends \Tests\TestCase
         Route::livewire('/dashboard', TriggersRedirectStub::class);
 
         Livewire::test(new class extends TestComponent {
-            function triggerRedirect()
+            public function triggerRedirect()
             {
                 $this->redirect(TriggersRedirectStub::class, navigate: true);
             }
@@ -305,7 +305,7 @@ class UnitTest extends \Tests\TestCase
         $this->expectException(UrlGenerationException::class);
 
         Livewire::test(new class extends TestComponent {
-            function triggerRedirect()
+            public function triggerRedirect()
             {
                 $this->redirect(TriggersRedirectStub::class);
             }
@@ -436,7 +436,7 @@ HTML;
 
 class RenderOnRedirectWithSkipRenderMethod extends Component
 {
-    function triggerRedirect()
+    public function triggerRedirect()
     {
         $this->skipRender();
         return $this->redirect('/local');

@@ -6,7 +6,7 @@ use Livewire\ComponentHook;
 
 class SupportTransitions extends ComponentHook
 {
-    function dehydrate($context)
+    public function dehydrate($context)
     {
         $type = $this->storeGet('transitionType');
         $skip = $this->storeGet('transitionSkip');

@@ -30,9 +30,9 @@ class SecurityPolicyUnitTest extends \Tests\TestCase
         $this->expectExceptionMessage('is not allowed to be instantiated');
 
         // Create an anonymous subclass of Command
-        $subclass = get_class(new class extends Command {
+        $subclass = (new class extends Command {
             protected $signature = 'test';
-        });
+        })::class;
 
         SecurityPolicy::validateClass($subclass);
     }
@@ -108,7 +108,7 @@ class SecurityPolicyUnitTest extends \Tests\TestCase
         $denied = SecurityPolicy::getDeniedClasses();
 
         $this->assertIsArray($denied);
-        $this->assertContains('Illuminate\Console\Command', $denied);
+        $this->assertContains(Command::class, $denied);
         $this->assertContains('Symfony\Component\Process\Process', $denied);
         $this->assertContains('Illuminate\Broadcasting\BroadcastEvent', $denied);
         $this->assertContains('Illuminate\Queue\Jobs\Job', $denied);

@@ -6,7 +6,7 @@ use Closure;
 
 class RequireLivewireHeaders
 {
-    function handle($request, Closure $next)
+    public function handle($request, Closure $next)
     {
         // Reject requests missing required headers. The legitimate Livewire
         // JS client always sends both X-Livewire and Content-Type: application/json.

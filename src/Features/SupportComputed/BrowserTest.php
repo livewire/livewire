@@ -34,12 +34,12 @@ class BrowserTest extends BrowserTestCase
                 return 'bar';
             }
 
-            function unset()
+            public function unset()
             {
                 unset($this->foo);
             }
 
-            function render()
+            public function render()
             {
                 $noop = $this->foo;
 
@@ -72,13 +72,13 @@ class BrowserTest extends BrowserTestCase
                 return $this->count;
             }
 
-            function increment()
+            public function increment()
             {
                 $this->count++;
                 unset($this->foo);
             }
 
-            function render()
+            public function render()
             {
                 $noop = $this->foo;
 
@@ -109,7 +109,7 @@ class BrowserTest extends BrowserTestCase
                 return 'bar';
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>

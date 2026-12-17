@@ -923,12 +923,12 @@ class BrowserTest extends \Tests\BrowserTestCase
         Livewire::visit(new class extends Component {
             public $customHeader = 'none';
 
-            function captureHeader()
+            public function captureHeader()
             {
                 $this->customHeader = request()->header('X-Custom-Test-Header', 'missing');
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>

@@ -8,7 +8,7 @@ use Livewire\Livewire;
 
 class BrowserTest extends \Tests\BrowserTestCase
 {
-    function test_can_wire_target_to_a_form_object_property()
+    public function test_can_wire_target_to_a_form_object_property()
     {
         Livewire::visit(new class extends Component {
             public PostFormStub $form;
@@ -75,7 +75,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_wire_loading_remove_works_with_renderless_methods()
+    public function test_wire_loading_remove_works_with_renderless_methods()
     {
         Livewire::visit(new class extends Component {
             #[\Livewire\Attributes\Renderless]
@@ -104,7 +104,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_wire_loading_attr_restores_existing_attribute_after_renderless_action()
+    public function test_wire_loading_attr_restores_existing_attribute_after_renderless_action()
     {
         Livewire::visit(new class extends Component {
             public bool $disabled = true;
@@ -138,7 +138,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_wire_loading_class_restores_existing_class_state_after_renderless_action()
+    public function test_wire_loading_class_restores_existing_class_state_after_renderless_action()
     {
         Livewire::visit(new class extends Component {
             #[\Livewire\Attributes\Renderless]
@@ -182,7 +182,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_wire_loading_attr_restores_after_all_overlapping_requests_finish()
+    public function test_wire_loading_attr_restores_after_all_overlapping_requests_finish()
     {
         Livewire::visit(new class extends Component {
             #[\Livewire\Attributes\Renderless]
@@ -235,7 +235,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_wire_loading_delay_restores_after_all_overlapping_requests_finish()
+    public function test_wire_loading_delay_restores_after_all_overlapping_requests_finish()
     {
         Livewire::visit(new class extends Component {
             #[\Livewire\Attributes\Renderless]
@@ -288,7 +288,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_wire_loading_attr_doesnt_conflict_with_exist_one()
+    public function test_wire_loading_attr_doesnt_conflict_with_exist_one()
     {
         Livewire::visit(new class extends Component {
             public $localText = '';
@@ -326,7 +326,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_wire_loading_delay_is_removed_after_being_triggered_once()
+    public function test_wire_loading_delay_is_removed_after_being_triggered_once()
     {
         /**
          * The (broken) scenario:
@@ -370,7 +370,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-	function test_wire_loading_targets_single_correct_element()
+	public function test_wire_loading_targets_single_correct_element()
     {
 		/*
 		 * Previously
@@ -422,7 +422,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_inverted_wire_target_hides_loading_for_specified_action()
+    public function test_inverted_wire_target_hides_loading_for_specified_action()
     {
         Livewire::visit(new class extends Component {
 
@@ -478,7 +478,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_wire_target_works_with_multiple_function_including_multiple_params()
+    public function test_wire_target_works_with_multiple_function_including_multiple_params()
     {
         Livewire::visit(new class extends Component {
 
@@ -529,7 +529,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_wire_target_works_with_multiple_function_multiple_params_using_js_helper()
+    public function test_wire_target_works_with_multiple_function_multiple_params_using_js_helper()
     {
         Livewire::visit(new class extends Component {
             public function mountAction(string $action, array $params = [], array $context = [])
@@ -559,7 +559,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_wire_target_works_with_function_JSONparse_params()
+    public function test_wire_target_works_with_function_JSONparse_params()
     {
         Livewire::visit(new class extends Component {
 
@@ -643,7 +643,7 @@ class BrowserTest extends \Tests\BrowserTestCase
     }
     */
 
-	function test_wire_loading_doesnt_error_when_class_contains_two_consecutive_spaces()
+	public function test_wire_loading_doesnt_error_when_class_contains_two_consecutive_spaces()
     {
         Livewire::visit(new class extends Component {
 
@@ -678,7 +678,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         ;
     }
 
-    function test_wire_loading_targets_exclude_wire_navigate()
+    public function test_wire_loading_targets_exclude_wire_navigate()
     {
         Livewire::visit(new class extends Component {
             public function hydrate()

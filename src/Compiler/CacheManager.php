@@ -31,7 +31,7 @@ class CacheManager
     public function getLatestFileModificationTimeOfSource(string $sourcePath): int
     {
         if (is_dir($sourcePath)) {
-            return max(array_map('filemtime', glob($sourcePath . '/*')));
+            return max(array_map(filemtime(...), glob($sourcePath . '/*')));
         }
 
         return filemtime($sourcePath);
@@ -237,7 +237,7 @@ class CacheManager
             if (is_dir($this->cacheDirectory)) {
                 File::deleteDirectory($this->cacheDirectory);
             }
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // Silently fail to avoid breaking view:clear if there's an issue
             // But we can log it if output is available
             if ($output && method_exists($output, 'writeln')) {

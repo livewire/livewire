@@ -44,7 +44,7 @@ class ChecksumRateLimitUnitTest extends TestCase
 
         try {
             Checksum::verify($snapshot);
-        } catch (CorruptComponentPayloadException $e) {
+        } catch (CorruptComponentPayloadException) {
             // Expected
         }
 
@@ -66,7 +66,7 @@ class ChecksumRateLimitUnitTest extends TestCase
 
             try {
                 Checksum::verify($snapshot);
-            } catch (CorruptComponentPayloadException $e) {
+            } catch (CorruptComponentPayloadException) {
                 // Expected
             }
         }
@@ -89,7 +89,7 @@ class ChecksumRateLimitUnitTest extends TestCase
 
             try {
                 Checksum::verify($snapshot);
-            } catch (CorruptComponentPayloadException $e) {
+            } catch (CorruptComponentPayloadException) {
                 // Expected
             }
         }
@@ -135,7 +135,7 @@ class ChecksumRateLimitUnitTest extends TestCase
 
             try {
                 Checksum::verify($invalidSnapshot);
-            } catch (CorruptComponentPayloadException $e) {
+            } catch (CorruptComponentPayloadException) {
                 // Expected
             }
         }

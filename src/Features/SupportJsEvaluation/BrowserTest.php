@@ -20,7 +20,7 @@ class BrowserTest extends \Tests\BrowserTestCase
                 public $show = false;
 
                 #[BaseJs]
-                function toggle()
+                public function toggle()
                 {
                     return <<<'JS'
                         $wire.show = ! $wire.show;
@@ -54,7 +54,7 @@ class BrowserTest extends \Tests\BrowserTestCase
             new class extends \Livewire\Component {
                 public $show = false;
 
-                function toggle()
+                public function toggle()
                 {
                     $this->js('$wire.show = true');
                 }

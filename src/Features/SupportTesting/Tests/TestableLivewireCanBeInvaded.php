@@ -8,7 +8,7 @@ use Tests\TestComponent;
 
 class TestableLivewireCanBeInvaded extends \Tests\TestCase
 {
-    function test_can_invade_protected_properties()
+    public function test_can_invade_protected_properties()
     {
         $component = Livewire::test(new class extends TestComponent {
             protected string $foo = 'bar';
@@ -17,7 +17,7 @@ class TestableLivewireCanBeInvaded extends \Tests\TestCase
         PHPUnit::assertEquals('bar', $component->invade()->foo);
     }
 
-    function test_can_invade_protected_functions()
+    public function test_can_invade_protected_functions()
     {
         $component = Livewire::test(new class extends TestComponent {
             protected function foo() : string {
@@ -28,7 +28,7 @@ class TestableLivewireCanBeInvaded extends \Tests\TestCase
         PHPUnit::assertEquals('bar', $component->invade()->foo());
     }
 
-    function test_can_invade_private_properties()
+    public function test_can_invade_private_properties()
     {
         $component = Livewire::test(new class extends TestComponent {
             private string $foo = 'bar';
@@ -37,7 +37,7 @@ class TestableLivewireCanBeInvaded extends \Tests\TestCase
         PHPUnit::assertEquals('bar', $component->invade()->foo);
     }
 
-    function test_can_invade_private_functions()
+    public function test_can_invade_private_functions()
     {
         $component = Livewire::test(new class extends TestComponent {
             private function foo() : string {

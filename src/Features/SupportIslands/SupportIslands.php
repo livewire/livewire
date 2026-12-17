@@ -42,7 +42,7 @@ class SupportIslands extends ComponentHook
         });
     }
 
-    function call($method, $params, $returnEarly, $metadata, $componentContext)
+    public function call($method, $params, $returnEarly, $metadata, $componentContext)
     {
         if (! isset($metadata['island'])) return;
 

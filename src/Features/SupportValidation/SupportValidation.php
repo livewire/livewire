@@ -21,14 +21,14 @@ class SupportValidation extends ComponentHook
         });
     }
 
-    function hydrate($memo)
+    public function hydrate($memo)
     {
         $this->component->setErrorBag(
             $memo['errors'] ?? []
         );
     }
 
-    function render($view, $data)
+    public function render($view, $data)
     {
         $errors = $this->viewErrorBag();
 
@@ -41,7 +41,7 @@ class SupportValidation extends ComponentHook
         };
     }
 
-    function renderIsland($name, $view, $data)
+    public function renderIsland($name, $view, $data)
     {
         $errors = $this->viewErrorBag();
 
@@ -52,7 +52,7 @@ class SupportValidation extends ComponentHook
         };
     }
 
-    function dehydrate($context)
+    public function dehydrate($context)
     {
         $errors = $this->component->getErrorBag()->toArray();
 
@@ -66,7 +66,7 @@ class SupportValidation extends ComponentHook
         );
     }
 
-    function exception($e, $stopPropagation)
+    public function exception($e, $stopPropagation)
     {
         if (! $e instanceof ValidationException) return;
 

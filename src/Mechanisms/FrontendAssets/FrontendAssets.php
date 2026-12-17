@@ -21,7 +21,7 @@ class FrontendAssets extends Mechanism
 
     public function boot()
     {
-        app($this::class)->setScriptRoute(function ($handle) {
+        app(static::class)->setScriptRoute(function ($handle) {
             return config('app.debug')
                 ? Route::get(EndpointResolver::scriptPath(minified: false), $handle)
                 : Route::get(EndpointResolver::scriptPath(minified: true), $handle);
@@ -51,12 +51,12 @@ class FrontendAssets extends Mechanism
         });
     }
 
-    function useScriptTagAttributes($attributes)
+    public function useScriptTagAttributes($attributes)
     {
         $this->scriptTagAttributes = array_merge($this->scriptTagAttributes, $attributes);
     }
 
-    function setScriptRoute($callback)
+    public function setScriptRoute($callback)
     {
         $route = $callback([self::class, 'returnJavaScriptAsFile'], EndpointResolver::scriptPath());
 

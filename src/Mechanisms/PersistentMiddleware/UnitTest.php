@@ -55,14 +55,12 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $mechanism = app(PersistentMiddleware::class);
 
         $method = new \ReflectionMethod($mechanism, 'getRouteFromRequest');
-        $method->setAccessible(true);
 
         $route = $method->invoke($mechanism, $request);
 
         $this->assertNotNull($route);
 
         $containerProp = new \ReflectionProperty($route, 'container');
-        $containerProp->setAccessible(true);
 
         $this->assertSame(app(), $containerProp->getValue($route));
     }

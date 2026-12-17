@@ -5,11 +5,11 @@ namespace Livewire\Mechanisms\HandleComponents\Synthesizers;
 class ArraySynth extends Synth implements ArrayShapedSynth {
     public static $key = 'arr';
 
-    static function match($target) {
+    public static function match($target) {
         return is_array($target);
     }
 
-    function dehydrate($target, $dehydrateChild) {
+    public function dehydrate($target, $dehydrateChild) {
         foreach ($target as $key => $child) {
             $target[$key] = $dehydrateChild($key, $child);
         }
@@ -17,7 +17,7 @@ class ArraySynth extends Synth implements ArrayShapedSynth {
         return [$target, []];
     }
 
-    function hydrate($value, $meta, $hydrateChild) {
+    public function hydrate($value, $meta, $hydrateChild) {
         // Keep direct callers from attempting to iterate a non-array value.
         if (! is_array($value)) {
             return $value;
@@ -30,11 +30,11 @@ class ArraySynth extends Synth implements ArrayShapedSynth {
         return $value;
     }
 
-    function set(&$target, $key, $value) {
+    public function set(&$target, $key, $value) {
         $target[$key] = $value;
     }
 
-    function unset(&$target, $key) {
+    public function unset(&$target, $key) {
         unset($target[$key]);
     }
 }

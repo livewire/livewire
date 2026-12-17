@@ -48,57 +48,57 @@ abstract class Component
     protected $__id;
     protected $__name;
 
-    function id()
+    public function id()
     {
         return $this->getId();
     }
 
-    function setId($id)
+    public function setId($id)
     {
         $this->__id = $id;
     }
 
-    function getId()
+    public function getId()
     {
         return $this->__id;
     }
 
-    function setName($name)
+    public function setName($name)
     {
         $this->__name = $name;
     }
 
-    function getName()
+    public function getName()
     {
         return $this->__name;
     }
 
-    function forceRender()
+    public function forceRender()
     {
         store($this)->set('forceRender', true);
     }
 
-    function skipMount()
+    public function skipMount()
     {
         store($this)->set('skipMount', true);
     }
 
-    function skipHydrate()
+    public function skipHydrate()
     {
         store($this)->set('skipHydrate', true);
     }
 
-    function hasProvidedView()
+    public function hasProvidedView()
     {
         return method_exists($this, 'view');
     }
 
-    function getProvidedView()
+    public function getProvidedView()
     {
         return $this->view();
     }
 
-    function __isset($property)
+    public function __isset($property)
     {
         try {
             $value = $this->__get($property);
@@ -106,12 +106,12 @@ abstract class Component
             if (isset($value)) {
                 return true;
             }
-        } catch(PropertyNotFoundException $ex) {}
+        } catch(PropertyNotFoundException) {}
 
         return false;
     }
 
-    function __get($property)
+    public function __get($property)
     {
         $value = 'noneset';
 
@@ -130,12 +130,12 @@ abstract class Component
         return $value;
     }
 
-    function __unset($property)
+    public function __unset($property)
     {
         trigger('__unset', $this, $property);
     }
 
-    function __call($method, $params)
+    public function __call($method, $params)
     {
         $value = 'noneset';
 

@@ -103,7 +103,7 @@ class Factory
             $this->create($name);
 
             return true;
-        } catch (ComponentNotFoundException $e) {
+        } catch (ComponentNotFoundException) {
             return false;
         }
     }

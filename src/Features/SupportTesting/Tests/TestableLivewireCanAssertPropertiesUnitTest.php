@@ -7,7 +7,7 @@ use Tests\TestComponent;
 
 class TestableLivewireCanAssertPropertiesUnitTest extends \Tests\TestCase
 {
-    function test_can_assert_basic_property_value()
+    public function test_can_assert_basic_property_value()
     {
         Livewire::test(PropertyTestingComponent::class)
             ->assertSetStrict('foo', 'bar')
@@ -15,19 +15,19 @@ class TestableLivewireCanAssertPropertiesUnitTest extends \Tests\TestCase
             ->assertSetStrict('foo', 'baz');
     }
 
-    function test_can_assert_computed_property_value()
+    public function test_can_assert_computed_property_value()
     {
         Livewire::test(PropertyTestingComponent::class)
             ->assertSetStrict('bob', 'lob');
     }
 
-    function test_swallows_property_not_found_exceptions()
+    public function test_swallows_property_not_found_exceptions()
     {
         Livewire::test(PropertyTestingComponent::class)
             ->assertSetStrict('nonExistentProperty', null);
     }
 
-    function test_throws_non_property_not_found_exceptions()
+    public function test_throws_non_property_not_found_exceptions()
     {
         $this->markTestSkipped('In V2 computed properties are "LAZY", what should we do in V3?');
 
@@ -42,7 +42,7 @@ class PropertyTestingComponent extends TestComponent
 {
     public $foo = 'bar';
 
-    function getBobProperty()
+    public function getBobProperty()
     {
         return 'lob';
     }
@@ -50,7 +50,7 @@ class PropertyTestingComponent extends TestComponent
 
 class ComputedPropertyWithExceptionTestingComponent extends TestComponent
 {
-    function getThrowsExceptionProperty()
+    public function getThrowsExceptionProperty()
     {
         throw new \Exception('Test exception');
     }

@@ -25,7 +25,7 @@ class EloquentModelSynth extends Synth implements ArrayShapedSynth
         try {
             // If no alias is found, this just returns the class name
             $alias = $target->getMorphClass();
-        } catch (ClassMorphViolationException $e) {
+        } catch (ClassMorphViolationException) {
             // If the model is not using morph classes, this exception is thrown
             $alias = $class;
         }

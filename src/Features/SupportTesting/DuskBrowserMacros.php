@@ -232,10 +232,12 @@ class DuskBrowserMacros
 
             // If no callback is passed, make ->waitForLivewire a higher-order method.
             return new class($this, $id) {
-                protected $browser;
-                protected $id;
-
-                public function __construct($browser, $id) { $this->browser = $browser; $this->id = $id; }
+                public function __construct(
+                    protected $browser,
+                    protected $id,
+                )
+                {
+                }
 
                 public function __call($method, $params)
                 {
@@ -284,10 +286,12 @@ class DuskBrowserMacros
 
             // If no callback is passed, make ->waitForNoLivewire a higher-order method.
             return new class($this, $id) {
-                protected $browser;
-                protected $id;
-
-                public function __construct($browser, $id) { $this->browser = $browser; $this->id = $id; }
+                public function __construct(
+                    protected $browser,
+                    protected $id,
+                )
+                {
+                }
 
                 public function __call($method, $params)
                 {
@@ -331,9 +335,12 @@ class DuskBrowserMacros
 
             // If no callback is passed, make ->waitForNavigate a higher-order method.
             return new class($this, $id) {
-                protected $browser;
-                protected $id;
-                public function __construct($browser, $id) { $this->browser = $browser; $this->id = $id; }
+                public function __construct(
+                    protected $browser,
+                    protected $id,
+                )
+                {
+                }
 
                 public function __call($method, $params)
                 {
@@ -390,13 +397,11 @@ class DuskBrowserMacros
             // If no callback is passed, make ->waitForNavigate a higher-order method.
             return new class($this, $id)
             {
-                protected $browser;
-                protected $id;
-
-                public function __construct($browser, $id)
+                public function __construct(
+                    protected $browser,
+                    protected $id,
+                )
                 {
-                    $this->browser = $browser;
-                    $this->id = $id;
                 }
 
                 public function __call($method, $params)
@@ -442,13 +447,11 @@ class DuskBrowserMacros
             // If no callback is passed, make ->waitForNavigate a higher-order method.
             return new class($this, $id)
             {
-                protected $browser;
-                protected $id;
-
-                public function __construct($browser, $id)
+                public function __construct(
+                    protected $browser,
+                    protected $id,
+                )
                 {
-                    $this->browser = $browser;
-                    $this->id = $id;
                 }
 
                 public function __call($method, $params)
@@ -494,13 +497,11 @@ class DuskBrowserMacros
             // If no callback is passed, make ->waitForNavigatePrefetchRequest a higher-order method.
             return new class($this, $id)
             {
-                protected $browser;
-                protected $id;
-
-                public function __construct($browser, $id)
+                public function __construct(
+                    protected $browser,
+                    protected $id,
+                )
                 {
-                    $this->browser = $browser;
-                    $this->id = $id;
                 }
 
                 public function __call($method, $params)
@@ -547,15 +548,12 @@ class DuskBrowserMacros
             // If no callback is passed, make ->waitForNoNavigatePrefetchRequest a higher-order method.
             return new class($this, $id, $prefetchDelay)
             {
-                protected $browser;
-                protected $id;
-                protected $prefetchDelay;
-
-                public function __construct($browser, $id, $prefetchDelay)
+                public function __construct(
+                    protected $browser,
+                    protected $id,
+                    protected $prefetchDelay,
+                )
                 {
-                    $this->browser = $browser;
-                    $this->id = $id;
-                    $this->prefetchDelay = $prefetchDelay;
                 }
 
                 public function __call($method, $params)

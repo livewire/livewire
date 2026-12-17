@@ -77,7 +77,7 @@ class SupportRedirects extends ComponentHook
         // First try using Laravel's action URL resolver (works when component is registered directly on route)
         try {
             return url()->action($componentClass);
-        } catch (\InvalidArgumentException $e) {
+        } catch (\InvalidArgumentException) {
             // Component wasn't registered directly as a route action, continue to search routes
         }
 

@@ -15,7 +15,7 @@ class BrowserTest extends \Tests\BrowserTestCase
             new class extends \Livewire\Component {
                 public $show = false;
 
-                function toggle()
+                public function toggle()
                 {
                     $this->show = ! $this->show;
                 }
@@ -111,7 +111,7 @@ class BrowserTest extends \Tests\BrowserTestCase
             new class extends \Livewire\Component {
                 public $show = false;
 
-                function toggle()
+                public function toggle()
                 {
                     $this->show = ! $this->show;
                 }

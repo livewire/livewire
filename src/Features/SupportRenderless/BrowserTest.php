@@ -16,9 +16,9 @@ class BrowserTest extends BrowserTestCase
             public $count = 0;
 
             #[BaseRenderless]
-            function renderlessAction() { }
+            public function renderlessAction() { }
 
-            function render()
+            public function render()
             {
                 $this->count++;
 
@@ -41,9 +41,9 @@ class BrowserTest extends BrowserTestCase
 
             #[BaseRenderless]
             #[BaseOn('some-event')]
-            function renderlessAction() { }
+            public function renderlessAction() { }
 
-            function render()
+            public function render()
             {
                 $this->count++;
 
@@ -64,9 +64,9 @@ class BrowserTest extends BrowserTestCase
         Livewire::visit(new class extends Component {
             public $count = 0;
 
-            function renderlessAction() { }
+            public function renderlessAction() { }
 
-            function render()
+            public function render()
             {
                 $this->count++;
 

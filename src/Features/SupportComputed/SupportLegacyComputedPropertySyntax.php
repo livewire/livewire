@@ -13,7 +13,7 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
 {
     protected static array $computedPropertyNamesCache = [];
 
-    static function provide()
+    public static function provide()
     {
         on('__get', function ($target, $property, $returnValue) {
             // Handle #[Computed] attribute properties (takes priority over legacy)...
@@ -94,7 +94,7 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
 
     public static function getComputedPropertyNames($target)
     {
-        $className = get_class($target);
+        $className = $target::class;
 
         if (isset(static::$computedPropertyNamesCache[$className])) {
             return static::$computedPropertyNamesCache[$className];

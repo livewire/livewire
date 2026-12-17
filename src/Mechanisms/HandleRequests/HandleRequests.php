@@ -20,12 +20,12 @@ class HandleRequests extends Mechanism
 
     protected $shouldPropagateExceptions = false;
 
-    function boot()
+    public function boot()
     {
         // Register the default route immediately (before routes files load)
         // so it's positioned before any catch-all routes.
         if (! $this->updateRoute && ! $this->updateRouteExists()) {
-            app($this::class)->setUpdateRoute(function ($handle, $path) {
+            app(static::class)->setUpdateRoute(function ($handle, $path) {
                 return Route::post($path, $handle)
                     ->middleware(['web', RequireLivewireHeaders::class])
                     ->name('default-livewire.update');
@@ -40,17 +40,17 @@ class HandleRequests extends Mechanism
         return $this->findUpdateRoute() !== null;
     }
 
-    function getUriPrefix()
+    public function getUriPrefix()
     {
         return EndpointResolver::prefix();
     }
 
-    function getUpdateUri()
+    public function getUpdateUri()
     {
         return (string) str(app('url')->toRoute($this->getUpdateRoute(), [], false))->start('/');
     }
 
-    function getUpdateRoute()
+    public function getUpdateRoute()
     {
         // When routes are cached, $this->updateRoute may be null because
         // setUpdateRoute() was never called (the route already existed).
@@ -82,7 +82,7 @@ class HandleRequests extends Mechanism
         return $defaultRoute;
     }
 
-    function skipRequestPayloadTamperingMiddleware()
+    public function skipRequestPayloadTamperingMiddleware()
     {
         \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::skipWhen(function () {
             return $this->isLivewireRequest();
@@ -93,7 +93,7 @@ class HandleRequests extends Mechanism
         });
     }
 
-    function setUpdateRoute($callback)
+    public function setUpdateRoute($callback)
     {
         $route = $callback([self::class, 'handleUpdate'], EndpointResolver::updatePath());
 
@@ -119,12 +119,12 @@ class HandleRequests extends Mechanism
         $this->updateRoute = $route;
     }
 
-    function isLivewireRequest()
+    public function isLivewireRequest()
     {
         return request()->hasHeader('X-Livewire');
     }
 
-    function isLivewireRoute()
+    public function isLivewireRoute()
     {
         // @todo: Rename this back to `isLivewireRequest` once the need for it in tests has been fixed.
         $route = request()->route();
@@ -140,7 +140,7 @@ class HandleRequests extends Mechanism
         return $route->named('*livewire.update');
     }
 
-    function temporarilyPropagateExceptions($callback)
+    public function temporarilyPropagateExceptions($callback)
     {
         $cachedShouldPropagateExceptions = $this->shouldPropagateExceptions;
 
@@ -153,7 +153,7 @@ class HandleRequests extends Mechanism
         }
     }
 
-    function handleUpdate()
+    public function handleUpdate()
     {
         // When a custom update route is registered, reject requests that arrive
         // via the default route. This prevents attackers from bypassing middleware

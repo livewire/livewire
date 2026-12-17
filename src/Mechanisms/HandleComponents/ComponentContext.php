@@ -33,7 +33,7 @@ class ComponentContext
 
     public function pushEffect($key, $value, $iKey = null)
     {
-        if (! isset($this->effects[$key])) $this->effects[$key] = [];
+        $this->effects[$key] ??= [];
 
         if ($iKey) {
             $this->effects[$key][$iKey] = $value;
@@ -49,7 +49,7 @@ class ComponentContext
 
     public function pushMemo($key, $value, $iKey = null)
     {
-        if (! isset($this->memo[$key])) $this->memo[$key] = [];
+        $this->memo[$key] ??= [];
 
         if ($iKey) {
             $this->memo[$key][$iKey] = $value;

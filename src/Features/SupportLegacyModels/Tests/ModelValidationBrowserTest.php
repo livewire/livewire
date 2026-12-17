@@ -38,7 +38,7 @@ class ModelValidationUser extends \Illuminate\Database\Eloquent\Model
 
 class ModelValidationComponent extends \Livewire\Component
 {
-    public ?ModelValidationUser $foo;
+    public ?ModelValidationUser $foo = null;
 
     protected $rules = [
         'foo.age' => 'required|integer'

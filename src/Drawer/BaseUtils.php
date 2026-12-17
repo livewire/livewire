@@ -11,13 +11,13 @@ class BaseUtils
         static::$reflectionCache = [];
     }
 
-    static function isSyntheticTuple($payload) {
+    public static function isSyntheticTuple($payload) {
         return is_array($payload)
             && count($payload) === 2
             && isset($payload[1]['s']);
     }
 
-    static function isAPrimitive($target) {
+    public static function isAPrimitive($target) {
         return
             is_numeric($target) ||
             is_string($target) ||
@@ -25,15 +25,13 @@ class BaseUtils
             is_null($target);
     }
 
-    static function getPublicPropertiesDefinedOnSubclass($target) {
-        $class = get_class($target);
+    public static function getPublicPropertiesDefinedOnSubclass($target) {
+        $class = $target::class;
 
-        if (!isset(static::$reflectionCache[$class])) {
-            static::$reflectionCache[$class] = static::reflectAndCachePropertyMetadata($target, function ($property) {
-                return $property->getDeclaringClass()->getName() !== \Livewire\Component::class
-                    && $property->getDeclaringClass()->getName() !== \Livewire\Volt\Component::class;
-            });
-        }
+        static::$reflectionCache[$class] ??= static::reflectAndCachePropertyMetadata($target, function ($property) {
+            return $property->getDeclaringClass()->getName() !== \Livewire\Component::class
+                && $property->getDeclaringClass()->getName() !== \Livewire\Volt\Component::class;
+        });
 
         return static::extractPropertyValuesFromInstance($target, static::$reflectionCache[$class]);
     }
@@ -81,7 +79,7 @@ class BaseUtils
         return $properties;
     }
 
-    static function getPublicProperties($target, $filter = null)
+    public static function getPublicProperties($target, $filter = null)
     {
         return collect((new \ReflectionObject($target))->getProperties())
             ->filter(function ($property) {
@@ -105,7 +103,7 @@ class BaseUtils
             ->all();
     }
 
-    static function getPublicMethodsDefinedBySubClass($target)
+    public static function getPublicMethodsDefinedBySubClass($target)
     {
         $methods = array_filter((new \ReflectionObject($target))->getMethods(), function ($method) {
             $isInBaseComponentClass = $method->getDeclaringClass()->getName() === \Livewire\Component::class || $method->getDeclaringClass()->getName() === \Livewire\Volt\Component::class;
@@ -120,7 +118,7 @@ class BaseUtils
         }, $methods);
     }
 
-    static function hasAttribute($target, $property, $attributeClass) {
+    public static function hasAttribute($target, $property, $attributeClass) {
         $property = static::getProperty($target, $property);
 
         foreach ($property->getAttributes() as $attribute) {
@@ -132,17 +130,17 @@ class BaseUtils
         return false;
     }
 
-    static function getProperty($target, $property) {
+    public static function getProperty($target, $property) {
         return (new \ReflectionObject($target))->getProperty($property);
     }
 
-    static function propertyIsTyped($target, $property) {
+    public static function propertyIsTyped($target, $property) {
         $property = static::getProperty($target, $property);
 
         return $property->hasType();
     }
 
-    static function propertyIsTypedAndUninitialized($target, $property) {
+    public static function propertyIsTypedAndUninitialized($target, $property) {
         $property = static::getProperty($target, $property);
 
         return $property->hasType() && (! $property->isInitialized($target));
@@ -155,7 +153,7 @@ class BaseUtils
      * null when the property is missing or untyped because there is no declared
      * type contract to compare the value against.
      */
-    static function propertyTypeMatchesValue($target, $property, $value): ?bool {
+    public static function propertyTypeMatchesValue($target, $property, $value): ?bool {
         if (! $property || ! property_exists($target, $property)) return null;
 
         $reflectionProperty = static::getProperty($target, $property);

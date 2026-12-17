@@ -18,11 +18,10 @@ use Illuminate\Contracts\Routing\UrlRoutable;
  */
 class ImplicitRouteBinding
 {
-    protected $container;
-
-    public function __construct($container)
+    public function __construct(
+        protected $container,
+    )
     {
-        $this->container = $container;
     }
 
     public function resolveAllParameters(Route $route, Component $component)
@@ -77,7 +76,7 @@ class ImplicitRouteBinding
 
         // We'll set the route action to be the "mount" method from the chosen
         // Livewire component, to get the proper implicit bindings.
-        $route->uses(get_class($component).'@mount');
+        $route->uses($component::class.'@mount');
 
         try {
             // This is normally handled in the "SubstituteBindings" middleware, but
@@ -165,7 +164,7 @@ class ImplicitRouteBinding
         }
 
         if (! $model) {
-            throw (new ModelNotFoundException())->setModel(get_class($instance), [$parameterValue]);
+            throw (new ModelNotFoundException())->setModel($instance::class, [$parameterValue]);
         }
 
         return $model;

@@ -181,7 +181,7 @@ class ComponentWithModelCollectionProperty extends TestComponent
 
     public function getTypeOfModels()
     {
-        $this->modelsType = get_class($this->models);
+        $this->modelsType = $this->models::class;
     }
 
     public function save()

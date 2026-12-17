@@ -33,7 +33,7 @@ class ParentCounter extends Component
 {
     public $count = 1;
 
-    function increment()
+    public function increment()
     {
         $this->count++;
     }

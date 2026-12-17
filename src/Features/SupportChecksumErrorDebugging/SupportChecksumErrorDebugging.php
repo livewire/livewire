@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\File;
 
 class SupportChecksumErrorDebugging
 {
-    function boot()
+    public function boot()
     {
         // @todo: dont write to this file unless the command is running...
         return;
@@ -60,8 +60,8 @@ class SupportChecksumErrorDebugging
     }
 
     // https://www.php.net/manual/en/function.array-diff-assoc.php#111675
-    function array_diff_assoc_recursive($array1, $array2) {
-        $difference=array();
+    public function array_diff_assoc_recursive($array1, $array2) {
+        $difference=[];
 
         foreach($array1 as $key => $value) {
             if( is_array($value) ) {

@@ -42,7 +42,7 @@ class SupportSlots extends ComponentHook
         ]);
     }
 
-    function hydrate($memo)
+    public function hydrate($memo)
     {
         // When a child component re-renders, we will need to restore the known slots so
         // that they can be rendered and morph'd correctly. Full Slots are restored when
