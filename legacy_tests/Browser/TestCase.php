@@ -28,7 +28,7 @@ class TestCase extends BaseTestCase
     public static $useSafari = false;
     public static $useAlpineV3 = false;
 
-    function visitLivewireComponent($browser, $classes, $queryString = '')
+    public function visitLivewireComponent($browser, $classes, $queryString = '')
     {
         $classes = (array) $classes;
 
@@ -39,14 +39,14 @@ class TestCase extends BaseTestCase
         return $browser->visit($url)->waitForLivewireToLoad();
     }
 
-    function registerComponentForNextTest($components)
+    public function registerComponentForNextTest($components)
     {
         $tmp = __DIR__ . '/_runtime_components.json';
 
         file_put_contents($tmp, json_encode($components, JSON_PRETTY_PRINT));
     }
 
-    function wipeRuntimeComponentRegistration()
+    public function wipeRuntimeComponentRegistration()
     {
         $tmp = __DIR__ . '/_runtime_components.json';
 

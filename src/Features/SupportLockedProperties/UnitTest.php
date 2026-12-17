@@ -11,7 +11,7 @@ use Tests\TestComponent;
 
 class UnitTest extends \Tests\TestCase
 {
-    function test_cant_update_locked_property()
+    public function test_cant_update_locked_property()
     {
         $this->expectExceptionMessage(
             'Cannot update locked property: [count]'
@@ -21,13 +21,13 @@ class UnitTest extends \Tests\TestCase
             #[BaseLocked]
             public $count = 1;
 
-            function increment() { $this->count++; }
+            public function increment() { $this->count++; }
         })
         ->assertSetStrict('count', 1)
         ->set('count', 2);
     }
 
-    function test_cant_deeply_update_locked_property()
+    public function test_cant_deeply_update_locked_property()
     {
         $this->expectException(CannotUpdateLockedPropertyException::class);
         $this->expectExceptionMessage(
@@ -38,13 +38,13 @@ class UnitTest extends \Tests\TestCase
             #[BaseLocked]
             public $foo = ['count' => 1];
 
-            function increment() { $this->foo['count']++; }
+            public function increment() { $this->foo['count']++; }
         })
         ->assertSetStrict('foo.count', 1)
         ->set('foo.count', 2);
     }
 
-    function test_cant_update_uninitialized_typed_locked_property_with_an_array()
+    public function test_cant_update_uninitialized_typed_locked_property_with_an_array()
     {
         $this->expectException(CannotUpdateLockedPropertyException::class);
         $this->expectExceptionMessage(
@@ -58,7 +58,7 @@ class UnitTest extends \Tests\TestCase
         ->set('group', ['count' => 1]);
     }
 
-    function test_can_update_locked_property_with_similar_name()
+    public function test_can_update_locked_property_with_similar_name()
     {
         Livewire::test(new class extends TestComponent {
             #[BaseLocked]
@@ -78,7 +78,7 @@ class UnitTest extends \Tests\TestCase
             ->assertOk();
     }
 
-    function test_updating_locked_property_returns_419_in_production()
+    public function test_updating_locked_property_returns_419_in_production()
     {
         config()->set('app.debug', false);
 
@@ -97,7 +97,7 @@ class UnitTest extends \Tests\TestCase
         $response->assertStatus(419);
     }
 
-    function test_locked_property_exception_is_not_reported_when_debug_is_disabled()
+    public function test_locked_property_exception_is_not_reported_when_debug_is_disabled()
     {
         config()->set('app.debug', false);
 
@@ -114,7 +114,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertEmpty($reported);
     }
 
-    function test_locked_property_exception_is_reported_when_debug_is_enabled()
+    public function test_locked_property_exception_is_reported_when_debug_is_enabled()
     {
         config()->set('app.debug', true);
 

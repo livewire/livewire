@@ -13,7 +13,7 @@ class BrowserTest extends BrowserTestCase
     {
         Livewire::visit(new class extends Component {
             #[Layout('layouts.app-with-styles')]
-            function render()
+            public function render()
             {
 
                 return <<<'HTML'

@@ -13,7 +13,7 @@ use Livewire\Features\SupportAuthorization\BaseAuthorize;
 
 class SupportEvents extends ComponentHook
 {
-    function call($method, $params, $returnEarly)
+    public function call($method, $params, $returnEarly)
     {
         if ($method === '__dispatch') {
             [$name, $params] = $params;
@@ -56,7 +56,7 @@ class SupportEvents extends ComponentHook
         }
     }
 
-    function dehydrate($context)
+    public function dehydrate($context)
     {
         // Don't register listeners until a lazy component has fully mounted...
         if ($this->storeGet('isLazyLoadMounting') === true) return;
@@ -72,7 +72,7 @@ class SupportEvents extends ComponentHook
         $dispatches && $context->addEffect('dispatches', $dispatches);
     }
 
-    static function getListenerEventNames($component)
+    public static function getListenerEventNames($component)
     {
         $listeners = static::getComponentListeners($component);
 
@@ -82,7 +82,7 @@ class SupportEvents extends ComponentHook
             ->toArray();
     }
 
-    static function getListenerMethodName($component, $name)
+    public static function getListenerMethodName($component, $name)
     {
         $listeners = static::getComponentListeners($component);
 
@@ -95,7 +95,7 @@ class SupportEvents extends ComponentHook
         throw new \Exception('Event method not found');
     }
 
-    static function getComponentListeners($component)
+    public static function getComponentListeners($component)
     {
         $fromClass = invade($component)->getListeners();
 
@@ -106,14 +106,14 @@ class SupportEvents extends ComponentHook
         return static::replaceDynamicEventNamePlaceholders($listeners, $component);
     }
 
-    function getServerDispatchedEvents($component)
+    public function getServerDispatchedEvents($component)
     {
         return collect(store($component)->get('dispatched', []))
             ->map(fn ($event) => $event->serialize())
             ->toArray();
     }
 
-    static function replaceDynamicEventNamePlaceholders($listeners, $component)
+    public static function replaceDynamicEventNamePlaceholders($listeners, $component)
     {
         foreach ($listeners as $event => $method) {
             if (is_numeric($event)) continue;
@@ -128,7 +128,7 @@ class SupportEvents extends ComponentHook
         return $listeners;
     }
 
-    static function replaceDynamicPlaceholders($event, $component)
+    public static function replaceDynamicPlaceholders($event, $component)
     {
         return preg_replace_callback('/\{(.*)\}/U', function ($matches) use ($component) {
             return data_get($component, $matches[1], function () use ($matches) {

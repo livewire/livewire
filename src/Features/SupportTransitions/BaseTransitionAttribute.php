@@ -12,7 +12,7 @@ class BaseTransitionAttribute extends LivewireAttribute
         public bool $skip = false,
     ) {}
 
-    function call()
+    public function call()
     {
         if ($this->type) {
             $this->storeSet('transitionType', $this->type);

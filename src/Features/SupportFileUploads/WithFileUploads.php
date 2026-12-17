@@ -11,7 +11,7 @@ use Livewire\Mechanisms\HandleSynths\HandleSynths;
 trait WithFileUploads
 {
     #[Renderless]
-    function _startUpload($name, $fileInfo, $isMultiple)
+    public function _startUpload($name, $fileInfo, $isMultiple)
     {
         if (FileUploadConfiguration::isUsingS3()) {
             throw_if($isMultiple, S3DoesntSupportMultipleFileUploads::class);
@@ -26,7 +26,7 @@ trait WithFileUploads
         $this->dispatch('upload:generatedSignedUrl', name: $name, url: GenerateSignedUploadUrlFacade::forLocal())->self();
     }
 
-    function _finishUpload($name, $tmpPath, $isMultiple, $append = true)
+    public function _finishUpload($name, $tmpPath, $isMultiple, $append = true)
     {
         if (FileUploadConfiguration::shouldCleanupOldUploads()) {
             $this->cleanupOldUploads();
@@ -71,7 +71,7 @@ trait WithFileUploads
         app('livewire')->updateProperty($this, $name, $file);
     }
 
-    function _uploadErrored($name, $errorsInJson, $isMultiple) {
+    public function _uploadErrored($name, $errorsInJson, $isMultiple) {
         $this->dispatch('upload:errored', name: $name)->self();
 
         if (! is_null($errorsInJson)) {
@@ -97,7 +97,7 @@ trait WithFileUploads
         throw ValidationException::withMessages([$name => $message]);
     }
 
-    function _removeUpload($name, $tmpFilename)
+    public function _removeUpload($name, $tmpFilename)
     {
         $uploads = app(HandleSynths::class)->getFromPath($this, $name);
 

@@ -10,17 +10,17 @@ class WireableSynth extends Synth implements ArrayShapedSynth
 {
     public static $key = 'wrbl';
 
-    static function match($target)
+    public static function match($target)
     {
         return is_object($target) && $target instanceof Wireable;
     }
 
-    static function unwrapForValidation($target)
+    public static function unwrapForValidation($target)
     {
         return $target->toLivewire();
     }
 
-    function dehydrate($target, $dehydrateChild)
+    public function dehydrate($target, $dehydrateChild)
     {
         $data = $target->toLivewire();
 
@@ -34,7 +34,7 @@ class WireableSynth extends Synth implements ArrayShapedSynth
         ];
     }
 
-    function hydrate($value, $meta, $hydrateChild) {
+    public function hydrate($value, $meta, $hydrateChild) {
         // Verify class implements Wireable even though checksum protects this...
         if (! isset($meta['class']) || ! is_a($meta['class'], Wireable::class, true)) {
             throw new \Exception('Livewire: Invalid wireable class.');
@@ -47,7 +47,7 @@ class WireableSynth extends Synth implements ArrayShapedSynth
         return $meta['class']::fromLivewire($value);
     }
 
-    function set(&$target, $key, $value) {
+    public function set(&$target, $key, $value) {
         $target->{$key} = $value;
     }
 }

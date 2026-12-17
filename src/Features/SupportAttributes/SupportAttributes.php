@@ -7,7 +7,7 @@ use Livewire\ComponentHook;
 
 class SupportAttributes extends ComponentHook
 {
-    function boot(...$params)
+    public function boot(...$params)
     {
         $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
             if (method_exists($attribute, 'boot')) {
@@ -16,7 +16,7 @@ class SupportAttributes extends ComponentHook
         });
     }
 
-    function mount(...$params)
+    public function mount(...$params)
     {
         $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
             if (method_exists($attribute, 'mount')) {
@@ -25,7 +25,7 @@ class SupportAttributes extends ComponentHook
         });
     }
 
-    function hydrate(...$params)
+    public function hydrate(...$params)
     {
         $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
             if (method_exists($attribute, 'hydrate')) {
@@ -34,7 +34,7 @@ class SupportAttributes extends ComponentHook
         });
     }
 
-    function update($propertyName, $fullPath, $newValue)
+    public function update($propertyName, $fullPath, $newValue)
     {
         $callbacks = $this->getLivewireAttributes()
             ->filter(fn ($attr) => $attr->getLevel() === AttributeLevel::PROPERTY)
@@ -53,7 +53,7 @@ class SupportAttributes extends ComponentHook
         };
     }
 
-    function call($method, $params, $returnEarly)
+    public function call($method, $params, $returnEarly)
     {
         $callbacks = $this->getLivewireAttributes()
             ->filter(fn ($attr) => $attr->getLevel() === AttributeLevel::METHOD)
@@ -71,7 +71,7 @@ class SupportAttributes extends ComponentHook
         };
     }
 
-    function render(...$params)
+    public function render(...$params)
     {
         $callbacks = $this->getLivewireAttributes()
             ->map(function ($attribute) use ($params) {
@@ -89,7 +89,7 @@ class SupportAttributes extends ComponentHook
         };
     }
 
-    function dehydrate(...$params)
+    public function dehydrate(...$params)
     {
         $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
             if (method_exists($attribute, 'dehydrate')) {
@@ -98,7 +98,7 @@ class SupportAttributes extends ComponentHook
         });
     }
 
-    function destroy(...$params)
+    public function destroy(...$params)
     {
         $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
             if (method_exists($attribute, 'destroy')) {
@@ -107,7 +107,7 @@ class SupportAttributes extends ComponentHook
         });
     }
 
-    function exception(...$params)
+    public function exception(...$params)
     {
         $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
             if (method_exists($attribute, 'exception')) {

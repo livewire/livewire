@@ -22,11 +22,11 @@ class EchoBrowserTest extends BrowserTestCase
             public $count = 0;
 
             #[On('echo:orders,OrderShipped')]
-            function foo() {
+            public function foo() {
                 $this->count++;
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -54,11 +54,11 @@ class EchoBrowserTest extends BrowserTestCase
             public $orderId = 0;
 
             #[On('echo:orders,OrderShipped')]
-            function foo($event) {
+            public function foo($event) {
                 $this->orderId = $event['order_id'];
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -97,9 +97,9 @@ class EchoBrowserTest extends BrowserTestCase
 
         Livewire::visit(new class extends Component {
             #[On('echo-presence:room,here')]
-            function here($users) {}
+            public function here($users) {}
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -143,11 +143,11 @@ class EchoBrowserTest extends BrowserTestCase
             public $count = 0;
 
             #[On('echo:orders,OrderShipped')]
-            function foo() {
+            public function foo() {
                 $this->count++;
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>

@@ -14,7 +14,7 @@ class SupportAutoInjectedAssets extends ComponentHook
     static $hasRenderedAComponentThisRequest = false;
     static $forceAssetInjection = false;
 
-    static function provide()
+    public static function provide()
     {
         on('flush-state', function () {
             static::$hasRenderedAComponentThisRequest = false;
@@ -79,7 +79,7 @@ class SupportAutoInjectedAssets extends ComponentHook
         static::$hasRenderedAComponentThisRequest = true;
     }
 
-    static function injectAssets($html, $assetsHead, $assetsBody)
+    public static function injectAssets($html, $assetsHead, $assetsBody)
     {
         $html = str($html);
 

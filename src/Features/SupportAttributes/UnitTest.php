@@ -19,7 +19,7 @@ class UnitTest extends \Tests\TestCase
     public function test_can_set_property_hook_manually()
     {
         Livewire::test(new class extends TestComponent {
-            function __construct() {
+            public function __construct() {
                 $this->setPropertyAttribute('count', new LifecycleHookAttribute);
             }
 
@@ -31,7 +31,7 @@ class UnitTest extends \Tests\TestCase
     public function test_can_set_nested_property_hook_manually()
     {
         Livewire::test(new class extends TestComponent {
-            function __construct() {
+            public function __construct() {
                 $this->setPropertyAttribute('items.count', new LifecycleHookAttribute);
             }
 
@@ -52,10 +52,10 @@ class UnitTest extends \Tests\TestCase
 
 #[\Attribute]
 class LifecycleHookAttribute extends Attribute {
-    function mount() { $this->setValue($this->getValue() + 1); }
-    function hydrate() { $this->setValue($this->getValue() + 1); }
-    function render() { $this->setValue($this->getValue() + 1); }
-    function dehydrate() { $this->setValue($this->getValue() + 1); }
+    public function mount() { $this->setValue($this->getValue() + 1); }
+    public function hydrate() { $this->setValue($this->getValue() + 1); }
+    public function render() { $this->setValue($this->getValue() + 1); }
+    public function dehydrate() { $this->setValue($this->getValue() + 1); }
 }
 
 #[\Attribute]

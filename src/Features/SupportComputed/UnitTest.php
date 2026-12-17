@@ -22,26 +22,26 @@ class UnitTest extends TestCase
         }
     }
 
-    function test_can_make_method_a_computed()
+    public function test_can_make_method_a_computed()
     {
         Livewire::test(new class extends TestComponent {
             #[Computed]
-            function foo() {
+            public function foo() {
                 return 'bar';
             }
         })
             ->assertSetStrict('foo', 'bar');
     }
 
-    function test_can_access_computed_properties_inside_views()
+    public function test_can_access_computed_properties_inside_views()
     {
         Livewire::test(new class extends TestComponent {
             #[Computed]
-            function foo() {
+            public function foo() {
                 return 'bar';
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>foo{{ $this->foo }}</div>
                 HTML;
@@ -50,19 +50,19 @@ class UnitTest extends TestCase
             ->assertSee('foobar');
     }
 
-    function test_computed_properties_only_get_accessed_once_per_request()
+    public function test_computed_properties_only_get_accessed_once_per_request()
     {
         Livewire::test(new class extends TestComponent {
             public $count = 0;
 
             #[Computed]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return 'bar';
             }
 
-            function render() {
+            public function render() {
                 $noop = $this->foo;
                 $noop = $this->foo;
                 $noop = $this->foo;
@@ -78,19 +78,19 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 2);
     }
 
-    function test_can_bust_computed_cache_using_unset()
+    public function test_can_bust_computed_cache_using_unset()
     {
         Livewire::test(new class extends TestComponent {
             public $count = 0;
 
             #[Computed]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return 'bar';
             }
 
-            function render() {
+            public function render() {
                 $noop = $this->foo;
                 unset($this->foo);
                 $noop = $this->foo;
@@ -106,7 +106,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 4);
     }
 
-    function test_cached_computed_property_is_memoized_within_a_single_request()
+    public function test_cached_computed_property_is_memoized_within_a_single_request()
     {
         Cache::setDefaultDriver('array');
 
@@ -114,13 +114,13 @@ class UnitTest extends TestCase
             public $count = 0;
 
             #[Computed(cache: true)]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return 'bar';
             }
 
-            function render() {
+            public function render() {
                 $noop = $this->foo;
                 $noop = $this->foo;
                 $noop = $this->foo;
@@ -134,7 +134,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 1);
     }
 
-    function test_persisted_computed_property_is_memoized_within_a_single_request()
+    public function test_persisted_computed_property_is_memoized_within_a_single_request()
     {
         Cache::setDefaultDriver('array');
 
@@ -142,13 +142,13 @@ class UnitTest extends TestCase
             public $count = 0;
 
             #[Computed(persist: true)]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return 'bar';
             }
 
-            function render() {
+            public function render() {
                 $noop = $this->foo;
                 $noop = $this->foo;
                 $noop = $this->foo;
@@ -162,7 +162,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 1);
     }
 
-    function test_can_bust_cached_computed_cache_using_unset()
+    public function test_can_bust_cached_computed_cache_using_unset()
     {
         Cache::setDefaultDriver('array');
 
@@ -170,13 +170,13 @@ class UnitTest extends TestCase
             public $count = 0;
 
             #[Computed(cache: true)]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return 'bar';
             }
 
-            function render() {
+            public function render() {
                 $noop = $this->foo;
                 unset($this->foo);
                 $noop = $this->foo;
@@ -190,7 +190,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 2);
     }
 
-    function test_can_bust_persisted_computed_cache_using_unset()
+    public function test_can_bust_persisted_computed_cache_using_unset()
     {
         Cache::setDefaultDriver('array');
 
@@ -198,13 +198,13 @@ class UnitTest extends TestCase
             public $count = 0;
 
             #[Computed(persist: true)]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return 'bar';
             }
 
-            function render() {
+            public function render() {
                 $noop = $this->foo;
                 unset($this->foo);
                 $noop = $this->foo;
@@ -218,7 +218,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 2);
     }
 
-    function test_cached_computed_property_is_recomputed_when_the_cached_value_cannot_be_unserialized()
+    public function test_cached_computed_property_is_recomputed_when_the_cached_value_cannot_be_unserialized()
     {
         $this->skipUnlessCacheSupportsSerializableClassRestrictions();
 
@@ -232,13 +232,13 @@ class UnitTest extends TestCase
             public $count = 0;
 
             #[Computed(cache: true)]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return (object) ['bar' => 'baz'];
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>foo{{ $this->foo->bar }}</div>
                 HTML;
@@ -260,7 +260,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 2);
     }
 
-    function test_persisted_computed_property_is_recomputed_when_the_cached_value_cannot_be_unserialized()
+    public function test_persisted_computed_property_is_recomputed_when_the_cached_value_cannot_be_unserialized()
     {
         $this->skipUnlessCacheSupportsSerializableClassRestrictions();
 
@@ -273,13 +273,13 @@ class UnitTest extends TestCase
             public $count = 0;
 
             #[Computed(persist: true)]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return (object) ['bar' => 'baz'];
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>foo{{ $this->foo->bar }}</div>
                 HTML;
@@ -292,7 +292,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 2);
     }
 
-    function test_persisted_computed_property_is_recomputed_when_an_array_it_returns_holds_a_value_that_cannot_be_unserialized()
+    public function test_persisted_computed_property_is_recomputed_when_an_array_it_returns_holds_a_value_that_cannot_be_unserialized()
     {
         $this->skipUnlessCacheSupportsSerializableClassRestrictions();
 
@@ -305,13 +305,13 @@ class UnitTest extends TestCase
             public $count = 0;
 
             #[Computed(persist: true)]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return ['bar' => (object) ['baz' => 'bob']];
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>foo{{ $this->foo['bar']->baz }}</div>
                 HTML;
@@ -324,7 +324,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 2);
     }
 
-    function test_cached_computed_property_is_not_recomputed_when_its_class_is_allowed_to_be_unserialized()
+    public function test_cached_computed_property_is_not_recomputed_when_its_class_is_allowed_to_be_unserialized()
     {
         $this->skipUnlessCacheSupportsSerializableClassRestrictions();
 
@@ -337,13 +337,13 @@ class UnitTest extends TestCase
             public $count = 0;
 
             #[Computed(cache: true)]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return (object) ['bar' => 'baz'];
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>foo{{ $this->foo->bar }}</div>
                 HTML;
@@ -356,7 +356,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 1);
     }
 
-    function test_can_tag_cached_computed_property()
+    public function test_can_tag_cached_computed_property()
     {
         // need to set a cache driver, which can handle tags
         Cache::setDefaultDriver('array');
@@ -364,19 +364,19 @@ class UnitTest extends TestCase
             public $count = 0;
 
             #[Computed(cache: true, tags: ['foo'])]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return 'bar';
             }
 
-            function deleteCachedTags() {
+            public function deleteCachedTags() {
                 if (Cache::supportsTags()) {
                     Cache::tags(['foo'])->flush();
                 }
             }
 
-            function render() {
+            public function render() {
                 $noop = $this->foo;
 
                 return <<<'HTML'
@@ -391,7 +391,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 2);
     }
 
-    function test_can_tag_persisten_computed_property()
+    public function test_can_tag_persisten_computed_property()
     {
         // need to set a cache driver, which can handle tags
         Cache::setDefaultDriver('array');
@@ -399,19 +399,19 @@ class UnitTest extends TestCase
             public $count = 0;
 
             #[Computed(persist: true, tags: ['foo'])]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return 'bar';
             }
 
-            function deleteCachedTags() {
+            public function deleteCachedTags() {
                 if (Cache::supportsTags()) {
                     Cache::tags(['foo'])->flush();
                 }
             }
 
-            function render() {
+            public function render() {
                 $noop = $this->foo;
 
                 return <<<'HTML'
@@ -426,7 +426,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 2);
     }
 
-    function test_can_tag_persisted_computed_with_custom_key_property()
+    public function test_can_tag_persisted_computed_with_custom_key_property()
     {
         Cache::setDefaultDriver('array');
 
@@ -434,13 +434,13 @@ class UnitTest extends TestCase
             public $count = 0;
 
             #[Computed(persist: true, key: 'baz')]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return 'bar';
             }
 
-            function render() {
+            public function render() {
                 $noop = $this->foo;
 
                 return <<<'HTML'
@@ -455,17 +455,17 @@ class UnitTest extends TestCase
         $this->assertTrue(Cache::has('baz'));
     }
 
-    function test_cant_call_a_computed_directly()
+    public function test_cant_call_a_computed_directly()
     {
         $this->expectException(CannotCallComputedDirectlyException::class);
 
         Livewire::test(new class extends TestComponent {
             #[Computed]
-            function foo() {
+            public function foo() {
                 return 'bar';
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>foo{{ $this->foo }}</div>
                 HTML;
@@ -476,26 +476,26 @@ class UnitTest extends TestCase
     }
 
 
-    function test_can_use_multiple_computed_properties_for_different_properties()
+    public function test_can_use_multiple_computed_properties_for_different_properties()
     {
         Livewire::test(new class extends TestComponent {
             public $count = 0;
 
             #[Computed]
-            function foo() {
+            public function foo() {
                 $this->count++;
 
                 return 'bar';
             }
 
             #[Computed]
-            function bob() {
+            public function bob() {
                 $this->count++;
 
                 return 'lob';
             }
 
-            function render() {
+            public function render() {
                 $noop = $this->foo;
                 $noop = $this->foo;
                 $noop = $this->bob;
@@ -516,7 +516,7 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 4);
     }
 
-    function test_parses_computed_properties()
+    public function test_parses_computed_properties()
     {
         $this->assertEquals(
             ['foo' => 'bar', 'bar' => 'baz', 'bobLobLaw' => 'blog'],
@@ -528,7 +528,7 @@ class UnitTest extends TestCase
         );
     }
 
-    function test_computed_property_is_accessible_using_snake_case()
+    public function test_computed_property_is_accessible_using_snake_case()
     {
         Livewire::test(new class extends TestComponent {
             public $upperCasedFoo = 'FOO_BAR';
@@ -551,7 +551,7 @@ class UnitTest extends TestCase
             ->assertSee('foo_bar');
     }
 
-    function test_computed_property_is_accessible_when_using_snake_case_or_camel_case_in_the_method_name_in_the_class()
+    public function test_computed_property_is_accessible_when_using_snake_case_or_camel_case_in_the_method_name_in_the_class()
     {
         Livewire::test(new class extends TestComponent {
             public $upperCasedFoo = 'FOO_BAR';

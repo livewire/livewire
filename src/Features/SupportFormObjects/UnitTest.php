@@ -14,7 +14,7 @@ use Tests\TestComponent;
 
 class UnitTest extends \Tests\TestCase
 {
-    function test_can_use_a_form_object()
+    public function test_can_use_a_form_object()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormStub $form;
@@ -28,7 +28,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_reset_form_object_property()
+    public function test_can_reset_form_object_property()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormStub $form;
@@ -48,7 +48,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_reset_form_object_property_to_defaults()
+    public function test_can_reset_form_object_property_to_defaults()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormStubWithDefaults $form;
@@ -67,7 +67,7 @@ class UnitTest extends \Tests\TestCase
             ->assertSetStrict('form.content', 'bar')
         ;
     }
-    function test_can_reset_form_object_handle_dot_notation_with_asterisk_wildcard()
+    public function test_can_reset_form_object_handle_dot_notation_with_asterisk_wildcard()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormStubWithArrayDefaults $form;
@@ -84,7 +84,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_reset_form_object_handle_nested_dot_notation()
+    public function test_can_reset_form_object_handle_nested_dot_notation()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormStubWithArrayDefaults $form;
@@ -101,7 +101,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_set_form_object_with_typed_nullable_properties()
+    public function test_set_form_object_with_typed_nullable_properties()
     {
         Livewire::test(new class extends Component {
             public PostFormWithTypedProperties $form;
@@ -134,7 +134,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_form_object_update_lifecycle_hooks_are_called()
+    public function test_form_object_update_lifecycle_hooks_are_called()
     {
         $component = Livewire::test(
             new class extends TestComponent {
@@ -171,7 +171,7 @@ class UnitTest extends \Tests\TestCase
         ], $component->form->lifecycles);
     }
 
-    function test_form_object_update_nested_lifecycle_hooks_are_called()
+    public function test_form_object_update_nested_lifecycle_hooks_are_called()
     {
         $component = Livewire::test(
             new class extends TestComponent {
@@ -226,12 +226,12 @@ class UnitTest extends \Tests\TestCase
         ], $component->form->lifecycles);
     }
 
-    function test_can_validate_a_form_object()
+    public function test_can_validate_a_form_object()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormValidateStub $form;
 
-            function save()
+            public function save()
             {
                 $this->form->validate();
             }
@@ -245,12 +245,12 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_validate_a_form_with_the_general_validate_function()
+    public function test_can_validate_a_form_with_the_general_validate_function()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormValidateStub $form;
 
-            function save()
+            public function save()
             {
                 $this->validate();
             }
@@ -263,12 +263,12 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_validate_a_specific_rule_has_errors_in_a_form_object()
+    public function test_can_validate_a_specific_rule_has_errors_in_a_form_object()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormValidateStub $form;
 
-            function save()
+            public function save()
             {
                 $this->validate();
             }
@@ -280,12 +280,12 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_validate_a_form_object_with_validate_only()
+    public function test_can_validate_a_form_object_with_validate_only()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormValidateStub $form;
 
-            function save()
+            public function save()
             {
                 $this->form->validateOnly('title');
             }
@@ -297,7 +297,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_form_object_validate_only_replaces_messages_for_the_field_being_validated()
+    public function test_form_object_validate_only_replaces_messages_for_the_field_being_validated()
     {
         Livewire::test(new class extends TestComponent {
             public FormWithRequiredIntegerValidation $form;
@@ -322,12 +322,12 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_validate_a_specific_rule_for_form_object_with_validate_only()
+    public function test_can_validate_a_specific_rule_for_form_object_with_validate_only()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormValidateStub $form;
 
-            function save()
+            public function save()
             {
                 $this->form->validateOnly('title');
             }
@@ -338,7 +338,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_validate_a_specific_rule_has_errors_on_update_in_a_form_object()
+    public function test_can_validate_a_specific_rule_has_errors_on_update_in_a_form_object()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormValidateOnUpdateStub $form;
@@ -349,12 +349,12 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_validate_a_form_object_with_root_component_validate_only()
+    public function test_can_validate_a_form_object_with_root_component_validate_only()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormValidateStub $form;
 
-            function save()
+            public function save()
             {
                 $this->validateOnly('form.title');
             }
@@ -366,12 +366,12 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_validate_a_form_object_using_rule_attributes()
+    public function test_can_validate_a_form_object_using_rule_attributes()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormRuleAttributeStub $form;
 
-            function save()
+            public function save()
             {
                 $this->form->validate();
             }
@@ -389,7 +389,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_validate_a_form_object_using_rule_attributes_when_consolidated_update()
+    public function test_can_validate_a_form_object_using_rule_attributes_when_consolidated_update()
     {
         // Regression test for #9860: When ALL form fields change from their
         // initial values, the JS diff algorithm consolidates individual field
@@ -401,7 +401,7 @@ class UnitTest extends \Tests\TestCase
         Livewire::test(new class extends TestComponent {
             public PostFormRuleAttributeNullableStub $form;
 
-            function save()
+            public function save()
             {
                 $this->form->validate();
             }
@@ -414,18 +414,18 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_multiple_forms_show_all_errors()
+    public function test_multiple_forms_show_all_errors()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormValidateStub $form1;
             public PostFormValidateStub $form2;
 
-            function save()
+            public function save()
             {
                 $this->validate();
             }
 
-            function render()
+            public function render()
             {
                 return '<div>{{ $errors }}</div>';
             }
@@ -446,12 +446,12 @@ class UnitTest extends \Tests\TestCase
         ->assertHasNoErrors();
     }
 
-    function test_can_validate_a_form_object_using_rule_attribute_with_custom_name()
+    public function test_can_validate_a_form_object_using_rule_attribute_with_custom_name()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormRuleAttributeWithCustomNameStub $form;
 
-            function save()
+            public function save()
             {
                 $this->form->validate();
             }
@@ -471,12 +471,12 @@ class UnitTest extends \Tests\TestCase
         $component = Livewire::test(new class extends Component {
             public FormWithLiveValidation $form;
 
-            function save()
+            public function save()
             {
                 $this->form->validate();
             }
 
-            function render() {
+            public function render() {
                 return '<div>{{ $errors }}</div>';
             }
         });
@@ -491,12 +491,12 @@ class UnitTest extends \Tests\TestCase
             ->assertSee('The content field is required');
     }
 
-    function test_can_reset_property()
+    public function test_can_reset_property()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormStub $form;
 
-            function save()
+            public function save()
             {
                 $this->form->reset('title');
             }
@@ -512,12 +512,12 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_reset_all_properties()
+    public function test_can_reset_all_properties()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormStub $form;
 
-            function save()
+            public function save()
             {
                 $this->form->reset();
             }
@@ -533,7 +533,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_all_properties_are_available_in_rules_method()
+    public function test_all_properties_are_available_in_rules_method()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormWithRulesStub $form;
@@ -543,7 +543,7 @@ class UnitTest extends \Tests\TestCase
                 $this->form->setPost(42);
             }
 
-            function save() {
+            public function save() {
                 $this->form->validate();
             }
         })
@@ -554,7 +554,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_get_only_specific_properties()
+    public function test_can_get_only_specific_properties()
     {
         $component = new class extends Component {};
 
@@ -576,7 +576,7 @@ class UnitTest extends \Tests\TestCase
         );
     }
 
-    function test_can_get_properties_except()
+    public function test_can_get_properties_except()
     {
         $component = new class extends Component {};
 
@@ -598,12 +598,12 @@ class UnitTest extends \Tests\TestCase
         );
     }
 
-    function test_validation_can_show_a_form_object_dynamic_validation_attributes()
+    public function test_validation_can_show_a_form_object_dynamic_validation_attributes()
     {
         Livewire::test(new class extends Component {
             public PostFormDynamicValidationAttributesStub $withDynamicValidationAttributesForm;
 
-            function save()
+            public function save()
             {
                 $this->withDynamicValidationAttributesForm->validate();
             }
@@ -622,18 +622,18 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_multiple_form_objects_in_component_not_interfering_between()
+    public function test_multiple_form_objects_in_component_not_interfering_between()
     {
         Livewire::test(new class extends Component {
             public PostFormDynamicValidationAttributesStub $firstForm;
             public PostFormDynamicMessagesAndAttributesStub $secondForm;
 
-            function saveFirstForm()
+            public function saveFirstForm()
             {
                 $this->firstForm->validate();
             }
 
-            function saveSecondForm()
+            public function saveSecondForm()
             {
                 $this->secondForm->validate();
             }
@@ -664,12 +664,12 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_validation_showing_a_form_object_dynamic_messages()
+    public function test_validation_showing_a_form_object_dynamic_messages()
     {
         Livewire::test(new class extends Component {
             public PostFormDynamicMessagesStub $form;
 
-            function save()
+            public function save()
             {
                 $this->form->validate();
             }
@@ -731,7 +731,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_form_object_validation_runs_alongside_component_validation()
+    public function test_form_object_validation_runs_alongside_component_validation()
     {
         PostFormWithCountedRules::$rulesCalls = 0;
 
@@ -741,7 +741,7 @@ class UnitTest extends \Tests\TestCase
             #[Validate('required')]
             public $username = '';
 
-            function save()
+            public function save()
             {
                 $this->validate();
             }
@@ -755,7 +755,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame(2, PostFormWithCountedRules::$rulesCalls);
     }
 
-    function test_form_object_validation_wont_run_if_rules_are_passed_into_validate()
+    public function test_form_object_validation_wont_run_if_rules_are_passed_into_validate()
     {
         PostFormWithCountedRules::$rulesCalls = 0;
 
@@ -764,7 +764,7 @@ class UnitTest extends \Tests\TestCase
 
             public $username = '';
 
-            function save()
+            public function save()
             {
                 $this->validate(['username' => 'required']);
             }
@@ -778,7 +778,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame(0, PostFormWithCountedRules::$rulesCalls);
     }
 
-    function test_allows_form_object_without_rules_without_throwing_an_error()
+    public function test_allows_form_object_without_rules_without_throwing_an_error()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormWithoutRules $form;
@@ -792,7 +792,7 @@ class UnitTest extends \Tests\TestCase
                 ];
             }
 
-            function save()
+            public function save()
             {
                 $this->validate();
             }
@@ -803,7 +803,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_allows_form_object_without_rules_but_can_still_validate_it_with_its_own_rules()
+    public function test_allows_form_object_without_rules_but_can_still_validate_it_with_its_own_rules()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormWithoutRules $form;
@@ -818,7 +818,7 @@ class UnitTest extends \Tests\TestCase
                 ];
             }
 
-            function save()
+            public function save()
             {
                 $this->validate();
             }
@@ -830,7 +830,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_form_object_without_rules_can_still_be_validated_and_return_proper_data()
+    public function test_form_object_without_rules_can_still_be_validated_and_return_proper_data()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormWithoutRules $form;
@@ -845,7 +845,7 @@ class UnitTest extends \Tests\TestCase
                 ];
             }
 
-            function save()
+            public function save()
             {
                 $data = $this->validate();
 
@@ -862,7 +862,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_resetting_validation_errors_resets_form_objects_as_well()
+    public function test_resetting_validation_errors_resets_form_objects_as_well()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormValidateStub $form;
@@ -870,12 +870,12 @@ class UnitTest extends \Tests\TestCase
             #[Validate('required')]
             public $username = '';
 
-            function save()
+            public function save()
             {
                 $this->validate();
             }
 
-            function resetVal()
+            public function resetVal()
             {
                 $this->resetValidation();
             }
@@ -890,17 +890,17 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_intercept_form_object_validator_instance()
+    public function test_can_intercept_form_object_validator_instance()
     {
         Livewire::test(new class extends TestComponent {
             public PostFormValidateWithInterceptStub $form;
 
-            function save()
+            public function save()
             {
                 $this->validate();
             }
 
-            function resetVal()
+            public function resetVal()
             {
                 $this->resetValidation();
             }
@@ -914,7 +914,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_perform_validation_inside_lifecycle_hooks()
+    public function test_can_perform_validation_inside_lifecycle_hooks()
     {
         Livewire::test(new class extends TestComponent {
             public FormWithValidationInLifecycleHookStub $form;
@@ -925,7 +925,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_perform_validate_only_inside_form_updated_hook()
+    public function test_can_perform_validate_only_inside_form_updated_hook()
     {
         Livewire::test(new class extends TestComponent {
             public FormWithValidateOnlyInUpdatedHookStub $form;
@@ -936,7 +936,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_perform_validation_inside_lifecycle_hooks_on_form_extending_base_class()
+    public function test_can_perform_validation_inside_lifecycle_hooks_on_form_extending_base_class()
     {
         Livewire::test(new class extends TestComponent {
             public BaseFormWithValidationInLifecycleHookStub $form;
@@ -947,14 +947,14 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_can_reset_and_return_property_with_pull_method()
+    public function test_can_reset_and_return_property_with_pull_method()
     {
         Livewire::test(new class extends TestComponent {
             public ResetPropertiesForm $form;
 
             public $pullResult;
 
-            function test(...$args)
+            public function test(...$args)
             {
                 $this->pullResult = $this->form->proxyPull(...$args);
             }
@@ -968,14 +968,14 @@ class UnitTest extends \Tests\TestCase
         ->assertSet('pullResult', 'baz');
     }
 
-    function test_can_pull_all_properties()
+    public function test_can_pull_all_properties()
     {
         $component = Livewire::test(new class extends TestComponent {
             public ResetPropertiesForm $form;
 
             public $pullResult;
 
-            function test(...$args)
+            public function test(...$args)
             {
                 $this->pullResult = $this->form->proxyPull(...$args);
             }
@@ -990,12 +990,12 @@ class UnitTest extends \Tests\TestCase
         $this->assertEquals('lob', $component->pullResult['bob']);
     }
 
-    function test_can_pull_some_properties()
+    public function test_can_pull_some_properties()
     {
         Livewire::test(new class extends TestComponent {
             public ResetPropertiesForm $form;
 
-            function formResetExcept(...$args)
+            public function formResetExcept(...$args)
             {
                 $this->form->resetExcept(...$args);
             }
@@ -1016,7 +1016,7 @@ class UnitTest extends \Tests\TestCase
         ->assertSet('form.bob', 'lob2');
     }
 
-    function test_form_object_with_enum_property_works_with_consolidated_update()
+    public function test_form_object_with_enum_property_works_with_consolidated_update()
     {
         // When ALL form fields change, JS consolidates individual field updates
         // into a single "form" update. Enum properties must still be properly
@@ -1024,7 +1024,7 @@ class UnitTest extends \Tests\TestCase
         Livewire::test(new class extends TestComponent {
             public FormWithEnumPropertyStub $form;
 
-            function save()
+            public function save()
             {
                 Assert::assertInstanceOf(FormEnumStub::class, $this->form->status);
                 Assert::assertEquals(FormEnumStub::Active, $this->form->status);
@@ -1041,7 +1041,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_form_object_updated_lifecycle_hook_fires_during_consolidated_update()
+    public function test_form_object_updated_lifecycle_hook_fires_during_consolidated_update()
     {
         // When ALL form fields change, JS consolidates individual field updates
         // into a single "form" update. The updated() lifecycle hook on the form
@@ -1057,7 +1057,7 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_form_object_synth_rejects_non_form_classes()
+    public function test_form_object_synth_rejects_non_form_classes()
     {
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Invalid form object class');
@@ -1076,7 +1076,7 @@ class UnitTest extends \Tests\TestCase
         $synth->hydrate(['title' => 'test'], ['class' => \stdClass::class], fn($k, $v) => $v);
     }
 
-    function test_an_untyped_form_object_property_can_be_replaced_with_a_scalar_during_an_update()
+    public function test_an_untyped_form_object_property_can_be_replaced_with_a_scalar_during_an_update()
     {
         Livewire::test(new class extends TestComponent {
             public $form;

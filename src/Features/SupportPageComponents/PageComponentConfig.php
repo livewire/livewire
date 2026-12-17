@@ -11,7 +11,7 @@ class PageComponentConfig
     public $viewContext = null;
     public $response;
 
-    function __construct(
+    public function __construct(
         public $type = 'component',
         public $view = '',
         public $slotOrSection = 'slot',
@@ -21,12 +21,12 @@ class PageComponentConfig
         $this->viewContext = new ViewContext;
     }
 
-    function mergeParams($toMerge)
+    public function mergeParams($toMerge)
     {
         $this->params = array_merge($toMerge, $this->params);
     }
 
-    function normalizeViewNameAndParamsForBladeComponents()
+    public function normalizeViewNameAndParamsForBladeComponents()
     {
         // If a user passes the class name of a Blade component to the
         // layout macro (or uses inside their config), we need to

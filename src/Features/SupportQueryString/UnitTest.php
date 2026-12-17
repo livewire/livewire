@@ -17,19 +17,19 @@ trait WithSorting
 
 class UnitTest extends \Tests\TestCase
 {
-    function test_can_track_properties_in_the_url()
+    public function test_can_track_properties_in_the_url()
     {
         $component = Livewire::test(new class extends TestComponent {
             #[BaseUrl]
             public $count = 1;
 
-            function increment() { $this->count++; }
+            public function increment() { $this->count++; }
         });
 
         $this->assertTrue(isset($component->effects['url']));
     }
 
-    function test_sub_name_is_null_in_attributes_from_query_string_component_method()
+    public function test_sub_name_is_null_in_attributes_from_query_string_component_method()
     {
         $component = Livewire::test(new class extends TestComponent {
             protected function queryString()
@@ -47,7 +47,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertEquals(null, $queryFromMethod->getSubName());
     }
 
-    function test_sub_name_is_null_in_attributes_from_query_string_trait_method()
+    public function test_sub_name_is_null_in_attributes_from_query_string_trait_method()
     {
         $component = Livewire::test(new class extends TestComponent {
             use WithSorting;
@@ -60,7 +60,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertEquals(null, $queryFromTrait->getSubName());
     }
 
-    function test_sub_name_is_same_as_name_in_attributes_from_base_url_property_attribute()
+    public function test_sub_name_is_same_as_name_in_attributes_from_base_url_property_attribute()
     {
         $component = Livewire::test(new class extends TestComponent {
             #[BaseUrl]
@@ -74,7 +74,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertEquals('queryFromAttribute', $queryFromAttribute->getSubName());
     }
 
-    function test_noexist_query_parameter_is_allowed_value()
+    public function test_noexist_query_parameter_is_allowed_value()
     {
         $component = Livewire::withQueryParams(['exists' => 'noexist'])
             ->test(new class extends TestComponent {
@@ -95,7 +95,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertEquals('', $component->instance()->noexists);
     }
 
-    function test_large_numbers_are_preserved_from_query_string()
+    public function test_large_numbers_are_preserved_from_query_string()
     {
         $largeNumber = '74350194073086909398128';
 
@@ -109,7 +109,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame($largeNumber, $component->instance()->tableSearch);
     }
 
-    function test_structured_strings_are_preserved_from_query_string()
+    public function test_structured_strings_are_preserved_from_query_string()
     {
         $component = Livewire::withQueryParams([
             'search' => '[123]',
@@ -121,7 +121,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('[123]', $component->instance()->search);
     }
 
-    function test_structured_strings_are_preserved_by_the_public_url_attribute()
+    public function test_structured_strings_are_preserved_by_the_public_url_attribute()
     {
         $component = Livewire::withQueryParams([
             'search' => '[123]',
@@ -133,7 +133,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('[123]', $component->instance()->search);
     }
 
-    function test_structured_strings_are_preserved_for_uninitialized_nullable_string_properties()
+    public function test_structured_strings_are_preserved_for_uninitialized_nullable_string_properties()
     {
         $component = Livewire::withQueryParams([
             'search' => '[123]',
@@ -145,7 +145,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('[123]', $component->instance()->search);
     }
 
-    function test_structured_strings_are_preserved_for_legacy_query_string_properties()
+    public function test_structured_strings_are_preserved_for_legacy_query_string_properties()
     {
         $component = Livewire::withQueryParams([
             'search' => '[123]',
@@ -161,7 +161,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('[123]', $component->instance()->search);
     }
 
-    function test_structured_values_are_decoded_when_a_union_type_accepts_arrays()
+    public function test_structured_values_are_decoded_when_a_union_type_accepts_arrays()
     {
         $component = Livewire::withQueryParams([
             'search' => '{"id":123}',
@@ -173,7 +173,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame(['id' => 123], $component->instance()->search);
     }
 
-    function test_bracketed_query_string_arrays_remain_arrays_when_a_union_type_accepts_them()
+    public function test_bracketed_query_string_arrays_remain_arrays_when_a_union_type_accepts_them()
     {
         $component = Livewire::withQueryParams([
             'search' => [123],
@@ -185,7 +185,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame([123], $component->instance()->search);
     }
 
-    function test_large_numbers_in_arrays_are_preserved_from_query_string()
+    public function test_large_numbers_in_arrays_are_preserved_from_query_string()
     {
         $largeNumber = '74350194073086909398128';
 
@@ -200,7 +200,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('active', $component->instance()->filters['status']);
     }
 
-    function test_scientific_notation_strings_are_preserved_from_query_string()
+    public function test_scientific_notation_strings_are_preserved_from_query_string()
     {
         $component = Livewire::withQueryParams([
             'filter' => '123456e7890',
@@ -212,7 +212,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('123456e7890', $component->instance()->filter);
     }
 
-    function test_negative_scientific_notation_strings_are_preserved_from_query_string()
+    public function test_negative_scientific_notation_strings_are_preserved_from_query_string()
     {
         $component = Livewire::withQueryParams([
             'filter' => '-123456e7890',
@@ -224,7 +224,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('-123456e7890', $component->instance()->filter);
     }
 
-    function test_small_scientific_notation_values_still_decode_correctly()
+    public function test_small_scientific_notation_values_still_decode_correctly()
     {
         $component = Livewire::withQueryParams([
             'value' => '1e2',
@@ -238,7 +238,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame(100.0, $component->instance()->value);
     }
 
-    function test_array_value_for_string_property_is_silently_ignored()
+    public function test_array_value_for_string_property_is_silently_ignored()
     {
         $component = Livewire::withQueryParams([
             'search' => ['fake'],
@@ -251,7 +251,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('', $component->instance()->search);
     }
 
-    function test_array_value_for_int_property_is_silently_ignored()
+    public function test_array_value_for_int_property_is_silently_ignored()
     {
         $component = Livewire::withQueryParams([
             'page' => ['fake'],
@@ -264,7 +264,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame(1, $component->instance()->page);
     }
 
-    function test_array_value_for_union_typed_property_without_array_is_silently_ignored()
+    public function test_array_value_for_union_typed_property_without_array_is_silently_ignored()
     {
         $component = Livewire::withQueryParams([
             'test' => ['fake'],
@@ -277,7 +277,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('', $component->instance()->test);
     }
 
-    function test_array_value_for_array_typed_property_is_allowed()
+    public function test_array_value_for_array_typed_property_is_allowed()
     {
         $component = Livewire::withQueryParams([
             'filters' => ['status' => 'active'],
@@ -290,7 +290,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame(['status' => 'active'], $component->instance()->filters);
     }
 
-    function test_array_value_for_union_typed_property_with_array_is_allowed()
+    public function test_array_value_for_union_typed_property_with_array_is_allowed()
     {
         $component = Livewire::withQueryParams([
             'test' => ['foo'],
@@ -303,7 +303,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame(['foo'], $component->instance()->test);
     }
 
-    function test_valid_string_value_for_string_property_still_works()
+    public function test_valid_string_value_for_string_property_still_works()
     {
         $component = Livewire::withQueryParams([
             'search' => 'hello',
@@ -316,7 +316,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('hello', $component->instance()->search);
     }
 
-    function test_nested_query_parameter_without_value_is_handled_correctly()
+    public function test_nested_query_parameter_without_value_is_handled_correctly()
     {
         $component = Livewire::withQueryParams([
             'form' => ['search' => ''],
@@ -329,7 +329,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('', $component->instance()->search);
     }
 
-    function test_nested_query_parameter_is_retrieved_from_referer_on_subsequent_request()
+    public function test_nested_query_parameter_is_retrieved_from_referer_on_subsequent_request()
     {
         $url = new BaseUrl(as: 'form.search');
 

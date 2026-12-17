@@ -93,18 +93,18 @@ class UnitTest extends \Tests\TestCase
         Livewire::test(new class extends Component {
             use WithPagination;
 
-            function paginationView()
+            public function paginationView()
             {
                 return 'custom-pagination-theme';
             }
 
             #[Computed]
-            function posts()
+            public function posts()
             {
                 return PaginatorPostTestModel::paginate();
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -123,18 +123,18 @@ class UnitTest extends \Tests\TestCase
         Livewire::test(new class extends Component {
             use WithPagination;
 
-            function paginationSimpleView()
+            public function paginationSimpleView()
             {
                 return 'custom-simple-pagination-theme';
             }
 
             #[Computed]
-            function posts()
+            public function posts()
             {
                 return PaginatorPostTestModel::simplePaginate();
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -183,13 +183,13 @@ class UnitTest extends \Tests\TestCase
             public int $page = 1;
 
             #[Computed]
-            function posts()
+            public function posts()
             {
                 $this->page = $this->getPage();
                 return PaginatorPostTestModel::paginate();
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -262,7 +262,7 @@ class ComponentExposingResolvedPageStub extends Component
     public $pageFromGetter = null;
 
     #[Computed]
-    function posts()
+    public function posts()
     {
         $paginator = PaginatorPostTestModel::paginate();
         $this->resolvedPage = $paginator->currentPage();
@@ -271,7 +271,7 @@ class ComponentExposingResolvedPageStub extends Component
         return $paginator;
     }
 
-    function render()
+    public function render()
     {
         return <<<'HTML'
         <div>

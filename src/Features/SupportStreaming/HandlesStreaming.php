@@ -6,7 +6,7 @@ use Livewire\ComponentHookRegistry;
 
 trait HandlesStreaming
 {
-    function stream($content = null, $replace = false, $name = null, $el = null, $ref = null, $to = null)
+    public function stream($content = null, $replace = false, $name = null, $el = null, $ref = null, $to = null)
     {
         // Handle legacy 'to' parameter for backward compatibility...
         if ($to) $name = $to;

@@ -4,7 +4,7 @@ namespace Livewire\Drawer;
 
 class PropertyTypeUnitTest extends \Tests\TestCase
 {
-    function test_it_matches_values_against_named_property_types()
+    public function test_it_matches_values_against_named_property_types()
     {
         $target = new PropertyTypeFixture;
 
@@ -21,7 +21,7 @@ class PropertyTypeUnitTest extends \Tests\TestCase
         $this->assertTrue(Utils::propertyTypeMatchesValue($target, 'mixed', new \stdClass));
     }
 
-    function test_it_matches_nullable_and_union_property_types()
+    public function test_it_matches_nullable_and_union_property_types()
     {
         $target = new PropertyTypeFixture;
 
@@ -33,7 +33,7 @@ class PropertyTypeUnitTest extends \Tests\TestCase
         $this->assertFalse(Utils::propertyTypeMatchesValue($target, 'stringOrArray', 1));
     }
 
-    function test_it_matches_class_and_interface_property_types()
+    public function test_it_matches_class_and_interface_property_types()
     {
         $target = new PropertyTypeFixture;
 
@@ -44,7 +44,7 @@ class PropertyTypeUnitTest extends \Tests\TestCase
         $this->assertFalse(Utils::propertyTypeMatchesValue($target, 'intersectionType', new PropertyTypeInterfaceOnlyObject));
     }
 
-    function test_it_reports_when_there_is_no_declared_type_to_match_against()
+    public function test_it_reports_when_there_is_no_declared_type_to_match_against()
     {
         $target = new PropertyTypeFixture;
 

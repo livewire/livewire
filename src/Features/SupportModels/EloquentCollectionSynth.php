@@ -13,12 +13,12 @@ class EloquentCollectionSynth extends Synth {
 
     public static $key = 'elcln';
 
-    static function match($target)
+    public static function match($target)
     {
         return $target instanceof EloquentCollection;
     }
 
-    function dehydrate(EloquentCollection $target, $dehydrateChild)
+    public function dehydrate(EloquentCollection $target, $dehydrateChild)
     {
         if ($this->isLazy($target)) {
             $meta = $this->getLazyMeta($target);
@@ -56,7 +56,7 @@ class EloquentCollectionSynth extends Synth {
         ];
     }
 
-    function hydrate($data, $meta, $hydrateChild)
+    public function hydrate($data, $meta, $hydrateChild)
     {
         $class = $meta['class'];
 
@@ -111,15 +111,15 @@ class EloquentCollectionSynth extends Synth {
         });
     }
 
-    function get(&$target, $key) {
+    public function get(&$target, $key) {
         throw new \Exception('Can\'t access model properties directly');
     }
 
-    function set(&$target, $key, $value, $pathThusFar, $fullPath) {
+    public function set(&$target, $key, $value, $pathThusFar, $fullPath) {
         throw new \Exception('Can\'t set model properties directly');
     }
 
-    function call($target, $method, $params, $addEffect) {
+    public function call($target, $method, $params, $addEffect) {
         throw new \Exception('Can\'t call model methods directly');
     }
 }

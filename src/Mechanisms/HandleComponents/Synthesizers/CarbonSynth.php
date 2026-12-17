@@ -19,7 +19,7 @@ class CarbonSynth extends Synth {
 
     public static $key = 'cbn';
 
-    static function match($target) {
+    public static function match($target) {
         foreach (static::$types as $type => $class) {
             if ($target instanceof $class) return true;
         }
@@ -27,24 +27,24 @@ class CarbonSynth extends Synth {
         return false;
     }
 
-    static function matchByType($type) {
+    public static function matchByType($type) {
         return is_subclass_of($type, DateTimeInterface::class);
     }
 
-    function dehydrate($target) {
+    public function dehydrate($target) {
         return [
             $target->format(DateTimeInterface::ATOM),
             ['type' => array_search(get_class($target), static::$types)],
         ];
     }
 
-    static function hydrateFromType($type, $value) {
+    public static function hydrateFromType($type, $value) {
         if ($value === '' || $value === null) return null;
 
         return new $type($value);
     }
 
-    function hydrate($value, $meta) {
+    public function hydrate($value, $meta) {
         if ($value === '' || $value === null) return null;
 
         $type = $meta['type'] ?? null;

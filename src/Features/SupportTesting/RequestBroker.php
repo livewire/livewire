@@ -16,12 +16,12 @@ class RequestBroker
 
     protected $app;
 
-    function __construct($app)
+    public function __construct($app)
     {
         $this->app = $app;
     }
 
-    function temporarilyDisableExceptionHandlingAndMiddleware($callback)
+    public function temporarilyDisableExceptionHandlingAndMiddleware($callback)
     {
         $cachedHandler = app(ExceptionHandler::class);
 
@@ -42,12 +42,12 @@ class RequestBroker
         }
     }
 
-    function withoutHandling($except = [])
+    public function withoutHandling($except = [])
     {
         return $this->withoutExceptionHandling($except);
     }
 
-    function addHeaders(array $headers)
+    public function addHeaders(array $headers)
     {
         $this->serverVariables = $this->transformHeadersToServerVars($headers);
 

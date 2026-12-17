@@ -22,7 +22,7 @@ class SupportHtmlAttributeForwarding extends ComponentHook
         $this->forwardAttributesToView($view);
     }
 
-    function hydrate($memo)
+    public function hydrate($memo)
     {
         $attributes = $memo['attributes'] ?? [];
 

@@ -10,7 +10,7 @@ use function Livewire\invade;
 
 class Utils extends BaseUtils
 {
-    static function insertAttributesIntoHtmlRoot($html, $attributes) {
+    public static function insertAttributesIntoHtmlRoot($html, $attributes) {
         $attributesFormattedForHtmlElement = static::stringifyHtmlAttributes($attributes);
 
         preg_match('/(?:\n\s*|^\s*)<([a-zA-Z0-9\-]+)/', $html, $matches, PREG_OFFSET_CAPTURE);
@@ -32,7 +32,7 @@ class Utils extends BaseUtils
         );
     }
 
-    static function stringifyHtmlAttributes($attributes)
+    public static function stringifyHtmlAttributes($attributes)
     {
         return collect($attributes)
             ->mapWithKeys(function ($value, $key) {
@@ -42,7 +42,7 @@ class Utils extends BaseUtils
             })->implode(' ');
     }
 
-    static function escapeStringForHtml($subject)
+    public static function escapeStringForHtml($subject)
     {
         if (is_string($subject) || is_numeric($subject)) {
             return htmlspecialchars($subject, ENT_QUOTES|ENT_SUBSTITUTE);
@@ -51,7 +51,7 @@ class Utils extends BaseUtils
         return htmlspecialchars(json_encode($subject, JSON_THROW_ON_ERROR), ENT_QUOTES|ENT_SUBSTITUTE);
     }
 
-    static function pretendResponseIsFile($file, $contentType = 'application/javascript; charset=utf-8')
+    public static function pretendResponseIsFile($file, $contentType = 'application/javascript; charset=utf-8')
     {
         $lastModified = filemtime($file);
 
@@ -59,13 +59,13 @@ class Utils extends BaseUtils
             fn ($headers) => response()->file($file, $headers));
     }
 
-    static function pretendResponseIsFileFromString($content, $filemtime, $filename = 'generated', $contentType = 'application/javascript; charset=utf-8')
+    public static function pretendResponseIsFileFromString($content, $filemtime, $filename = 'generated', $contentType = 'application/javascript; charset=utf-8')
     {
         return static::cachedFileResponse($filename, $contentType, $filemtime,
             fn ($headers) => response($content, 200, $headers));
     }
 
-    static function pretendPreviewResponseIsPreviewFile($filename)
+    public static function pretendPreviewResponseIsPreviewFile($filename)
     {
         $file = FileUploadConfiguration::path($filename);
         $storage = FileUploadConfiguration::storage();
@@ -102,41 +102,41 @@ class Utils extends BaseUtils
         return $downloadCallback($headers);
     }
 
-    static function matchesCache($lastModified)
+    public static function matchesCache($lastModified)
     {
         $ifModifiedSince = app(Request::class)->header('if-modified-since');
 
         return $ifModifiedSince !== null && @strtotime($ifModifiedSince) === $lastModified;
     }
 
-    static function httpDate($timestamp)
+    public static function httpDate($timestamp)
     {
         return sprintf('%s GMT', gmdate('D, d M Y H:i:s', $timestamp));
     }
 
     // Params are spread positionally into the method but read by key when authorizing,
     // so out-of-order or mixed integer keys would let those two disagree...
-    static function hasUnambiguousParameterKeys(array $params)
+    public static function hasUnambiguousParameterKeys(array $params)
     {
         return array_is_list($params) || array_filter(array_keys($params), 'is_int') === [];
     }
 
-    static function containsDots($subject)
+    public static function containsDots($subject)
     {
         return str_contains($subject, '.');
     }
 
-    static function dotSegments($subject)
+    public static function dotSegments($subject)
     {
         return explode('.', $subject);
     }
 
-    static function beforeFirstDot($subject)
+    public static function beforeFirstDot($subject)
     {
         return head(explode('.', $subject));
     }
 
-    static function afterFirstDot($subject) : string
+    public static function afterFirstDot($subject) : string
     {
         return str($subject)->after('.');
     }
@@ -161,7 +161,7 @@ class Utils extends BaseUtils
         };
     }
 
-    static function generateBladeView($subject, $data = [])
+    public static function generateBladeView($subject, $data = [])
     {
         if (! is_string($subject)) {
             return tap($subject)->with($data);
@@ -187,7 +187,7 @@ class Utils extends BaseUtils
         return $view;
     }
 
-    static function applyMiddleware(\Illuminate\Http\Request $request, $middleware = [])
+    public static function applyMiddleware(\Illuminate\Http\Request $request, $middleware = [])
     {
         $passed = false;
 
@@ -209,7 +209,7 @@ class Utils extends BaseUtils
         return $response;
     }
 
-    static function extractAttributeDataFromHtml($html, $attribute)
+    public static function extractAttributeDataFromHtml($html, $attribute)
     {
         $data = (string) str($html)->betweenFirst($attribute.'="', '"');
 

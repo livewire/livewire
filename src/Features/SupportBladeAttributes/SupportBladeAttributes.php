@@ -8,7 +8,7 @@ use Livewire\ComponentHook;
 
 class SupportBladeAttributes extends ComponentHook
 {
-    static function provide()
+    public static function provide()
     {
         ComponentAttributeBag::macro('wire', function ($name) {
             $entries = head((array) $this->whereStartsWith('wire:'.$name));

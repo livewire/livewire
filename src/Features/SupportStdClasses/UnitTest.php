@@ -8,17 +8,17 @@ use Tests\BrowserTestCase;
 
 class UnitTest extends BrowserTestCase
 {
-    function test_can_use_wire_stdclass_property()
+    public function test_can_use_wire_stdclass_property()
     {
         Livewire::test(new class extends Component {
             public $obj;
 
-            function mount()
+            public function mount()
             {
                 $this->obj = (object)[];
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                     <div>

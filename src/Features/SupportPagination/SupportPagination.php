@@ -14,7 +14,7 @@ use Illuminate\Pagination\Cursor;
 
 class SupportPagination extends ComponentHook
 {
-    static function provide()
+    public static function provide()
     {
         app('livewire')->provide(function () {
             $this->loadViewsFrom(__DIR__.'/views', 'livewire');
@@ -28,12 +28,12 @@ class SupportPagination extends ComponentHook
 
     protected $restoreOverriddenPaginationViews;
 
-    function skip()
+    public function skip()
     {
         return ! in_array(WithPagination::class, class_uses_recursive($this->component));
     }
 
-    function boot()
+    public function boot()
     {
         $this->setPathResolvers();
 
@@ -42,12 +42,12 @@ class SupportPagination extends ComponentHook
         $this->overrideDefaultPaginationViews();
     }
 
-    function destroy()
+    public function destroy()
     {
         ($this->restoreOverriddenPaginationViews)();
     }
 
-    function overrideDefaultPaginationViews()
+    public function overrideDefaultPaginationViews()
     {
         $oldDefaultView = Paginator::$defaultView;
         $oldDefaultSimpleView = Paginator::$defaultSimpleView;

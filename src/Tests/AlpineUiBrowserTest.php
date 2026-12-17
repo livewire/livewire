@@ -12,7 +12,7 @@ class AlpineUiBrowserTest extends \Tests\BrowserTestCase
         Livewire::visit(new class extends Component {
             public ?array $foo = null;
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                 <div>
                     <script src="https://unpkg.com/@alpinejs/ui@3.13.4-beta.0/dist/cdn.min.js"></script>
@@ -68,7 +68,7 @@ class AlpineUiBrowserTest extends \Tests\BrowserTestCase
         Livewire::visit(new class extends Component {
             public ?array $value = null;
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                 <div>
                     <script src="https://unpkg.com/@alpinejs/ui@3.13.4-beta.0/dist/cdn.min.js"></script>

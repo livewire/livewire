@@ -9,7 +9,7 @@ use Illuminate\Contracts\Support\Responsable;
 
 class SupportFileDownloads extends ComponentHook
 {
-    function call()
+    public function call()
     {
         return function ($return) {
             if ($return instanceof Responsable){
@@ -38,20 +38,20 @@ class SupportFileDownloads extends ComponentHook
         };
     }
 
-    function dehydrate($context)
+    public function dehydrate($context)
     {
         if (! $download = $this->storeGet('download')) return;
 
         $context->addEffect('download', $download);
     }
 
-    function valueIsntAFileResponse($value)
+    public function valueIsntAFileResponse($value)
     {
         return ! $value instanceof StreamedResponse
             && ! $value instanceof BinaryFileResponse;
     }
 
-    function captureOutput($callback)
+    public function captureOutput($callback)
     {
         ob_start();
 
@@ -60,7 +60,7 @@ class SupportFileDownloads extends ComponentHook
         return ob_get_clean();
     }
 
-    function getFilenameFromContentDispositionHeader($header)
+    public function getFilenameFromContentDispositionHeader($header)
     {
         /**
          * The following conditionals are here to allow for quoted and

@@ -45,7 +45,7 @@ class Testable
      *
      * @return static<TComponent>
      */
-    static function create($name, $params = [], $fromQueryString = [], $cookies = [], $headers = [])
+    public static function create($name, $params = [], $fromQueryString = [], $cookies = [], $headers = [])
     {
         $name = static::normalizeAndRegisterComponentName($name);
 
@@ -68,7 +68,7 @@ class Testable
      *
      * @return string
      */
-    static function normalizeAndRegisterComponentName($name)
+    public static function normalizeAndRegisterComponentName($name)
     {
         if (is_array($components = $name)) {
             $firstComponent = array_values($components)[0];
@@ -100,7 +100,7 @@ class Testable
      *
      * @return void
      */
-    static function actingAs(\Illuminate\Contracts\Auth\Authenticatable $user, $driver = null)
+    public static function actingAs(\Illuminate\Contracts\Auth\Authenticatable $user, $driver = null)
     {
         if (isset($user->wasRecentlyCreated) && $user->wasRecentlyCreated) {
             $user->wasRecentlyCreated = false;
@@ -111,14 +111,14 @@ class Testable
         auth()->shouldUse($driver);
     }
 
-    function id() {
+    public function id() {
         return $this->lastState->getComponent()->getId();
     }
 
     /**
      * @param string $key
      */
-    function get($key)
+    public function get($key)
     {
         return data_get($this->lastState->getComponent(), $key);
     }
@@ -128,7 +128,7 @@ class Testable
      *
      * @return string
      */
-    function html($stripInitialData = false)
+    public function html($stripInitialData = false)
     {
         return $this->lastState->getHtml($stripInitialData);
     }
@@ -138,7 +138,7 @@ class Testable
      *
      * @return $this
      */
-    function updateProperty($name, $value = null)
+    public function updateProperty($name, $value = null)
     {
         return $this->set($name, $value);
     }
@@ -148,7 +148,7 @@ class Testable
      *
      * @return $this
      */
-    function fill($values)
+    public function fill($values)
     {
         foreach ($values as $name => $value) {
             $this->set($name, $value);
@@ -162,7 +162,7 @@ class Testable
      *
      * @return $this
      */
-    function toggle($name)
+    public function toggle($name)
     {
         return $this->set($name, ! $this->get($name));
     }
@@ -172,7 +172,7 @@ class Testable
      *
      * @return $this
      */
-    function set($name, $value = null)
+    public function set($name, $value = null)
     {
         if (is_array($name)) {
             foreach ($name as $key => $value) {
@@ -190,7 +190,7 @@ class Testable
      *
      * @return $this
      */
-    function setProperty($name, $value)
+    public function setProperty($name, $value)
     {
         if ($value instanceof \Illuminate\Http\UploadedFile) {
             return $this->upload($name, [$value]);
@@ -208,7 +208,7 @@ class Testable
      *
      * @return $this
      */
-    function runAction($method, ...$params)
+    public function runAction($method, ...$params)
     {
         return $this->call($method, ...$params);
     }
@@ -218,7 +218,7 @@ class Testable
      *
      * @return $this
      */
-    function call($method, ...$params)
+    public function call($method, ...$params)
     {
         if ($method === '$refresh') {
             return $this->commit();
@@ -240,7 +240,7 @@ class Testable
     /**
      * @return $this
      */
-    function commit()
+    public function commit()
     {
         return $this->update();
     }
@@ -248,7 +248,7 @@ class Testable
     /**
      * @return $this
      */
-    function refresh()
+    public function refresh()
     {
         return $this->update();
     }
@@ -259,7 +259,7 @@ class Testable
      *
      * @return $this
      */
-    function update($calls = [], $updates = [])
+    public function update($calls = [], $updates = [])
     {
         $newState = SubsequentRender::make(
             $this->requestBroker,
@@ -283,7 +283,7 @@ class Testable
      *
      * @return $this
      */
-    function upload($name, $files, $isMultiple = false)
+    public function upload($name, $files, $isMultiple = false)
     {
         // This method simulates the calls Livewire's JavaScript
         // normally makes for file uploads.
@@ -320,12 +320,12 @@ class Testable
     /**
      * @param string $key
      */
-    function viewData($key)
+    public function viewData($key)
     {
         return $this->lastState->getView()->getData()[$key];
     }
 
-    function getData()
+    public function getData()
     {
         return $this->lastState->getSnapshotData();
     }
@@ -333,7 +333,7 @@ class Testable
     /**
      * @return TComponent
      */
-    function instance()
+    public function instance()
     {
         return $this->lastState->getComponent();
     }
@@ -341,7 +341,7 @@ class Testable
     /**
      * @return \Livewire\Component
      */
-    function invade()
+    public function invade()
     {
         return \Livewire\invade($this->lastState->getComponent());
     }
@@ -349,7 +349,7 @@ class Testable
     /**
      * @return $this
      */
-    function dump()
+    public function dump()
     {
         dump($this->lastState->getHtml());
 
@@ -359,7 +359,7 @@ class Testable
     /**
      * @return void
      */
-    function dd()
+    public function dd()
     {
         dd($this->lastState->getHtml());
     }
@@ -367,7 +367,7 @@ class Testable
     /**
      * @return $this
      */
-    function tap($callback)
+    public function tap($callback)
     {
         $callback($this);
 
@@ -377,7 +377,7 @@ class Testable
     /**
      * @param string $property
      */
-    function __get($property)
+    public function __get($property)
     {
         if ($property === 'effects') return $this->lastState->getEffects();
         if ($property === 'snapshot') return $this->lastState->getSnapshot();
@@ -390,7 +390,7 @@ class Testable
      * @param string $property
      * @param mixed $value
      */
-    function __set($property, $value)
+    public function __set($property, $value)
     {
         if ($property === 'snapshot') {
             $this->lastState = new ComponentState(
@@ -412,7 +412,7 @@ class Testable
      *
      * @return $this
      */
-    function __call($method, $params)
+    public function __call($method, $params)
     {
         if (static::hasMacro($method)) {
             return $this->macroCall($method, $params);

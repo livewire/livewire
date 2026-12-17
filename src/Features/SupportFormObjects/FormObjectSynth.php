@@ -12,12 +12,12 @@ use function Livewire\wrap;
 class FormObjectSynth extends Synth implements ArrayShapedSynth {
     public static $key = 'form';
 
-    static function match($target)
+    public static function match($target)
     {
         return $target instanceof Form;
     }
 
-    function dehydrate($target, $dehydrateChild)
+    public function dehydrate($target, $dehydrateChild)
     {
         $data = $target->toArray();
 
@@ -28,7 +28,7 @@ class FormObjectSynth extends Synth implements ArrayShapedSynth {
         return [$data, ['class' => get_class($target)]];
     }
 
-    function hydrate($data, $meta, $hydrateChild)
+    public function hydrate($data, $meta, $hydrateChild)
     {
         // Verify class extends Form even though checksum protects this...
         if (! isset($meta['class']) || ! is_a($meta['class'], Form::class, true)) {
@@ -56,7 +56,7 @@ class FormObjectSynth extends Synth implements ArrayShapedSynth {
         return $form;
     }
 
-    function set(&$target, $key, $value)
+    public function set(&$target, $key, $value)
     {
         if ($value === null && Utils::propertyIsTyped($target, $key) && ! Utils::getProperty($target, $key)->getType()->allowsNull()) {
             unset($target->$key);

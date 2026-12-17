@@ -14,7 +14,7 @@ use Illuminate\Support\Arr;
 
 trait TestsValidation
 {
-    function errors()
+    public function errors()
     {
         $validator = store($this->target)->get('testing.validator');
 
@@ -27,7 +27,7 @@ trait TestsValidation
         return new MessageBag;
     }
 
-    function failedRules()
+    public function failedRules()
     {
         $validator = store($this->target)->get('testing.validator');
 

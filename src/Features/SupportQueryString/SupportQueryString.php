@@ -12,7 +12,7 @@ class SupportQueryString extends ComponentHook
     /**
      * Note: this is support for the legacy syntax...
      */
-    function mount()
+    public function mount()
     {
         if (! $queryString = $this->getQueryString()) return;
 

@@ -8,7 +8,7 @@ use function Livewire\on;
 
 class SupportMultipleRootElementDetection extends ComponentHook
 {
-    static function provide() {
+    public static function provide() {
         on('mount', function ($component) {
             if (! config('app.debug')) return;
 
@@ -18,7 +18,7 @@ class SupportMultipleRootElementDetection extends ComponentHook
         });
     }
 
-    function warnAgainstMoreThanOneRootElement($component, $html)
+    public function warnAgainstMoreThanOneRootElement($component, $html)
     {
         $count = $this->getRootElementCount($html);
 
@@ -27,7 +27,7 @@ class SupportMultipleRootElementDetection extends ComponentHook
         }
     }
 
-    function getRootElementCount($html)
+    public function getRootElementCount($html)
     {
         // Strip <script> and <style> tags before parsing to avoid inconsistent
         // behavior across different libxml2 versions (older versions misparse
