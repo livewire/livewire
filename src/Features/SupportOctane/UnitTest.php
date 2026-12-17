@@ -29,7 +29,6 @@ class UnitTest extends \Tests\TestCase
     {
         $reflection = new \ReflectionClass(SupportStreaming::class);
         $property = $reflection->getProperty('response');
-        $property->setAccessible(true);
 
         $property->setValue(null, new \stdClass());
 
@@ -43,10 +42,8 @@ class UnitTest extends \Tests\TestCase
         $reflection = new \ReflectionClass(SupportLifecycleHooks::class);
 
         $traitCache = $reflection->getProperty('traitCache');
-        $traitCache->setAccessible(true);
 
         $methodCache = $reflection->getProperty('methodCache');
-        $methodCache->setAccessible(true);
 
         $traitCache->setValue(null, ['SomeClass' => ['trait1', 'trait2']]);
         $methodCache->setValue(null, ['SomeClass::someMethod' => true]);
@@ -70,7 +67,6 @@ class UnitTest extends \Tests\TestCase
     {
         $reflection = new \ReflectionClass(BaseUtils::class);
         $property = $reflection->getProperty('reflectionCache');
-        $property->setAccessible(true);
 
         $property->setValue(null, ['SomeClass' => ['prop1' => [], 'prop2' => []]]);
 
@@ -128,7 +124,6 @@ class UnitTest extends \Tests\TestCase
 
             foreach (['listeners', 'listenersAfter', 'listenersBefore'] as $prop) {
                 $property = $reflection->getProperty($prop);
-                $property->setAccessible(true);
 
                 foreach ($property->getValue($eventBus) as $listeners) {
                     $total += count($listeners);
