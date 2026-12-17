@@ -20,7 +20,7 @@ class CollectionSynth extends ArraySynth implements ArrayShapedSynth {
 
         return [
             $data,
-            ['class' => get_class($target)]
+            ['class' => $target::class]
         ];
     }
 

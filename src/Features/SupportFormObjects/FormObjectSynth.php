@@ -25,7 +25,7 @@ class FormObjectSynth extends Synth implements ArrayShapedSynth {
             $data[$key] = $dehydrateChild($key, $child);
         }
 
-        return [$data, ['class' => get_class($target)]];
+        return [$data, ['class' => $target::class]];
     }
 
     public function hydrate($data, $meta, $hydrateChild)

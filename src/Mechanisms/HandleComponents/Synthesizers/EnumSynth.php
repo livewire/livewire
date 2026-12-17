@@ -22,7 +22,7 @@ class EnumSynth extends Synth {
     public function dehydrate($target) {
         return [
             $target->value,
-            ['class' => get_class($target)]
+            ['class' => $target::class]
         ];
     }
 

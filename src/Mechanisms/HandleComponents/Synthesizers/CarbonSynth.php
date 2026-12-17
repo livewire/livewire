@@ -34,7 +34,7 @@ class CarbonSynth extends Synth {
     public function dehydrate($target) {
         return [
             $target->format(DateTimeInterface::ATOM),
-            ['type' => array_search(get_class($target), static::$types)],
+            ['type' => array_search($target::class, static::$types)],
         ];
     }
 

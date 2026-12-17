@@ -149,7 +149,7 @@ class SupportReactiveProps extends ComponentHook
         $snapshotClass = $meta['class'] ?? null;
 
         // Class may be stored under either the FQCN or the morph alias...
-        if ($snapshotClass !== get_class($model) && $snapshotClass !== $model->getMorphClass()) {
+        if ($snapshotClass !== $model::class && $snapshotClass !== $model->getMorphClass()) {
             return false;
         }
 

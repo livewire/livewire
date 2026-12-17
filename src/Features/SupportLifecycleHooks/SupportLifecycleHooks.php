@@ -112,7 +112,7 @@ class SupportLifecycleHooks extends ComponentHook
         ];
 
         // Also block trait-suffixed lifecycle hooks (e.g. mountWithFileUploads, bootMyTrait)
-        $class = get_class($this->component);
+        $class = $this->component::class;
 
         if (! isset(static::$traitCache[$class])) {
             static::$traitCache[$class] = class_uses_recursive($this->component);
@@ -164,7 +164,7 @@ class SupportLifecycleHooks extends ComponentHook
     public function callHook($name, $params = [])
     {
         // Performance optimization: Cache method existence checks
-        $class = get_class($this->component);
+        $class = $this->component::class;
         $cacheKey = "{$class}::{$name}";
 
         if (!isset(static::$methodCache[$cacheKey])) {
@@ -179,7 +179,7 @@ class SupportLifecycleHooks extends ComponentHook
     public function callTraitHook($name, $params = [])
     {
         // Performance optimization: Cache trait lookups per component class
-        $class = get_class($this->component);
+        $class = $this->component::class;
 
         if (!isset(static::$traitCache[$class])) {
             static::$traitCache[$class] = class_uses_recursive($this->component);
