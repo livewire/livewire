@@ -97,7 +97,7 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
             ->call('resetKeys', 'nullProp')
             ->assertSetStrict('nullProp', null);
 
-        $this->assertTrue(is_null($component->nullProp));
+        $this->assertNull($component->nullProp);
     }
 
     public function test_can_reset_array_properties()
@@ -126,7 +126,7 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
             ->assertSetStrict('nestedArrayProp.newKey', 'dynamic')
             ->call('resetKeys', 'nestedArrayProp.newKey');
 
-        $this->assertFalse(array_key_exists('newKey', $component->nestedArrayProp));
+        $this->assertArrayNotHasKey('newKey', $component->nestedArrayProp);
     }
 
     public function test_can_reset_nested_array_property_with_null_default()
@@ -183,7 +183,7 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
             ->call('proxyPull', ['foo']);
 
         $this->assertEquals('baz', $component->pullResult['foo']);
-        $this->assertFalse(array_key_exists('bob', $component->pullResult));
+        $this->assertArrayNotHasKey('bob', $component->pullResult);
     }
 }
 
