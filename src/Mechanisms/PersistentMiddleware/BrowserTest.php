@@ -44,13 +44,13 @@ class BrowserTest extends BrowserTestCase
                 return app()->call(app('livewire')->new($class));
             })->middleware(['web', AllowListedMiddleware::class, BlockListedMiddleware::class]);
 
-            Route::get('/force-login/{userId}', function ($userId) {
+            Route::get('/force-login/{userId}', function ($userId): string {
                 Auth::login(User::find($userId));
 
                 return 'You\'re logged in.';
             })->middleware('web');
 
-            Route::get('/force-logout', function () {
+            Route::get('/force-logout', function (): string {
                 Auth::logout();
 
                 return 'You\'re logged out.';

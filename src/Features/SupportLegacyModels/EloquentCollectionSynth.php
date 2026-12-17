@@ -139,7 +139,7 @@ class EloquentCollectionSynth extends Synth implements ArrayShapedSynth
 
     protected function filterData($data, $rules)
     {
-        return array_filter($data, function ($key) use ($rules) {
+        return array_filter($data, function ($key) use ($rules): bool {
             return array_key_exists('*', $rules);
         }, ARRAY_FILTER_USE_KEY);
     }

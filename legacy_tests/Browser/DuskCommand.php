@@ -32,7 +32,7 @@ class DuskCommand extends Command
         $file = (new ReflectionClass($this->testCase))->getFileName();
 
         $line = collect($this->e->getTrace())
-            ->first(function ($entry) use ($file) {
+            ->first(function ($entry) use ($file): bool {
                 return ($entry['file'] ?? '') === $file;
             })['line'];
 

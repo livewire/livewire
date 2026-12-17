@@ -18,14 +18,14 @@ class RenderComponent extends Mechanism
 
         // Extract key parameter
         $keyPattern = '/,\s*?key\(([\s\S]*)\)/'; // everything between ",key(" and ")"
-        $expression = preg_replace_callback($keyPattern, function ($match) use (&$key) {
+        $expression = preg_replace_callback($keyPattern, function ($match) use (&$key): string {
             $key = trim($match[1]) ?: $key;
             return '';
         }, $expression);
 
         // Extract slots parameter (4th parameter)
         $slotsPattern = '/,\s*?(\$__slots\s*\?\?\s*\[\])/'; // match $__slots ?? []
-        $expression = preg_replace_callback($slotsPattern, function ($match) use (&$slots) {
+        $expression = preg_replace_callback($slotsPattern, function ($match) use (&$slots): string {
             $slots = trim($match[1]);
             return '';
         }, $expression);

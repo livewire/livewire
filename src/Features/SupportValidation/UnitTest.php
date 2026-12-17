@@ -1840,7 +1840,7 @@ class CustomWireableValidationCollection extends Collection implements Wireable
 {
     public function toLivewire()
     {
-        return $this->mapWithKeys(function($dto, $key) {
+        return $this->mapWithKeys(function($dto, $key): array {
             return [$key => $dto instanceof CustomWireableValidationDTO ? $dto->toLivewire() : $dto];
         })->all();
     }
@@ -1848,7 +1848,7 @@ class CustomWireableValidationCollection extends Collection implements Wireable
     public static function fromLivewire($value)
     {
         return static::wrap($value)
-        ->mapWithKeys(function ($dto, $key) {
+        ->mapWithKeys(function ($dto, $key): array {
             return [$key => CustomWireableValidationDTO::fromLivewire($dto)];
         });
     }

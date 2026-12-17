@@ -244,7 +244,7 @@ class SingleFileParser extends Parser
         $imports = [];
         $scriptContents = preg_replace_callback(
             '/^import\s+.+?;?\s*$/m',
-            function ($match) use (&$imports) {
+            function ($match) use (&$imports): string {
                 $imports[] = trim($match[0]);
                 return ''; // Remove from original position
             },

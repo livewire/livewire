@@ -39,7 +39,7 @@ class ExtendBlade extends Mechanism
     {
         Blade::directive('this', fn() => "window.Livewire.find('{{ \$_instance->getId() }}')");
 
-        on('render', function ($target, $view) {
+        on('render', function ($target, $view): \Closure {
             $this->startLivewireRendering($target);
 
             $undo = $this->livewireifyBladeCompiler();
@@ -62,7 +62,7 @@ class ExtendBlade extends Mechanism
         // This is a custom view engine that gets used when rendering
         // Livewire views. Things like letting certain exceptions bubble
         // to the handler, and registering custom directives like: "@this".
-        app()->make('view.engine.resolver')->register('blade', function () {
+        app()->make('view.engine.resolver')->register('blade', function (): ExtendedCompilerEngine {
             return new ExtendedCompilerEngine(app('blade.compiler'));
         });
 

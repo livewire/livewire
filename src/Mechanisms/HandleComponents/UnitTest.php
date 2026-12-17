@@ -25,7 +25,7 @@ class UnitTest extends \Tests\TestCase
 
         // Then make a standard laravel test and ensure that the input has
         // had trim strings re-applied
-        Route::post('laravel', function() {
+        Route::post('laravel', function(): string {
             return 'laravel' . request()->input('name') . 'laravel';
         });
 
@@ -329,7 +329,7 @@ class UnitTest extends \Tests\TestCase
 
         $reported = [];
         app(ExceptionHandler::class)
-            ->reportable(function (MethodNotFoundException $e) use (&$reported) {
+            ->reportable(function (MethodNotFoundException $e) use (&$reported): bool {
                 $reported[] = $e;
 
                 return false;
@@ -355,7 +355,7 @@ class UnitTest extends \Tests\TestCase
 
         $reported = [];
         app(ExceptionHandler::class)
-            ->reportable(function (MethodNotFoundException $e) use (&$reported) {
+            ->reportable(function (MethodNotFoundException $e) use (&$reported): bool {
                 $reported[] = $e;
 
                 return false;

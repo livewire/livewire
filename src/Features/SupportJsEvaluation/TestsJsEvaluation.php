@@ -12,7 +12,7 @@ trait TestsJsEvaluation
 
         Assert::assertTrue(
             collect($js)
-                ->contains(function ($item) use ($expression, $params) {
+                ->contains(function ($item) use ($expression, $params): bool {
                     return $item['expression'] === $expression
                         && ($item['params'] ?? []) == $params;
                 }),

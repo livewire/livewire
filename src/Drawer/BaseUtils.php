@@ -29,7 +29,7 @@ class BaseUtils
         $class = get_class($target);
 
         if (!isset(static::$reflectionCache[$class])) {
-            static::$reflectionCache[$class] = static::reflectAndCachePropertyMetadata($target, function ($property) {
+            static::$reflectionCache[$class] = static::reflectAndCachePropertyMetadata($target, function ($property): bool {
                 return $property->getDeclaringClass()->getName() !== \Livewire\Component::class
                     && $property->getDeclaringClass()->getName() !== \Livewire\Volt\Component::class;
             });
@@ -41,11 +41,11 @@ class BaseUtils
     protected static function reflectAndCachePropertyMetadata($target, $filter = null)
     {
         return collect((new \ReflectionObject($target))->getProperties())
-            ->filter(function ($property) {
+            ->filter(function ($property): bool {
                 return $property->isPublic() && ! $property->isStatic() && $property->isDefault();
             })
             ->filter($filter ?? fn () => true)
-            ->mapWithKeys(function ($property) {
+            ->mapWithKeys(function ($property): array {
                 $type = null;
                 if (method_exists($property, 'getType') && $property->getType()) {
                     $type = method_exists($property->getType(), 'getName')
@@ -84,11 +84,11 @@ class BaseUtils
     static function getPublicProperties($target, $filter = null)
     {
         return collect((new \ReflectionObject($target))->getProperties())
-            ->filter(function ($property) {
+            ->filter(function ($property): bool {
                 return $property->isPublic() && ! $property->isStatic() && $property->isDefault();
             })
             ->filter($filter ?? fn () => true)
-            ->mapWithKeys(function ($property) use ($target) {
+            ->mapWithKeys(function ($property) use ($target): array {
                 // Ensures typed property is initialized in PHP >=7.4, if so, return its value,
                 // if not initialized, return null (as expected in earlier PHP Versions)
                 if (method_exists($property, 'isInitialized') && !$property->isInitialized($target)) {
@@ -107,7 +107,7 @@ class BaseUtils
 
     static function getPublicMethodsDefinedBySubClass($target)
     {
-        $methods = array_filter((new \ReflectionObject($target))->getMethods(), function ($method) {
+        $methods = array_filter((new \ReflectionObject($target))->getMethods(), function ($method): bool {
             $isInBaseComponentClass = $method->getDeclaringClass()->getName() === \Livewire\Component::class || $method->getDeclaringClass()->getName() === \Livewire\Volt\Component::class;
 
             return $method->isPublic()

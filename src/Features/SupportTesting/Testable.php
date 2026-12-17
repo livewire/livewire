@@ -290,7 +290,7 @@ class Testable
         $this->call(
             '_startUpload',
             $name,
-            collect($files)->map(function ($file) {
+            collect($files)->map(function ($file): array {
                 return [
                     'name' => $file->name,
                     'size' => $file->getSize(),

@@ -100,7 +100,7 @@ class Test extends TestCase
                 ->waitForLivewire(function ($b): void {
                     $b->press('@blog.button');
 
-                    $b->waitUsing(6, 25, function () use ($b) {
+                    $b->waitUsing(6, 25, function () use ($b): bool {
                         return $b->attribute('@blog.button', 'disabled') === 'true';
                     }, 'Button was never disabled after press');
 
@@ -117,7 +117,7 @@ class Test extends TestCase
                  */
                 ->press('@boo.button')
                 ->tap(function ($b): void {
-                    $b->waitUsing(6, 25, function () use ($b) {
+                    $b->waitUsing(6, 25, function () use ($b): bool {
                         return $b->attribute('@boo.button', 'disabled') === 'true';
                     }, 'Boo button was never disabled after press');
                 })

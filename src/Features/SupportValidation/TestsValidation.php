@@ -120,7 +120,7 @@ trait TestsValidation
 
         if (empty($keys)) {
             $message = 'Component has errors: ';
-            $message .= collect($errors->toArray())->map(function ($messages, $key) {
+            $message .= collect($errors->toArray())->map(function ($messages, $key): string {
                 return '"'.$key.'" => ["'.implode('", "', $messages).'"]';
             })->implode(', ');
 

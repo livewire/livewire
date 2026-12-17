@@ -10,7 +10,7 @@ class Parser
 
         $replacements = [];
 
-        $contents = preg_replace_callback($islandsPattern, function($matches) use (&$replacements) {
+        $contents = preg_replace_callback($islandsPattern, function($matches) use (&$replacements): string {
             // Use brackets around the number to prevent substring matching issues
             // e.g. "ISLANDREPLACEMENT:[1]" won't match as part of "ISLANDREPLACEMENT:[10]"
             $key = 'ISLANDREPLACEMENT:[' . count($replacements) . ']';

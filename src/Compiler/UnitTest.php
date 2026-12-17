@@ -440,7 +440,7 @@ class UnitTest extends \Tests\TestCase
     {
         $compiler = new Compiler($cacheManager = new CacheManager($this->cacheDir));
 
-        $compiler->prepareViewsForCompilationUsing(function ($contents) {
+        $compiler->prepareViewsForCompilationUsing(function ($contents): array|string {
             return str_replace('div', 'span', $contents);
         });
 
@@ -455,7 +455,7 @@ class UnitTest extends \Tests\TestCase
     {
         $compiler = new Compiler($cacheManager = new CacheManager($this->cacheDir));
 
-        $compiler->prepareViewsForCompilationUsing(function ($contents) {
+        $compiler->prepareViewsForCompilationUsing(function ($contents): array|string {
             return str_replace('div', 'span', $contents);
         });
 

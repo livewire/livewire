@@ -64,7 +64,7 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
     public static function getComputedProperties($target)
     {
         return collect(static::getComputedPropertyNames($target))
-            ->mapWithKeys(function ($property) use ($target) {
+            ->mapWithKeys(function ($property) use ($target): array {
                 return [$property => static::getComputedProperty($target, $property)];
             })
             ->all();
@@ -103,11 +103,11 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
         $methodNames = SyntheticUtils::getPublicMethodsDefinedBySubClass($target);
 
         $computedPropertyNames = collect($methodNames)
-            ->filter(function ($method) {
+            ->filter(function ($method): bool {
                 return str($method)->startsWith('get')
                     && str($method)->endsWith('Property');
             })
-            ->map(function ($method) {
+            ->map(function ($method): string {
                 return (string) str($method)->between('get', 'Property')->camel();
             })
             ->all();

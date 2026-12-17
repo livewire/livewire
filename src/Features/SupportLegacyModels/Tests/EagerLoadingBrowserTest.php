@@ -56,7 +56,7 @@ class EagerLoadComponent extends BaseComponent
 
     public function commentsHaveNoRelations()
     {
-        return $this->comments->every(function ($comments) {
+        return $this->comments->every(function ($comments): bool {
             return $comments->getRelations() === [];
         });
     }

@@ -43,7 +43,7 @@ class ImplicitRouteBinding
     {
         $types = $this->getPublicPropertyTypes($component)
             ->merge($this->getMountParameterTypes($component)->filter())
-            ->filter(function ($className) {
+            ->filter(function ($className): bool {
                 return $className && (is_subclass_of($className, UrlRoutable::class) || is_subclass_of($className, BackedEnum::class));
             });
 
@@ -61,7 +61,7 @@ class ImplicitRouteBinding
         }
 
         return collect((new ReflectionMethod($component, 'mount'))->getParameters())
-            ->mapWithKeys(function ($parameter) {
+            ->mapWithKeys(function ($parameter): array {
                 return [$parameter->getName() => Reflector::getParameterClassName($parameter)];
             });
     }
