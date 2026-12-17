@@ -237,7 +237,7 @@ class ConvertCommand extends Command
         }
 
         // Look for the stub in the MakeCommand directory
-        return dirname(__FILE__) . '/' . $stub;
+        return __DIR__ . '/' . $stub;
     }
 
     protected function ensureDirectoryExists(string $path): void
