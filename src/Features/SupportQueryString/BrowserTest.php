@@ -1294,6 +1294,61 @@ class BrowserTest extends \Tests\BrowserTestCase
         });
     }
 
+    public function test_a_malformed_percent_escape_in_the_query_string_does_not_stop_components_from_booting()
+    {
+        $browser = Livewire::visit([
+            new class extends Component {
+                #[Url]
+                public $foo = '';
+
+                public $count = 0;
+
+                public function increment() { $this->count++; }
+
+                public function render() { return <<<'HTML'
+                <div>
+                    <span dusk="foo">{{ $foo }}</span>
+                    <button wire:click="increment" dusk="parent-increment">+</button>
+                    <span dusk="parent-count">{{ $count }}</span>
+
+                    <livewire:child />
+
+                    <div x-data="{ status: 'booted' }">
+                        <span dusk="alpine" x-text="status"></span>
+                    </div>
+                </div>
+                HTML; }
+            },
+            'child' => new class extends Component {
+                public $count = 0;
+
+                public function increment() { $this->count++; }
+
+                public function render() { return <<<'HTML'
+                <div>
+                    <button wire:click="increment" dusk="child-increment">+</button>
+                    <span dusk="child-count">{{ $count }}</span>
+                </div>
+                HTML; }
+            },
+        ]);
+
+        // Visit the same page with a "%" that is not followed by two hex digits,
+        // as a hand-written marketing link like "?utm_content=20%off" would be...
+        $path = parse_url($browser->driver->getCurrentURL(), PHP_URL_PATH);
+
+        $browser
+            ->visit($path.'?foo=20%off')
+            ->waitForLivewireToLoad()
+            ->assertSeeIn('@foo', '20%off')
+            ->assertSeeIn('@alpine', 'booted')
+            ->waitForLivewire()->click('@parent-increment')
+            ->assertSeeIn('@parent-count', '1')
+            ->waitForLivewire()->click('@child-increment')
+            ->assertSeeIn('@child-count', '1')
+        ;
+    }
+
     public function test_window_location_hash_set_during_alpine_init_is_preserved()
     {
         Livewire::visit([
