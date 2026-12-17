@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Tests;
 
 use Livewire\Component;
@@ -17,7 +19,7 @@ class VirtualPropertyUnitTest extends \Tests\TestCase
             ->set(PROPERTY_NAME, 'Porzio')
             ->assertSetStrict('name', 'Porzio');
 
-        $this->assertEquals($component->get(PROPERTY_NAME), 'Porzio');
+        $this->assertEquals('Porzio', $component->get(PROPERTY_NAME));
     }
 }
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace LegacyTests\Browser\Alpine\Dispatch;
 
 use LegacyTests\Browser\TestCase;

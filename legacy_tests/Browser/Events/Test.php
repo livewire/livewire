@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace LegacyTests\Browser\Events;
 
 use LegacyTests\Browser\TestCase;

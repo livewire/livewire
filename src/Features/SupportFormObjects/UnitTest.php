@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportFormObjects;
 
 use Illuminate\Database\Eloquent\Model;
@@ -1574,14 +1576,14 @@ class LifecycleHooksForm extends Form
 
     public function updating($name, $value)
     {
-        Assert::assertEquals(array_shift($this->expected['updating']), [$name => $value]);
+        Assert::assertEquals([$name => $value], array_shift($this->expected['updating']));
 
         $this->lifecycles['updating'] = true;
     }
 
     public function updated($name, $value)
     {
-        Assert::assertEquals(array_shift($this->expected['updated']), [$name => $value]);
+        Assert::assertEquals([$name => $value], array_shift($this->expected['updated']));
 
         $this->lifecycles['updated'] = true;
     }

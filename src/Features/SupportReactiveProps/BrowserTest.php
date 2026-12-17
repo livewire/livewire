@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportReactiveProps;
 
 use Illuminate\Database\Eloquent\Model;

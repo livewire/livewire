@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Mechanisms\HandleSynths;
 
 use Illuminate\Support\Carbon;
@@ -33,7 +35,9 @@ class UnitTest extends \Tests\TestCase
         [$data, $meta] = $synths->dehydrate(collect([1, 2, 3]), $context, '');
 
         $this->assertSame([1, 2, 3], $data);
+        $this->assertArrayHasKey('s', $meta, 'Existing keys are: ' . implode(', ', array_keys($meta)));
         $this->assertSame(CollectionSynth::$key, $meta['s']);
+        $this->assertArrayHasKey('class', $meta, 'Existing keys are: ' . implode(', ', array_keys($meta)));
         $this->assertSame(Collection::class, $meta['class']);
     }
 
@@ -193,6 +197,7 @@ class UnitTest extends \Tests\TestCase
         ], $context);
 
         $this->assertInstanceOf(Collection::class, $updated['tags']);
+        $this->assertArrayHasKey('brandNew', $updated, 'Existing keys are: ' . implode(', ', array_keys($updated)));
         $this->assertSame(['some' => 'array'], $updated['brandNew']);
     }
 
@@ -209,6 +214,7 @@ class UnitTest extends \Tests\TestCase
             'tags' => 1,
             'other' => ['b'],
         ], $context);
+        $this->assertArrayHasKey('tags', $updated, 'Existing keys are: ' . implode(', ', array_keys($updated)));
 
         $this->assertSame(1, $updated['tags']);
         $this->assertInstanceOf(Collection::class, $updated['other']);
@@ -230,6 +236,7 @@ class UnitTest extends \Tests\TestCase
             'item' => 1,
             'other' => ['name' => 'b'],
         ], $context);
+        $this->assertArrayHasKey('item', $updated, 'Existing keys are: ' . implode(', ', array_keys($updated)));
 
         $this->assertSame(1, $updated['item']);
         $this->assertInstanceOf(\stdClass::class, $updated['other']);
@@ -298,6 +305,7 @@ class UnitTest extends \Tests\TestCase
             'tags' => '__rm__',
             'other' => ['b'],
         ], $context);
+        $this->assertArrayHasKey('tags', $updated, 'Existing keys are: ' . implode(', ', array_keys($updated)));
 
         $this->assertSame('__rm__', $updated['tags']);
         $this->assertInstanceOf(Collection::class, $updated['other']);
@@ -318,6 +326,7 @@ class UnitTest extends \Tests\TestCase
         $tags = collect(['a', 'b']);
 
         $updated = $synths->hydrateForUpdate($raw, 'data.section', ['tags' => $tags], $context);
+        $this->assertArrayHasKey('tags', $updated, 'Existing keys are: ' . implode(', ', array_keys($updated)));
 
         $this->assertSame($tags, $updated['tags']);
     }

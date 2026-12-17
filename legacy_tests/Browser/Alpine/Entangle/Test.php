@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace LegacyTests\Browser\Alpine\Entangle;
 
 use LegacyTests\Browser\TestCase;

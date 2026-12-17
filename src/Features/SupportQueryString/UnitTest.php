@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportQueryString;
 
 use Livewire\Livewire;
@@ -26,7 +28,7 @@ class UnitTest extends \Tests\TestCase
             function increment() { $this->count++; }
         });
 
-        $this->assertTrue(isset($component->effects['url']));
+        $this->assertArrayHasKey('url', $component->effects);
     }
 
     function test_sub_name_is_null_in_attributes_from_query_string_component_method()

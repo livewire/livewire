@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportValidation;
 
 use Tests\TestComponent;
@@ -708,7 +710,7 @@ class UnitTest extends \Tests\TestCase
             ->call('runValidation')
             ->assertSee('sharedError:The bar field is required');
 
-        $this->assertTrue(app('view')->shared('errors') === $errors);
+        $this->assertSame($errors, app('view')->shared('errors'));
     }
 
     public function test_validation_errors_are_shared_when_redirecting_back_to_full_page_component()

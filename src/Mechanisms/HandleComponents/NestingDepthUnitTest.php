@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Mechanisms\HandleComponents;
 
 use Livewire\Component;
@@ -110,7 +112,7 @@ class NestingDepthUnitTest extends TestCase
         $elapsed = microtime(true) - $start;
 
         // All should have been rejected
-        $this->assertEquals(100, $exceptions);
+        $this->assertSame(100, $exceptions);
 
         // Should fail fast (< 1 second), not hang for 20 seconds
         $this->assertLessThan(1, $elapsed, "Attack took {$elapsed} seconds - should be blocked instantly");

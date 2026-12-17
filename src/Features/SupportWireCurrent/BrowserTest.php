@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportWireCurrent;
 
 use Illuminate\Support\Facades\Route;
