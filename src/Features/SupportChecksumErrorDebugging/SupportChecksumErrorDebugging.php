@@ -61,7 +61,7 @@ class SupportChecksumErrorDebugging
 
     // https://www.php.net/manual/en/function.array-diff-assoc.php#111675
     public function array_diff_assoc_recursive($array1, $array2) {
-        $difference=array();
+        $difference=[];
 
         foreach($array1 as $key => $value) {
             if( is_array($value) ) {
