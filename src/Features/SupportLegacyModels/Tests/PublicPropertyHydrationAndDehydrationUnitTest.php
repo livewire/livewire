@@ -56,7 +56,7 @@ class PublicPropertyHydrationAndDehydrationUnitTest extends \Tests\TestCase
         Post::create(['id' => 1, 'title' => 'Post 1', 'description' => 'Post 1 Description', 'content' => 'Post 1 Content']);
 
         $component = Livewire::test(PostComponent::class);
-        $this->assertEquals('Livewire\Features\SupportLegacyModels\Tests\Post', $component->snapshot['data']['post'][1]['class']);
+        $this->assertEquals(Post::class, $component->snapshot['data']['post'][1]['class']);
     }
 
     public function test_legacy_models_and_collections_can_be_replaced_with_scalars_during_an_update()
@@ -127,7 +127,7 @@ class PublicPropertyHydrationAndDehydrationUnitTest extends \Tests\TestCase
         Relation::requireMorphMap();
 
         $component = Livewire::test(PostComponent::class);
-        $this->assertEquals('Livewire\Features\SupportLegacyModels\Tests\Post', $component->snapshot['data']['post'][1]['class']);
+        $this->assertEquals(Post::class, $component->snapshot['data']['post'][1]['class']);
         Relation::requireMorphMap(false);
     }
 

@@ -153,7 +153,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName($name);
 
-        $this->assertEquals('Livewire\Finder\Fixtures\FinderTestClassComponent', $class);
+        $this->assertEquals(FinderTestClassComponent::class, $class);
     }
 
     public function test_can_resolve_location_class_nested_component()
@@ -168,7 +168,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName($name);
 
-        $this->assertEquals('Livewire\Finder\Fixtures\Nested\NestedComponent', $class);
+        $this->assertEquals(NestedComponent::class, $class);
     }
 
     public function test_location_class_namespace_only_matches_whole_segments()
@@ -183,7 +183,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName($name);
 
-        $this->assertEquals('Livewire\Finder\Fixtures\NestedSelfNamed\SelfNamedViewComponent\SelfNamedViewComponent', $class);
+        $this->assertEquals(SelfNamedViewComponent::class, $class);
     }
 
     public function test_namespace_class_namespace_only_matches_whole_segments()
@@ -198,7 +198,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName($name);
 
-        $this->assertEquals('Livewire\Finder\Fixtures\NestedSelfNamed\SelfNamedViewComponent\SelfNamedViewComponent', $class);
+        $this->assertEquals(SelfNamedViewComponent::class, $class);
     }
 
     public function test_can_resolve_location_class_index_component()
@@ -213,7 +213,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName($name);
 
-        $this->assertEquals('Livewire\Finder\Fixtures\IndexComponent\Index', $class);
+        $this->assertEquals(Index::class, $class);
     }
 
     public function test_can_resolve_location_class_root_index_component()
@@ -228,7 +228,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName($name);
 
-        $this->assertEquals('Livewire\Finder\Fixtures\IndexComponent\Index', $class);
+        $this->assertEquals(Index::class, $class);
     }
 
     public function test_can_resolve_location_class_self_named_component()
@@ -244,7 +244,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName($name);
 
-        $this->assertEquals('Livewire\Finder\Fixtures\SelfNamedComponent\SelfNamedComponent', $class);
+        $this->assertEquals(SelfNamedComponent::class, $class);
     }
 
     public function test_can_resolve_location_single_file_component()
@@ -486,7 +486,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName('admin::finder-test-class-component');
 
-        $this->assertEquals('Livewire\Finder\Fixtures\FinderTestClassComponent', $class);
+        $this->assertEquals(FinderTestClassComponent::class, $class);
     }
 
     public function test_can_resolve_namespace_class_nested_component()
@@ -497,7 +497,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName('admin::nested.nested-component');
 
-        $this->assertEquals('Livewire\Finder\Fixtures\Nested\NestedComponent', $class);
+        $this->assertEquals(NestedComponent::class, $class);
     }
 
     public function test_can_resolve_namespace_class_index_component()
@@ -508,7 +508,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName('admin::index-component');
 
-        $this->assertEquals('Livewire\Finder\Fixtures\IndexComponent\Index', $class);
+        $this->assertEquals(Index::class, $class);
     }
 
     public function test_can_resolve_namespace_class_root_index_component()
@@ -523,7 +523,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName($name);
 
-        $this->assertEquals('Livewire\Finder\Fixtures\IndexComponent\Index', $class);
+        $this->assertEquals(Index::class, $class);
     }
 
     public function test_can_resolve_namespace_class_self_named_component()
@@ -534,7 +534,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName('admin::self-named-component');
 
-        $this->assertEquals('Livewire\Finder\Fixtures\SelfNamedComponent\SelfNamedComponent', $class);
+        $this->assertEquals(SelfNamedComponent::class, $class);
     }
 
     public function test_returns_null_for_namespace_unknown_component()
@@ -773,7 +773,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName($name);
 
-        $this->assertEquals('Livewire\Finder\Fixtures\FinderTestClassComponent', $class);
+        $this->assertEquals(FinderTestClassComponent::class, $class);
     }
 
     public function test_can_normalize_namespace_class_nested_component()
@@ -788,7 +788,7 @@ class UnitTest extends \Tests\TestCase
 
         $class = $finder->resolveClassComponentClassName($name);
 
-        $this->assertEquals('Livewire\Finder\Fixtures\Nested\NestedComponent', $class);
+        $this->assertEquals(NestedComponent::class, $class);
     }
 
     public function test_normalize_name_canonicalises_slashes_and_bolts()
