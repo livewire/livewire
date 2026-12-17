@@ -138,7 +138,9 @@ directive('model', ({ el, directive, component, cleanup }) => {
         }
     }
 
-    Alpine.bind(el, bindings)
+    // When morphing changes this element's wire:model expression, the directive is
+    // re-initialized, so tear down this binding first to avoid a stale x-model...
+    cleanup(Alpine.bind(el, bindings))
 })
 
 function getModifierTail(modifiers) {

@@ -1222,4 +1222,50 @@ class BrowserTest extends BrowserTestCase
             ->waitForLivewire()->click('@set')
             ->assertSeeIn('@output', 'bar-baz');
     }
+
+    function test_wire_model_releases_old_binding_when_its_expression_changes_on_a_kept_element()
+    {
+        Livewire::visit(new class extends Component {
+            public $items = [
+                ['key' => 'a', 'name' => 'Alice'],
+                ['key' => 'b', 'name' => 'Bob'],
+            ];
+
+            public function remove($index)
+            {
+                unset($this->items[$index]);
+
+                $this->items = array_values($this->items);
+            }
+
+            public function render()
+            {
+                return <<<'BLADE'
+                    <div>
+                        <ul>
+                            @foreach ($items as $i => $item)
+                                <li wire:key="item-{{ $item['key'] }}">
+                                    <input dusk="input-{{ $item['key'] }}" wire:model="items.{{ $i }}.name">
+                                </li>
+                            @endforeach
+                        </ul>
+
+                        <button dusk="remove-first" wire:click="remove(0)">Remove first</button>
+                        <button dusk="refresh" wire:click="$refresh">Refresh</button>
+
+                        <span dusk="output">{{ json_encode($items) }}</span>
+                    </div>
+                BLADE;
+            }
+        })
+            ->assertValue('@input-b', 'Bob')
+            ->waitForLivewire()->click('@remove-first')
+            // Bob's input is now bound to "items.0.name" instead of "items.1.name"...
+            ->assertValue('@input-b', 'Bob')
+            ->type('@input-b', 'Robert')
+            ->waitForLivewire()->click('@refresh')
+            // Typing must not also write to the stale "items.1.name" path...
+            ->assertSeeIn('@output', '[{"key":"b","name":"Robert"}]')
+        ;
+    }
 }
