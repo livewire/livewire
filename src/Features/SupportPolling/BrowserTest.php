@@ -106,8 +106,8 @@ class BrowserTest extends BrowserTestCase
             $time3 = (float) $b->text('@time-3');
 
             // Times should all be equal
-            $this->assertEquals($time1, $time2);
-            $this->assertEquals($time2, $time3);
+            $this->assertSame($time1, $time2);
+            $this->assertSame($time2, $time3);
         })
         // Wait for a poll to have happened
         ->pause(500)
@@ -117,8 +117,8 @@ class BrowserTest extends BrowserTestCase
             $time3 = (float) $b->text('@time-3');
 
             // Times should all be equal
-            $this->assertEquals($time1, $time2);
-            $this->assertEquals($time2, $time3);
+            $this->assertSame($time1, $time2);
+            $this->assertSame($time2, $time3);
         })
         ;
     }

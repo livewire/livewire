@@ -50,8 +50,8 @@ class BrowserTest extends BrowserTestCase
             $time2 = (float) $b->text('@time-2');
             $time3 = (float) $b->text('@time-3');
 
-            $this->assertEquals($time1, $time2);
-            $this->assertEquals($time2, $time3);
+            $this->assertSame($time1, $time2);
+            $this->assertSame($time2, $time3);
         })
         ->waitForLivewire()->click('@trigger')
         ->tap(function ($b) {
@@ -59,8 +59,8 @@ class BrowserTest extends BrowserTestCase
             $time2 = (float) $b->waitFor('@time-2')->text('@time-2');
             $time3 = (float) $b->waitFor('@time-3')->text('@time-3');
 
-            $this->assertNotEquals($time1, $time2);
-            $this->assertNotEquals($time2, $time3);
+            $this->assertNotSame($time1, $time2);
+            $this->assertNotSame($time2, $time3);
         })
         ;
     }
@@ -97,8 +97,8 @@ class BrowserTest extends BrowserTestCase
             $time2 = (float) $b->text('@time-2');
             $time3 = (float) $b->text('@time-3');
 
-            $this->assertNotEquals($time1, $time2);
-            $this->assertNotEquals($time2, $time3);
+            $this->assertNotSame($time1, $time2);
+            $this->assertNotSame($time2, $time3);
         })
         ;
     }
@@ -137,8 +137,8 @@ class BrowserTest extends BrowserTestCase
             $time2 = (float) $b->text('@time-2');
             $time3 = (float) $b->text('@time-3');
 
-            $this->assertNotEquals($time1, $time2);
-            $this->assertNotEquals($time2, $time3);
+            $this->assertNotSame($time1, $time2);
+            $this->assertNotSame($time2, $time3);
         })
         // Wait for a poll to have happened
         ->pause(500)
@@ -148,8 +148,8 @@ class BrowserTest extends BrowserTestCase
             $time3 = (float) $b->text('@time-3');
 
             // Times should now all be equal
-            $this->assertEquals($time1, $time2);
-            $this->assertEquals($time2, $time3);
+            $this->assertSame($time1, $time2);
+            $this->assertSame($time2, $time3);
         })
         ;
     }
@@ -186,8 +186,8 @@ class BrowserTest extends BrowserTestCase
             $time2 = (float) $b->text('@time-2');
             $time3 = (float) $b->text('@time-3');
 
-            $this->assertEquals($time1, $time2);
-            $this->assertEquals($time2, $time3);
+            $this->assertSame($time1, $time2);
+            $this->assertSame($time2, $time3);
         })
         ;
     }
