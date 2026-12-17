@@ -64,17 +64,11 @@ class MakeCommand extends Command
             config('livewire.make_command.type', 'sfc'),
         );
 
-        switch ($type) {
-            case 'class':
-                return $this->createClassBasedComponent($name);
-
-            case 'mfc':
-                return $this->createMultiFileComponent($name);
-
-            case 'sfc':
-            default:
-                return $this->createSingleFileComponent($name);
-        }
+        return match ($type) {
+            'class' => $this->createClassBasedComponent($name),
+            'mfc' => $this->createMultiFileComponent($name),
+            default => $this->createSingleFileComponent($name),
+        };
     }
 
     protected function normalizeComponentName(string $name): string
