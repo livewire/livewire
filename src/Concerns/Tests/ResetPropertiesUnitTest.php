@@ -107,7 +107,7 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
             ->assertSetStrict('arrayProp', ['bar'])
             ->call('resetKeys', 'arrayProp');
 
-        $this->assertTrue($component->arrayProp === []);
+        $this->assertSame([], $component->arrayProp);
     }
 
     public function test_can_reset_nested_array_properties()
