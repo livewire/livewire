@@ -21,7 +21,7 @@ class FrontendAssets extends Mechanism
 
     public function boot()
     {
-        app($this::class)->setScriptRoute(function ($handle) {
+        app(static::class)->setScriptRoute(function ($handle) {
             return config('app.debug')
                 ? Route::get(EndpointResolver::scriptPath(minified: false), $handle)
                 : Route::get(EndpointResolver::scriptPath(minified: true), $handle);

@@ -12,7 +12,7 @@ class EventBus
 
     public function boot(): void
     {
-        app()->singleton($this::class);
+        app()->singleton(static::class);
     }
 
     public function on(string $name, callable $callback): callable
