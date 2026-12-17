@@ -103,6 +103,11 @@ class HandleSynths extends Mechanism
             return $value;
         }
 
+        // Synths that only accept some keys from the browser check them here...
+        if (method_exists($synth, 'guardUpdate')) {
+            $synth->guardUpdate($value);
+        }
+
         return $synth->hydrate($value, $meta, function ($name, $child) use ($context, $path, $raw) {
             if ($raw === null || is_object($child)) return $child;
 

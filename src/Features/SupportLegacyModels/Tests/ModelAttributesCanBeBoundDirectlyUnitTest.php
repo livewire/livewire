@@ -86,6 +86,33 @@ class ModelAttributesCanBeBoundDirectlyUnitTest extends \Tests\TestCase
         $this->assertSame(0, ModelForAttributeBinding::$calls);
     }
 
+    public function test_an_update_only_sets_attributes_with_a_rule()
+    {
+        $model = ModelForAttributeBinding::create(['id' => 1, 'title' => 'foo']);
+
+        $updates = [
+            ['model' => ['title' => 'bar', 'created_at' => '2000-01-01 00:00:00']],
+            ['model.missing.title' => 'bar'],
+        ];
+
+        foreach ($updates as $update) {
+            try {
+                Livewire::test(ComponentWithModelProperty::class, ['model' => $model])
+                    ->update(calls: [['method' => 'save', 'params' => [], 'path' => '']], updates: $update);
+
+                $this->fail('The update was not rejected: '.json_encode($update));
+            } catch (CannotBindToModelDataWithoutValidationRuleException $e) {}
+
+            $this->assertSame('foo', $model->fresh()->title);
+            $this->assertNotSame('2000', $model->fresh()->created_at->format('Y'));
+        }
+
+        Livewire::test(ComponentWithModelProperty::class, ['model' => $model])
+            ->update(calls: [['method' => 'save', 'params' => [], 'path' => '']], updates: ['model' => ['title' => 'bar']]);
+
+        $this->assertSame('bar', $model->fresh()->title);
+    }
+
     public function test_an_eloquent_models_meta_cannot_be_hijacked_by_tampering_with_data()
     {
         $this->expectException(CorruptComponentPayloadException::class);

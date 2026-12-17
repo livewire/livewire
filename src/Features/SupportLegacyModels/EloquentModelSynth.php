@@ -94,6 +94,13 @@ class EloquentModelSynth extends Synth implements ArrayShapedSynth
         return $model;
     }
 
+    public function guardUpdate($data)
+    {
+        foreach (array_keys($data) as $key) {
+            SupportLegacyModels::guardRuleFor($this->context->component, "{$this->path}.{$key}");
+        }
+    }
+
     public function unwrapForValidation($model)
     {
         $values = $model->toArray();
@@ -135,9 +142,7 @@ class EloquentModelSynth extends Synth implements ArrayShapedSynth
 
     public function set(Model &$target, $key, $value, $pathThusFar, $fullPath)
     {
-        if (SupportLegacyModels::missingRuleFor($this->context->component, $fullPath)) {
-            throw new CannotBindToModelDataWithoutValidationRuleException($fullPath, $this->context->component->getName());
-        }
+        SupportLegacyModels::guardRuleFor($this->context->component, $fullPath);
 
         if ($target->relationLoaded($key)) {
             return $target->setRelation($key, $value);

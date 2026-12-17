@@ -70,7 +70,7 @@ class SupportLegacyModels extends ComponentHook
                 continue;
             }
 
-            $has = false;
+            return false;
         }
 
         return $has;
@@ -78,6 +78,12 @@ class SupportLegacyModels extends ComponentHook
 
     static function missingRuleFor($component, $path) {
         return ! static::hasRuleFor($component, $path);
+    }
+
+    static function guardRuleFor($component, $path) {
+        if (static::missingRuleFor($component, $path)) {
+            throw new CannotBindToModelDataWithoutValidationRuleException($path, $component->getName());
+        }
     }
 
     static function getRules($component) {
