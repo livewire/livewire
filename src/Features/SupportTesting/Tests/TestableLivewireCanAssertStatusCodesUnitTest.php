@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportTesting\Tests;
 
 use Symfony\Component\HttpKernel\Exception\HttpException;

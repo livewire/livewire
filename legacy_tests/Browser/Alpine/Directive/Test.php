@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace LegacyTests\Browser\Alpine\Directive;
 
 use LegacyTests\Browser\TestCase;

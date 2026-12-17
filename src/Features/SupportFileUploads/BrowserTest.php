@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportFileUploads;
 
 use Illuminate\Support\Facades\Route;
