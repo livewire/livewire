@@ -17,7 +17,7 @@ class SupportLazyLoading extends ComponentHook
 {
     protected const MOUNT_PARAMS_CONTAINER = '__mountParamsContainer';
 
-    static $disableWhileTesting = false;
+    public static $disableWhileTesting = false;
 
     public static function disableWhileTesting()
     {

@@ -11,8 +11,8 @@ use function Livewire\on;
 
 class SupportAutoInjectedAssets extends ComponentHook
 {
-    static $hasRenderedAComponentThisRequest = false;
-    static $forceAssetInjection = false;
+    public static $hasRenderedAComponentThisRequest = false;
+    public static $forceAssetInjection = false;
 
     public static function provide()
     {
