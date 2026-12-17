@@ -197,7 +197,7 @@ class ResetPropertiesComponent extends TestComponent
 
     public ?int $nullProp = null;
 
-    public $pullResult = null;
+    public $pullResult;
 
     public array $arrayProp = [];
 
