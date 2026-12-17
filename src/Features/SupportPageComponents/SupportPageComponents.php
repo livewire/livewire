@@ -22,7 +22,7 @@ class SupportPageComponents extends ComponentHook
     public static function registerLayoutViewMacros()
     {
         View::macro('layoutData', function ($data = []): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->mergeParams($data);
 
@@ -30,7 +30,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('section', function ($section): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->slotOrSection = $section;
 
@@ -38,7 +38,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('title', function ($title): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->mergeParams(['title' => $title]);
 
@@ -46,7 +46,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('slot', function ($slot): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->slotOrSection = $slot;
 
@@ -54,7 +54,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('extends', function ($view, $params = []): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->type = 'extends';
             $this->layoutConfig->slotOrSection = 'content';
@@ -65,7 +65,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('layout', function ($view, $params = []): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->type = 'component';
             $this->layoutConfig->slotOrSection = 'slot';
@@ -76,7 +76,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('response', function (callable $callback): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->response = $callback;
 

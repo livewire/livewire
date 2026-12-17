@@ -28,12 +28,10 @@ class BaseUtils
     public static function getPublicPropertiesDefinedOnSubclass($target) {
         $class = $target::class;
 
-        if (!isset(static::$reflectionCache[$class])) {
-            static::$reflectionCache[$class] = static::reflectAndCachePropertyMetadata($target, function ($property) {
-                return $property->getDeclaringClass()->getName() !== \Livewire\Component::class
-                    && $property->getDeclaringClass()->getName() !== \Livewire\Volt\Component::class;
-            });
-        }
+        static::$reflectionCache[$class] ??= static::reflectAndCachePropertyMetadata($target, function ($property) {
+            return $property->getDeclaringClass()->getName() !== \Livewire\Component::class
+                && $property->getDeclaringClass()->getName() !== \Livewire\Volt\Component::class;
+        });
 
         return static::extractPropertyValuesFromInstance($target, static::$reflectionCache[$class]);
     }

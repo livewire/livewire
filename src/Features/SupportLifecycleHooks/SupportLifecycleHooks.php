@@ -114,9 +114,7 @@ class SupportLifecycleHooks extends ComponentHook
         // Also block trait-suffixed lifecycle hooks (e.g. mountWithFileUploads, bootMyTrait)
         $class = $this->component::class;
 
-        if (! isset(static::$traitCache[$class])) {
-            static::$traitCache[$class] = class_uses_recursive($this->component);
-        }
+        static::$traitCache[$class] ??= class_uses_recursive($this->component);
 
         foreach (static::$traitCache[$class] as $trait) {
             $traitBasename = class_basename($trait);
@@ -167,9 +165,7 @@ class SupportLifecycleHooks extends ComponentHook
         $class = $this->component::class;
         $cacheKey = "{$class}::{$name}";
 
-        if (!isset(static::$methodCache[$cacheKey])) {
-            static::$methodCache[$cacheKey] = method_exists($this->component, $name);
-        }
+        static::$methodCache[$cacheKey] ??= method_exists($this->component, $name);
 
         if (static::$methodCache[$cacheKey]) {
             wrap($this->component)->__call($name, $params);
@@ -181,9 +177,7 @@ class SupportLifecycleHooks extends ComponentHook
         // Performance optimization: Cache trait lookups per component class
         $class = $this->component::class;
 
-        if (!isset(static::$traitCache[$class])) {
-            static::$traitCache[$class] = class_uses_recursive($this->component);
-        }
+        static::$traitCache[$class] ??= class_uses_recursive($this->component);
 
         foreach (static::$traitCache[$class] as $trait) {
             $method = $name.class_basename($trait);
@@ -191,9 +185,7 @@ class SupportLifecycleHooks extends ComponentHook
             // Performance optimization: Cache method existence checks
             $cacheKey = "{$class}::{$method}";
 
-            if (!isset(static::$methodCache[$cacheKey])) {
-                static::$methodCache[$cacheKey] = method_exists($this->component, $method);
-            }
+            static::$methodCache[$cacheKey] ??= method_exists($this->component, $method);
 
             if (static::$methodCache[$cacheKey]) {
                 // resolveMethodDependencies() can produce arrays with both
