@@ -24,7 +24,7 @@ class UnitTest extends \Tests\TestCase
 
         $component->dispatch('bar', 'baz');
 
-        $this->assertEquals($component->get('foo'), 'baz');
+        $this->assertEquals('baz', $component->get('foo'));
     }
 
     public function test_listen_for_dynamic_event_name()
@@ -43,7 +43,7 @@ class UnitTest extends \Tests\TestCase
 
         $component->dispatch('bar.2', 'baz');
 
-        $this->assertEquals($component->get('foo'), 'baz');
+        $this->assertEquals('baz', $component->get('foo'));
     }
 
     public function test_listens_for_event_with_named_params()
@@ -60,7 +60,7 @@ class UnitTest extends \Tests\TestCase
 
         $component->dispatch('bar', game: 'shmaz', name: 'baz');
 
-        $this->assertEquals($component->get('foo'), 'bazshmaz');
+        $this->assertEquals('bazshmaz', $component->get('foo'));
     }
 
     public function test_dispatches_event_with_named_params()
@@ -156,7 +156,7 @@ class UnitTest extends \Tests\TestCase
 
         $component->dispatch('bar', 'baz');
 
-        $this->assertEquals($component->get('foo'), 'baz');
+        $this->assertEquals('baz', $component->get('foo'));
     }
 
     public function test_receive_event_with_single_value_listener()
@@ -165,7 +165,7 @@ class UnitTest extends \Tests\TestCase
 
         $component->dispatch('bar', 'baz');
 
-        $this->assertEquals($component->get('foo'), 'baz');
+        $this->assertEquals('baz', $component->get('foo'));
     }
 
     public function test_receive_event_with_multiple_parameters()
@@ -174,7 +174,7 @@ class UnitTest extends \Tests\TestCase
 
         $component->dispatch('bar', 'baz', 'blab');
 
-        $this->assertEquals($component->get('foo'), 'bazblab');
+        $this->assertEquals('bazblab', $component->get('foo'));
     }
 
     public function test_listeners_are_provided_to_frontend()

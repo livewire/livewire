@@ -145,13 +145,13 @@ class ForMagicMethods extends TestComponent
 
     public function updating($name, $value)
     {
-        PHPUnit::assertEquals(array_shift($this->expected['updating']), [$name => $value]);
+        PHPUnit::assertEquals([$name => $value], array_shift($this->expected['updating']));
         $this->lifecycles['updating'] = true;
     }
 
     public function updated($name, $value)
     {
-        PHPUnit::assertEquals(array_shift($this->expected['updated']), [$name => $value]);
+        PHPUnit::assertEquals([$name => $value], array_shift($this->expected['updated']));
 
         $this->lifecycles['updated'] = true;
     }
