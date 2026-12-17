@@ -11,7 +11,7 @@ class BrowserTest extends \Tests\BrowserTestCase
     public function test_can_register_a_custom_update_endpoint()
     {
         Livewire::setUpdateRoute(function ($handle) {
-            return Route::post('/custom/update', function () use ($handle) {
+            return Route::post('/custom/update', function () {
                 $response = app(HandleRequests::class)->handleUpdate();
 
                 // Override normal Livewire and force the updated count to be "5" instead of 2...

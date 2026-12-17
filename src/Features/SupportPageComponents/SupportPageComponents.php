@@ -105,7 +105,7 @@ class SupportPageComponents extends ComponentHook
 
             $layoutConfig = $view->layoutConfig ?? new PageComponentConfig;
 
-            return function ($html, $replace, $viewContext) use ($view, $layoutConfig) {
+            return function ($html, $replace, $viewContext) use ($layoutConfig) {
                 // Gather up any slots and sections declared in the component template and store them
                 // to be later forwarded into the layout component itself...
                 $layoutConfig->viewContext = $viewContext;
