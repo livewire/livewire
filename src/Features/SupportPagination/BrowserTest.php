@@ -382,7 +382,7 @@ class BrowserTest extends BrowserTestCase
         Livewire::visit(new class extends Component {
             use WithPagination;
 
-            public $hookOutput = null;
+            public $hookOutput;
 
             public function updatedPage($page)
             {
@@ -447,8 +447,8 @@ class BrowserTest extends BrowserTestCase
         Livewire::visit(new class extends Component {
             use WithPagination;
 
-            public $pageHookOutput = null;
-            public $itemPageHookOutput = null;
+            public $pageHookOutput;
+            public $itemPageHookOutput;
 
             public function updatedPage($page)
             {
@@ -571,8 +571,8 @@ class BrowserTest extends BrowserTestCase
 
             protected $paginationTheme = 'bootstrap';
 
-            public $pageHookOutput = null;
-            public $itemPageHookOutput = null;
+            public $pageHookOutput;
+            public $itemPageHookOutput;
 
             public function updatedPage($page)
             {
@@ -693,8 +693,8 @@ class BrowserTest extends BrowserTestCase
         Livewire::visit(new class extends Component {
             use WithPagination;
 
-            public $pageHookOutput = null;
-            public $itemPageHookOutput = null;
+            public $pageHookOutput;
+            public $itemPageHookOutput;
 
             public function updatedPage($page)
             {
@@ -784,7 +784,7 @@ class BrowserTest extends BrowserTestCase
         Livewire::visit(new class extends Component {
             use WithPagination;
 
-            public $itemPageHookOutput = null;
+            public $itemPageHookOutput;
 
             public function updatedItemPage($page)
             {
@@ -904,7 +904,7 @@ class BrowserTest extends BrowserTestCase
         Livewire::visit(new class extends Component {
             use WithPagination;
 
-            public $pageHookOutput = null;
+            public $pageHookOutput;
 
             public function updatedPage($page)
             {
