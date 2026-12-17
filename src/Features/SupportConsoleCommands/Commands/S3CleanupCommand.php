@@ -67,7 +67,7 @@ class S3CleanupCommand extends Command
         $this->info('Livewire temporary S3 upload directory ['.$prefix.'] set to automatically cleanup files older than 24hrs!');
     }
 
-    private function checkIfLivewireConfigurationIsAlreadySet(array $existingConfigurationRules, string $bucket, S3Client $client, string $prefix) {
+    private function checkIfLivewireConfigurationIsAlreadySet(array $existingConfigurationRules, string $bucket, string $prefix) {
         $existingConfigurationHasLivewire = collect($existingConfigurationRules)->contains('Filter.Prefix', $prefix);
 
         if($existingConfigurationHasLivewire) {
@@ -89,7 +89,7 @@ class S3CleanupCommand extends Command
         }
 
         if ($existingConfiguration) {
-            $this->checkIfLivewireConfigurationIsAlreadySet($existingConfiguration['Rules'], $bucket, $client, $prefix);
+            $this->checkIfLivewireConfigurationIsAlreadySet($existingConfiguration['Rules'], $bucket, $prefix);
             $existingConfiguration = $existingConfiguration['Rules'];
             $rules = array_merge($existingConfiguration, $rules);
         }
