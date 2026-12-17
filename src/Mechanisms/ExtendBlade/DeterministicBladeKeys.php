@@ -16,7 +16,6 @@ class DeterministicBladeKeys
             throw new \Exception('Latest compiled component path not found.');
         }
 
-        $path = $this->currentPathHash;
         $count = $this->counter();
 
         // $key = "lw-[hash of Blade view path]-[current @livewire directive count]"

@@ -110,7 +110,7 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
 
     public function test_can_reset_nested_array_properties()
     {
-        $component = Livewire::test(ResetPropertiesComponent::class)
+        Livewire::test(ResetPropertiesComponent::class)
             ->set('nestedArrayProp.foo', 'bar')
             ->assertSetStrict('nestedArrayProp.foo', 'bar')
             ->call('resetKeys', 'nestedArrayProp.foo')
@@ -148,7 +148,7 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
 
     public function test_can_reset_and_return_property_with_pull_method()
     {
-        $component = Livewire::test(ResetPropertiesComponent::class)
+        Livewire::test(ResetPropertiesComponent::class)
             ->assertSetStrict('foo', 'bar')
             ->set('foo', 'baz')
             ->assertSetStrict('foo', 'baz')

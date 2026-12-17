@@ -219,7 +219,7 @@ class UnitTest extends \Tests\TestCase
 
         $component1 = Livewire::test(RenderOnRedirectWithSkipRenderMethod::class);
 
-        $component2 = Livewire::test(RenderOnRedirectWithSkipRenderMethod::class);
+        Livewire::test(RenderOnRedirectWithSkipRenderMethod::class);
 
         $this->assertEquals('bar', session()->get('foo'));
 

@@ -59,7 +59,7 @@ class NestingDepthUnitTest extends TestCase
         config()->set('livewire.payload.max_nesting_depth', null);
 
         // Should not throw even with very deep path
-        $component = Livewire::test(NestingDepthComponent::class)
+        Livewire::test(NestingDepthComponent::class)
             ->set('data' . str_repeat('.x', 20), 'deep value'); // 21 levels
 
         // Just verify it didn't throw

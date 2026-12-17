@@ -177,7 +177,6 @@ class ConvertCommand extends Command
         $classPath = $mfcPath . '/' . $componentName . '.php';
         $viewPath = $mfcPath . '/' . $componentName . '.blade.php';
         $testPath = $mfcPath . '/' . $componentName . '.test.php';
-        $jsPath = $mfcPath . '/' . $componentName . '.js';
 
         if (! $this->files->exists($classPath)) {
             $this->components->error('Multi-file component class file not found.');
