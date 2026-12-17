@@ -52,7 +52,7 @@ class WireDirective implements Htmlable, Stringable
         return (string) $this;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return (string) $this->value;
     }

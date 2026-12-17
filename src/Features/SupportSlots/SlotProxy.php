@@ -7,7 +7,7 @@ use Illuminate\Contracts\Support\Htmlable;
 use Livewire\Features\SupportSlots\Slot;
 use Livewire\Component;
 
-class SlotProxy implements Htmlable, ArrayAccess
+class SlotProxy implements Htmlable, ArrayAccess, \Stringable
 {
     public function __construct(
         protected Component $component,
@@ -47,7 +47,7 @@ class SlotProxy implements Htmlable, ArrayAccess
 
     public function __toString(): string
     {
-        return $this->get('default')->toHtml();
+        return (string) $this->get('default')->toHtml();
     }
 
     public function offsetExists($offset): bool
