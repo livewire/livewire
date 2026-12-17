@@ -1081,7 +1081,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
             try {
                 $alert = $browser->driver->switchTo()->alert()->getText();
-            } catch (\Facebook\WebDriver\Exception\NoSuchAlertException $e) {
+            } catch (\Facebook\WebDriver\Exception\NoSuchAlertException) {
                 $this->assertTrue(true);
 
                 return;

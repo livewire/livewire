@@ -237,7 +237,7 @@ class CacheManager
             if (is_dir($this->cacheDirectory)) {
                 File::deleteDirectory($this->cacheDirectory);
             }
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // Silently fail to avoid breaking view:clear if there's an issue
             // But we can log it if output is available
             if ($output && method_exists($output, 'writeln')) {

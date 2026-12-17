@@ -102,7 +102,7 @@ class NestingDepthUnitTest extends TestCase
         for ($i = 0; $i < 100; $i++) {
             try {
                 $component->set($prefix . $i, 1);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 $exceptions++;
             }
         }

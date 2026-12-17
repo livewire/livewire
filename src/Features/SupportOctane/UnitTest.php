@@ -97,7 +97,7 @@ class UnitTest extends \Tests\TestCase
 
         try {
             Livewire::test($componentClass);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // Expected
         }
 

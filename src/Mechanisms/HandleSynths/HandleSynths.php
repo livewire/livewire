@@ -187,7 +187,7 @@ class HandleSynths extends Mechanism
         $context = new ComponentContext($component);
         try {
             return $this->resolve($keyOrTarget, $context, null);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return null;
         }
     }
