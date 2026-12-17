@@ -17,7 +17,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             View::addNamespace('test-views', __DIR__ . '/test-views');
 
             Livewire::component('query-page', QueryPage::class);
@@ -383,7 +383,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_configure_progress_bar()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -394,7 +394,7 @@ class BrowserTest extends \Tests\BrowserTestCase
                 ->waitForText('Done loading...');
         });
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-hide-progress')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -411,7 +411,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_progress_bar_stays_above_positioned_elements_while_it_fades_out()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->assertSee('On first')
@@ -437,7 +437,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_navigate_to_page_without_reloading()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -456,7 +456,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_wire_navigate_does_not_use_view_transitions_by_default()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first-transition')
                 ->assertSee('On first transition page')
@@ -477,7 +477,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_the_html_element_can_opt_into_a_full_page_transition()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first-transition')
                 ->assertSee('On first transition page')
@@ -506,7 +506,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_the_body_element_can_be_the_transition_region()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first-transition')
                 ->tap(fn ($b) => $b->script("
@@ -530,7 +530,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_a_page_can_opt_into_view_transitions_in_both_directions()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first-transition')
                 ->tap(fn ($b) => $b->script("
@@ -554,7 +554,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_named_elements_visibly_transition_between_pages()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first-animated-transition')
                 ->click('@link.animated')
@@ -579,7 +579,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_view_transitions_are_skipped_behind_an_open_dialog()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first-animated-transition')
                 ->tap(fn ($b) => $b->script("
@@ -600,7 +600,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_wire_navigate_focuses_autofocus_element_when_previous_page_also_has_autofocus(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first-autofocus')
                 ->waitFor('@first-autofocus')
@@ -614,7 +614,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_wire_navigate_focuses_autofocus_element_when_returning_to_cached_page(): void
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first-autofocus')
                 ->waitFor('@first-autofocus')
@@ -630,7 +630,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_navigate_to_page_without_reloading_by_hitting_the_enter_key()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -645,7 +645,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_navigate_to_another_page_with_hash_fragment()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->waitForNavigate()->click('@link.to.hashtag')
@@ -657,7 +657,7 @@ class BrowserTest extends \Tests\BrowserTestCase
     {
         $key = PHP_OS_FAMILY === 'Darwin' ? \Facebook\WebDriver\WebDriverKeys::COMMAND : \Facebook\WebDriver\WebDriverKeys::CONTROL;
 
-        $this->browse(function (Browser $browser) use ($key) {
+        $this->browse(function (Browser $browser) use ($key): void {
             $currentWindowHandles = count($browser->driver->getWindowHandles());
 
             $browser
@@ -676,7 +676,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_navigate_to_page_from_child_via_parent_component_without_reloading()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first')
                 ->assertSee('On first')
@@ -694,7 +694,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_redirect_with_reloading_from_a_page_that_was_loaded_by_wire_navigate()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -713,7 +713,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_redirect_without_reloading_using_the_helper_from_a_page_that_was_loaded_normally()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -728,7 +728,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_redirect_to_a_page_after_destroying_session()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -745,7 +745,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_navigate_to_a_page_when_csp_nonce_present(): void
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/nonce')
                 ->assertSee('First Nonce Page')
@@ -758,7 +758,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_persist_elements_across_pages()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -778,7 +778,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_html_element_attributes_are_replaced_on_navigate()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-html-attributes')
                 ->assertSee('On first html attributes page')
@@ -797,7 +797,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_new_assets_in_head_are_loaded_and_old_ones_are_not()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-asset')
                 ->assertScript('return _lw_dusk_asset_count', 1)
@@ -813,7 +813,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_tracked_assets_reload_the_page_when_they_change()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-tracked-asset')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -829,7 +829,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_use_wire_navigate_outside_of_a_livewire_component()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-outside')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -843,7 +843,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_script_runs_on_initial_page_visit()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -859,7 +859,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_navigate_to_component_with_url_attribute_and_update_correctly()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/query-page')
                 ->assertSee('Query: 0')
@@ -872,7 +872,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_scrolls_to_fragment_targets()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             foreach (['comments', 'comments%3Areplies', '100%', 'legacy-comments'] as $index => $fragment) {
                 $browser
                     ->visit('/first-scroll')
@@ -885,7 +885,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_with_an_unknown_fragment_scrolls_to_top()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-scroll')
                 ->waitForNavigate()->click('@link.to.fragment.4')
@@ -896,7 +896,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_fragment_does_not_override_history_scroll_restoration()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-scroll')
                 ->waitForNavigate()->click('@link.to.fragment.0')
@@ -915,7 +915,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_fragment_respects_preserve_scroll()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-scroll')
                 ->waitForNavigate()->click('@link.to.fragment.with.preserve.scroll')
@@ -926,7 +926,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_scrolls_to_top_and_back_preserves_scroll()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-scroll')
                 ->assertVisible('@first-target')
@@ -960,7 +960,7 @@ class BrowserTest extends \Tests\BrowserTestCase
      */
     public function test_navigate_back_preserves_scroll_when_filament_wraps_replace_state()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first-scroll-with-filament-replace-state-wrapper')
                 ->assertVisible('@first-target')
@@ -982,7 +982,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_using_javascript_scrolls_to_top_and_back_preserves_scroll()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-scroll')
                 // ->tinker()
@@ -1009,7 +1009,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_preserves_scroll_when_using_preserve_scroll_attribute()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-scroll')
                 ->assertVisible('@first-target')
@@ -1034,7 +1034,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_using_javascript_preserves_scroll_when_using_preserve_scroll_option()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-scroll')
                 ->assertVisible('@first-target')
@@ -1062,7 +1062,7 @@ class BrowserTest extends \Tests\BrowserTestCase
         // When using `@vite` on the page without a Livewire component,
         // it injects a script tag with `data-navigate-track`,
         // which causes Livewire to be unloaded and the back button no longer work.
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/page-with-link-to-page-without-livewire')
                 ->assertSee('Link to page without Livewire component')
@@ -1081,7 +1081,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_is_only_triggered_on_left_click()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -1099,7 +1099,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_livewire_navigated_event_is_fired_on_first_page_load()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/second')
                 ->assertSee('On second')
@@ -1109,7 +1109,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_livewire_before_navigate_event_is_fired_when_click()
     {
-        $this->browse(function($browser) {
+        $this->browse(function($browser): void {
             $browser
                 ->visit('/fourth')
                 ->assertSee('On fourth')
@@ -1131,7 +1131,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_livewire_navigated_event_is_fired_after_redirect_without_reloading()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -1148,7 +1148,7 @@ class BrowserTest extends \Tests\BrowserTestCase
     {
         $key = PHP_OS_FAMILY === 'Darwin' ? \Facebook\WebDriver\WebDriverKeys::COMMAND : \Facebook\WebDriver\WebDriverKeys::CONTROL;
 
-        $this->browse(function (Browser $browser) use ($key) {
+        $this->browse(function (Browser $browser) use ($key): void {
             $currentWindowHandles = count($browser->driver->getWindowHandles());
 
             $browser
@@ -1156,11 +1156,11 @@ class BrowserTest extends \Tests\BrowserTestCase
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
                 ->assertScript('return window._lw_dusk_test')
                 ->assertSee('On first')
-                ->tap(function ($browser) use ($key) {
+                ->tap(function ($browser) use ($key): void {
                     $browser->driver->getKeyboard()->pressKey($key);
                 })
                 ->click('@link.to.second')
-                ->tap(function ($browser) use ($key) {
+                ->tap(function ($browser) use ($key): void {
                     $browser->driver->getKeyboard()->releaseKey($key);
                 })
                 ->pause(500) // Let navigate run if it was going to (it should not)
@@ -1174,7 +1174,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_events_from_child_components_still_function_after_navigation()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/parent')
                 ->assertSeeNothingIn('@text-child')
@@ -1201,7 +1201,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_alpine_for_loop_still_functions_after_navigation()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/page-with-alpine-for-loop')
                 ->assertSeeIn('@text', 'a,b,c')
@@ -1221,7 +1221,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_browser_history_navigation_does_not_recapture_alpine_if_output()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/page-with-conditional-alpine-button')
                 ->waitFor('@add-button')
@@ -1242,7 +1242,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_injected_assets_such_as_nprogress_styles_are_retained_when_the_page_changes()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -1267,7 +1267,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_remote_assets_loaded_with_the_directive_fully_load_before_component_scripts_and_initialization()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->assertSee('On first')
@@ -1281,7 +1281,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_redirects_are_reflected_properly_in_the_url()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->assertSee('On first')
@@ -1294,11 +1294,11 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_programmatically_click_navigate_links()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->assertSee('On first')
-                ->tap(function ($browser) {
+                ->tap(function ($browser): void {
                     $browser->script(<<<'JS'
                         document.querySelector('a[href="/second"]').click()
                     JS);
@@ -1342,7 +1342,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_navigate_links_and_use_snapshot_cache_for_first_10_history_items()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/navbar/one')
                 ->assertSeeIn('@title', 'one')
@@ -1479,7 +1479,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_back_and_forward_buttons_work_after_page_refresh()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 // 1. Visit /navbar/one
                 ->visit('/navbar/one')
@@ -1512,7 +1512,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_navigate_links_and_if_a_refresh_happens_then_make_requests_until_pages_are_cached_again()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/navbar/one')
                 ->assertSeeIn('@title', 'one')
@@ -1578,7 +1578,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_back_reevaluates_scripts()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/script-component')
                 ->waitForDialog(seconds: 1)
@@ -1623,7 +1623,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_noscript_in_head_not_triggered_with_navigate()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-noscript')
                 ->assertScript('return _lw_dusk_asset_count', 1)
@@ -1638,7 +1638,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_failed_navigate_prefetch_does_not_trigger_an_unhandled_promise_rejection()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->assertSee('On first')
@@ -1651,7 +1651,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_failed_navigate_prefetch_does_not_navigate_anywhere()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->assertSee('On first')
@@ -1667,7 +1667,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_failed_navigate_falls_back_to_a_hard_browser_navigation()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -1687,7 +1687,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_falls_back_to_a_hard_browser_navigation_when_an_in_flight_prefetch_fails()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -1708,7 +1708,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_hover_prefetches_when_a_link_is_focused_using_the_keyboard()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->waitForNavigatePrefetchRequest()->keys('@link.to.tel', '{tab}')
@@ -1722,7 +1722,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_hover_does_not_prefetch_when_quickly_tabbing_past_links()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->waitForNoNavigatePrefetchRequest()->keys('@link.to.tel', '{tab}', '{tab}', '{tab}', '{tab}')
@@ -1733,7 +1733,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_hover_prefetches_and_caches_for_a_default_30_seconds()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -1770,7 +1770,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_click_handler_runs_on_prefetched_navigate_link()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first-click-handler')
                 ->assertSee('On first')
@@ -1784,7 +1784,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigating_to_an_error_page_force_a_full_page_refresh_when_the_back_button_is_pressed()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/page-with-link-to-an-error-page')
                 ->assertSee('Link to page that does not exist')
@@ -1806,7 +1806,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_an_error_with_fetch_such_as_a_backend_redirect_to_an_external_site_does_not_break_livewire_and_progress_bar_is_removed()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/page-with-redirect-to-internal-which-has-external-link')
                 ->waitForLivewireToLoad()
@@ -1825,7 +1825,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_a_navigate_link_to_a_plain_text_response_is_loaded_by_the_browser()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser
                 ->visit('/first')
                 ->waitForText('On first')
@@ -1838,7 +1838,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_data_current_is_automatically_added_to_wire_navigate_links()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->waitForText('On first')
@@ -1864,7 +1864,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigate_falls_back_to_browser_for_native_links()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $initialHandles = $browser->driver->getWindowHandles();
             $currentWindowHandles = count($initialHandles);
 

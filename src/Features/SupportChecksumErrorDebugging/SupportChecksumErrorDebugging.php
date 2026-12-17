@@ -14,7 +14,7 @@ class SupportChecksumErrorDebugging
 
         $file = storage_path('framework/cache/lw-checksum-log.json');
 
-        Artisan::command('livewire:monitor-checksum', function () use ($file) {
+        Artisan::command('livewire:monitor-checksum', function () use ($file): void {
             File::put($file, json_encode(['checksums' => [], 'failure' => null]));
 
             $this->info('Monitoring for checksum errors...');
@@ -35,7 +35,7 @@ class SupportChecksumErrorDebugging
 
         })->purpose('Debug checksum errors in Livewire');
 
-        on('checksum.fail', function ($checksum, $comparitor, $tamperedSnapshot) use ($file) {
+        on('checksum.fail', function ($checksum, $comparitor, $tamperedSnapshot) use ($file): void {
             $cache = json_decode(File::get($file), true);
 
             if (! isset($cache['checksums'][$checksum])) return;
@@ -50,7 +50,7 @@ class SupportChecksumErrorDebugging
             File::put($file, json_encode($cache));
         });
 
-        on('checksum.generate', function ($checksum, $snapshot) use ($file) {
+        on('checksum.generate', function ($checksum, $snapshot) use ($file): void {
             $cache = json_decode(File::get($file), true);
 
             $cache['checksums'][$checksum] = $snapshot;

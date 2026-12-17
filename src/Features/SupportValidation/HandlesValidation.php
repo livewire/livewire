@@ -226,7 +226,7 @@ trait HandlesValidation
     {
         collect($rules)
             ->keys()
-            ->each(function($ruleKey) use ($data) {
+            ->each(function($ruleKey) use ($data): void {
                 throw_unless(
                     array_key_exists(Utils::beforeFirstDot($ruleKey), $data),
                     new \Exception('No property found for validation: ['.$ruleKey.']')

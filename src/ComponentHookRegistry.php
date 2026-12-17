@@ -36,7 +36,7 @@ class ComponentHookRegistry
         static::$components = new WeakMap;
 
         foreach (static::$componentHooks as $hook) {
-            on('mount', function ($component, $params, $key, $parent, $attributes) use ($hook) {
+            on('mount', function ($component, $params, $key, $parent, $attributes) use ($hook): void {
                 if (! $hook = static::initializeHook($hook, $component)) {
                     return;
                 }
@@ -45,7 +45,7 @@ class ComponentHookRegistry
                 $hook->callMount($params, $parent, $attributes);
             });
 
-            on('hydrate', function ($component, $memo) use ($hook) {
+            on('hydrate', function ($component, $memo) use ($hook): void {
                 if (! $hook = static::initializeHook($hook, $component)) {
                     return;
                 }
@@ -77,15 +77,15 @@ class ComponentHookRegistry
             return static::proxyCallToHooks($component, 'callRenderPlaceholder')($view, $data);
         });
 
-        on('dehydrate', function ($component, $context) {
+        on('dehydrate', function ($component, $context): void {
             static::proxyCallToHooks($component, 'callDehydrate')($context);
         });
 
-        on('destroy', function ($component, $context) {
+        on('destroy', function ($component, $context): void {
             static::proxyCallToHooks($component, 'callDestroy')($context);
         });
 
-        on('exception', function ($target, $e, $stopPropagation) {
+        on('exception', function ($target, $e, $stopPropagation): void {
             if ($target instanceof \Livewire\Features\SupportFormObjects\Form) {
                 $target = $target->getComponent();
             }
@@ -124,7 +124,7 @@ class ComponentHookRegistry
                 }
             }
 
-            return function (...$forwards) use ($forwardCallbacks) {
+            return function (...$forwards) use ($forwardCallbacks): void {
                 foreach ($forwardCallbacks as $callback) {
                     $callback(...$forwards);
                 }

@@ -19,7 +19,7 @@ class SupportModels extends ComponentHook
             EloquentCollectionSynth::class,
         ]);
 
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$resolvedModels = [];
             static::$staleModels = [];
         });

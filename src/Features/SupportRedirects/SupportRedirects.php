@@ -17,14 +17,14 @@ class SupportRedirects extends ComponentHook
     public static function provide()
     {
         // Wait until all components have been processed...
-        on('response', function ($response) {
+        on('response', function ($response): void {
             // If there was no redirect on a subsequent component update, clear flash session data.
             if (! static::$atLeastOneMountedComponentHasRedirected && app()->has('session.store')) {
                 session()->forget(session()->get('_flash.new'));
             }
         });
 
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$atLeastOneMountedComponentHasRedirected = false;
             static::$redirectorCacheStack = [];
         });

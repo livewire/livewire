@@ -8,7 +8,7 @@ class Test extends TestCase
 {
     public function test()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 /**
                  * Basic wire:model.defer

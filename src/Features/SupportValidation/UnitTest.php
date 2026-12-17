@@ -176,7 +176,7 @@ class UnitTest extends \Tests\TestCase
         })
             ->set('foo', 'te')
             ->assertHasErrors()
-            ->tap(function ($component) {
+            ->tap(function ($component): void {
                 $messages = $component->errors()->getMessages();
 
                 $this->assertEquals('The The Foo field must be at least 3 characters.', $messages['foo'][0]);
@@ -196,7 +196,7 @@ class UnitTest extends \Tests\TestCase
         })
             ->set('foo', 'te')
             ->assertHasErrors()
-            ->tap(function ($component) {
+            ->tap(function ($component): void {
                 $messages = $component->errors()->getMessages();
 
                 $this->assertEquals('The The Foo field must be at least 3 characters.', $messages['foo'][0]);
@@ -214,7 +214,7 @@ class UnitTest extends \Tests\TestCase
         })
             ->set('foo', 'te')
             ->assertHasErrors()
-            ->tap(function ($component) {
+            ->tap(function ($component): void {
                 $messages = $component->errors()->getMessages();
 
                 $this->assertEquals('The Translated Foo field must be at least 3 characters.', $messages['foo'][0]);
@@ -232,7 +232,7 @@ class UnitTest extends \Tests\TestCase
         })
             ->set('foo', 'te')
             ->assertHasErrors()
-            ->tap(function ($component) {
+            ->tap(function ($component): void {
                 $messages = $component->errors()->getMessages();
 
                 $this->assertEquals('The Translated Foo field must be at least 3 characters.', $messages['foo'][0]);
@@ -250,7 +250,7 @@ class UnitTest extends \Tests\TestCase
         })
             ->set('foo', 'te')
             ->assertHasErrors()
-            ->tap(function ($component) {
+            ->tap(function ($component): void {
                 $messages = $component->errors()->getMessages();
 
                 $this->assertEquals('The translatable.foo field must be at least 3 characters.', $messages['foo'][0]);
@@ -270,7 +270,7 @@ class UnitTest extends \Tests\TestCase
         })
             ->set('foo', 'te')
             ->assertHasErrors()
-            ->tap(function ($component) {
+            ->tap(function ($component): void {
                 $messages = $component->errors()->getMessages();
 
                 $this->assertEquals('Your foo is too short.', $messages['foo'][0]);
@@ -287,7 +287,7 @@ class UnitTest extends \Tests\TestCase
         })
             ->set('title', '')
             ->assertHasErrors(['title' => 'required'])
-            ->tap(function ($component) {
+            ->tap(function ($component): void {
                 $messages = $component->errors()->getMessages();
                 $this->assertEquals('Please provide a post title', $messages['title'][0]);
             })
@@ -304,7 +304,7 @@ class UnitTest extends \Tests\TestCase
         })
             ->set('foo', 'te')
             ->assertHasErrors()
-            ->tap(function ($component) {
+            ->tap(function ($component): void {
                 $messages = $component->errors()->getMessages();
 
                 $this->assertEquals('Your foo is too short.', $messages['foo'][0]);
@@ -322,7 +322,7 @@ class UnitTest extends \Tests\TestCase
         })
             ->set('foo', 'te')
             ->assertHasErrors()
-            ->tap(function ($component) {
+            ->tap(function ($component): void {
                 $messages = $component->errors()->getMessages();
 
                 $this->assertEquals('Your foo is too short.', $messages['foo'][0]);
@@ -716,7 +716,7 @@ class UnitTest extends \Tests\TestCase
         // We apply the web middleware here so that the errors will get shared
         // from the session to the view via ShareErrorsFromSession middleware
         Route::get('/full-page-component', ForValidation::class)->middleware('web');
-        Route::post('/non-livewire-form', function () {
+        Route::post('/non-livewire-form', function (): void {
             request()->validate(['bar' => 'required']);
         });
 
@@ -932,7 +932,7 @@ class UnitTest extends \Tests\TestCase
     public function test_validation_errors_supports_existing_named_error_bags()
     {
         Route::get('/full-page-component', NamedErrorBag::class)->middleware('web');
-        Route::post('/non-livewire-form', function () {
+        Route::post('/non-livewire-form', function (): void {
             Validator::make(
                 ['bar' => ''],
                 ['bar' => 'required'],
@@ -1205,7 +1205,7 @@ class UnitTest extends \Tests\TestCase
 
             public function validateTitle()
             {
-                $this->withValidator(function ($validator) {
+                $this->withValidator(function ($validator): void {
                     $validator->sometimes('title', 'required', fn ($input) => $input->settings['strict'] === true);
                 })->validateOnly('title', [
                     'title' => 'string',
@@ -1664,8 +1664,8 @@ class WithValidationMethod extends Component
 
     public function runValidationWithClosure()
     {
-        $this->withValidator(function ($validator) {
-            $validator->after(function ($validator) {
+        $this->withValidator(function ($validator): void {
+            $validator->after(function ($validator): void {
                 $this->count++;
             });
         })->validate([
@@ -1675,8 +1675,8 @@ class WithValidationMethod extends Component
 
     public function runValidateOnlyWithClosure()
     {
-        $this->withValidator(function ($validator) {
-            $validator->after(function ($validator) {
+        $this->withValidator(function ($validator): void {
+            $validator->after(function ($validator): void {
                 $this->count++;
             });
         })->validateOnly('foo', [
@@ -1700,8 +1700,8 @@ class WithValidationMethod extends Component
 
     public function clearWithValidatorAfterRunningValidateMethod()
     {
-        $this->withValidator(function ($validator) {
-            $validator->after(function ($validator) {
+        $this->withValidator(function ($validator): void {
+            $validator->after(function ($validator): void {
                 $this->count++;
             });
         })->validate([
@@ -1713,8 +1713,8 @@ class WithValidationMethod extends Component
 
     public function clearWithValidatorAfterRunningValidateOnlyMethod()
     {
-        $this->withValidator(function ($validator) {
-            $validator->after(function ($validator) {
+        $this->withValidator(function ($validator): void {
+            $validator->after(function ($validator): void {
                 $this->count++;
             });
         })->validateOnly('foo', [
@@ -1726,7 +1726,7 @@ class WithValidationMethod extends Component
 
     protected function doSomethingWithValidator($validator)
     {
-        $validator->after(function ($validator) {
+        $validator->after(function ($validator): void {
             $this->count++;
         });
     }

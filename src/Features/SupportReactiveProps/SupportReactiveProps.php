@@ -17,18 +17,18 @@ class SupportReactiveProps extends ComponentHook
 
     static function provide()
     {
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$pendingChildParams = [];
             static::$pendingUpdates = [];
         });
 
-        on('mount.stub', function ($tag, $id, $params, $parent, $key) {
+        on('mount.stub', function ($tag, $id, $params, $parent, $key): void {
             static::$pendingChildParams[$id] = $params;
         });
 
         // Fire updating*/updated* hooks after all hooks have hydrated
         // Values are already set in BaseReactive::hydrate() so lifecycle hooks see fresh data
-        after('hydrate', function ($component) {
+        after('hydrate', function ($component): void {
             $id = $component->getId();
             $updates = static::$pendingUpdates[$id] ?? [];
             unset(static::$pendingUpdates[$id]);

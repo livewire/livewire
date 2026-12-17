@@ -8,7 +8,7 @@ class Test extends TestCase
 {
     public function test()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, [Component::class, 'nested' => NestedComponent::class], '?showChild=true')
                 /**
                  * click inside nested component is assigned to nested component
@@ -38,7 +38,7 @@ class Test extends TestCase
 
     public function test_it_returns_the_render_context_back_to_the_parent_component_after_sub_component_is_rendered()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, [RenderContextComponent::class, 'nested' => NestedComponent::class])
                 ->assertSeeIn('@output.blade-component1', 'Blade 1')
                 ->assertSeeIn('@output.blade-component2', 'Blade 2')

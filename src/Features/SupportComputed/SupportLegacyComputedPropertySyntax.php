@@ -15,7 +15,7 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
 
     static function provide()
     {
-        on('__get', function ($target, $property, $returnValue) {
+        on('__get', function ($target, $property, $returnValue): void {
             // Handle #[Computed] attribute properties (takes priority over legacy)...
             $attribute = static::findComputedAttribute($target, $property);
 
@@ -31,7 +31,7 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
             }
         });
 
-        on('__unset', function ($target, $property) {
+        on('__unset', function ($target, $property): void {
             // Handle #[Computed] attribute properties (takes priority over legacy)...
             $attribute = static::findComputedAttribute($target, $property);
 
@@ -47,7 +47,7 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
             }
         });
 
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$computedPropertyNamesCache = [];
         });
     }

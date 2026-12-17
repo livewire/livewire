@@ -11,7 +11,7 @@ class CustomUpdateRouteBrowserTest extends \Tests\BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             // This would normally be done in something like middleware
             URL::defaults(['tenant' => 'custom-tenant']);
 
@@ -22,7 +22,7 @@ class CustomUpdateRouteBrowserTest extends \Tests\BrowserTestCase
             // Doesn't seem to be needed in real applications, but is needed in tests
             app('router')->getRoutes()->refreshNameLookups();
 
-            Route::middleware('web')->prefix('/{tenant}')->group(function () {
+            Route::middleware('web')->prefix('/{tenant}')->group(function (): void {
                 Route::get('/page', function ($tenant) {
                     return (app('livewire')->new('test'))();
                 })->name('tenant.page');
@@ -52,7 +52,7 @@ class CustomUpdateRouteBrowserTest extends \Tests\BrowserTestCase
 
     public function test_can_use_a_custom_update_route_with_a_uri_segment()
     {
-        $this->browse(function (\Laravel\Dusk\Browser $browser) {
+        $this->browse(function (\Laravel\Dusk\Browser $browser): void {
             $browser
                 ->visit('/custom-tenant/page')
                 ->assertSee('Count: 0')

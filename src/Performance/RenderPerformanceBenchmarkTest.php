@@ -12,35 +12,35 @@ class RenderPerformanceBenchmarkTest extends TestCase
 
     public function test_benchmark_simple_component_render()
     {
-        $this->benchmark('Simple Component Render', function () {
+        $this->benchmark('Simple Component Render', function (): void {
             app('livewire')->mount(SimpleBenchmarkComponent::class);
         });
     }
 
     public function test_benchmark_component_with_properties()
     {
-        $this->benchmark('Component with Properties', function () {
+        $this->benchmark('Component with Properties', function (): void {
             app('livewire')->mount(ComponentWithProperties::class, ['name' => 'John', 'count' => 42]);
         });
     }
 
     public function test_benchmark_component_with_computed_property()
     {
-        $this->benchmark('Component with Computed Property', function () {
+        $this->benchmark('Component with Computed Property', function (): void {
             app('livewire')->mount(ComponentWithComputed::class);
         });
     }
 
     public function test_benchmark_component_with_template()
     {
-        $this->benchmark('Component with Blade Template', function () {
+        $this->benchmark('Component with Blade Template', function (): void {
             app('livewire')->mount(ComponentWithTemplate::class);
         });
     }
 
     public function test_benchmark_component_with_lifecycle_hooks()
     {
-        $this->benchmark('Component with Lifecycle Hooks', function () {
+        $this->benchmark('Component with Lifecycle Hooks', function (): void {
             app('livewire')->mount(ComponentWithHooks::class);
         });
     }

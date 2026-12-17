@@ -11,9 +11,9 @@ class Test extends TestCase
     {
         $this->markTestSkipped(); // @todo: Caleb needs to think more deeply about JS hooks for V3...
 
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, Component::class)
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $b->script([
                         "window.livewire.hook('message.received', () => {
                             document.querySelector('[dusk=\"output\"]').value = 'before';
@@ -23,9 +23,9 @@ class Test extends TestCase
                         })",
                     ]);
                 })
-                ->tap(function ($b) { $this->assertEquals('', $b->value('@output')); })
+                ->tap(function ($b): void { $this->assertEquals('', $b->value('@output')); })
                 ->waitForLivewire()->click('@button')
-                ->tap(function ($b) { $this->assertEquals('before_after', $b->value('@output')); })
+                ->tap(function ($b): void { $this->assertEquals('before_after', $b->value('@output')); })
             ;
         });
     }

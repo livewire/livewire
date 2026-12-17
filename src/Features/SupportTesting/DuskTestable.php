@@ -18,13 +18,13 @@ class DuskTestable
     static function provide() {
         Route::get('livewire-dusk/{component}', ShowDuskComponent::class)->middleware('web');
 
-        on('browser.testCase.setUp', function ($testCase) {
+        on('browser.testCase.setUp', function ($testCase): void {
             static::$currentTestCase = $testCase;
             static::$isTestProcess = true;
 
             $tweakApplication = $testCase::tweakApplicationHook();
 
-            invade($testCase)->beforeServingApplication(function ($app, $config) use ($tweakApplication) {
+            invade($testCase)->beforeServingApplication(function ($app, $config) use ($tweakApplication): void {
                 $config->set('app.debug', true);
 
                 if (is_callable($tweakApplication)) $tweakApplication();
@@ -33,7 +33,7 @@ class DuskTestable
             });
         });
 
-        on('browser.testCase.tearDown', function () {
+        on('browser.testCase.tearDown', function (): void {
             static::wipeRuntimeComponentRegistration();
 
             static::$browser && static::$browser->quit();

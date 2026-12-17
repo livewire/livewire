@@ -8,12 +8,12 @@ class Test extends TestCase
 {
     public function test()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, [Component::class, 'component-a' => NestedComponentA::class, 'component-b' => NestedComponentB::class])
                 /**
                  * receive event from global fire
                  */
-                ->waitForLivewire()->tap(function ($browser) { $browser->script('window.Livewire.dispatch("foo", { value: "bar" })'); })
+                ->waitForLivewire()->tap(function ($browser): void { $browser->script('window.Livewire.dispatch("foo", { value: "bar" })'); })
                 ->waitUsing(5, 75, function () use ($browser) {
                     return $browser->assertSeeIn('@lastEventForParent', 'bar')
                              ->assertSeeIn('@lastEventForChildA', 'bar')
@@ -33,7 +33,7 @@ class Test extends TestCase
                 /**
                  * receive event from component fire, and make sure global listener receives event too
                  */
-                ->tap(function ($b) { $b->script([
+                ->tap(function ($b): void { $b->script([
                     "window.lastFooEventValue = ''",
                     "window.Livewire.on('foo', ({ value }) => { lastFooEventValue = value })",
                 ]);})

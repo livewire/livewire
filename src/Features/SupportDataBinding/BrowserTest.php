@@ -143,7 +143,7 @@ class BrowserTest extends BrowserTestCase
             ->type('@input', 'Hello')
             ->pause(50)
             ->assertVisible('@dirty-indicator')
-            ->tap(function ($browser) {
+            ->tap(function ($browser): void {
                 $browser->script(<<<'JS'
                     window.fetch = () => Promise.reject(new Error('Simulated network failure'));
                 JS);

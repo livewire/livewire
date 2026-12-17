@@ -152,7 +152,7 @@ class Utils extends BaseUtils
 
         app('view')->share($name, $value);
 
-        return $revert = function () use ($name, $old) {
+        return $revert = function () use ($name, $old): void {
             if ($old === 'notfound') {
                 unset(invade(app('view'))->shared[$name]);
             } else {

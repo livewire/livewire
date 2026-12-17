@@ -32,7 +32,7 @@ class ExtendedCompilerEngine extends \Illuminate\View\Engines\CompilerEngine {
         try {
             $component = ExtendBlade::currentRendering();
 
-            \Closure::bind(function () use ($__path, $__data) {
+            \Closure::bind(function () use ($__path, $__data): void {
                 extract($__data, EXTR_SKIP);
                 include $__path;
             }, $component, $component)();

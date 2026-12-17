@@ -18,7 +18,7 @@ class SupportCompiledWireKeys extends ComponentHook
 
     public static function provide()
     {
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$loopStack = [];
             static::$currentLoop = [
                 'count' => null,

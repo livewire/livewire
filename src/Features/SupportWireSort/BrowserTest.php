@@ -33,7 +33,7 @@ class BrowserTest extends BrowserTestCase
                 HTML;
             }
         })
-        ->tap(function ($b) {
+        ->tap(function ($b): void {
             // Simulate a sort by triggering the SortableJS onSort callback.
             // SortableJS stores its instance on the element as a property starting with "Sortable".
             $b->script(<<<'JS'
@@ -88,7 +88,7 @@ class BrowserTest extends BrowserTestCase
                 HTML;
             }
         })
-        ->tap(function ($b) {
+        ->tap(function ($b): void {
             $b->script(<<<'JS'
                 let el = document.querySelector('[dusk="sortable"]')
                 let item = el.querySelector('[wire\\:sort\\:item="item-1"]')
@@ -273,7 +273,7 @@ class BrowserTest extends BrowserTestCase
                 HTML;
             }
         })
-        ->tap(function ($b) {
+        ->tap(function ($b): void {
             $b->script(<<<'JS'
                 let el = document.querySelector('[dusk="sortable"]')
                 let item = el.querySelector('[wire\\:sort\\:item="item-2"]')

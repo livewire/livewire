@@ -16,12 +16,12 @@ class SupportAutoInjectedAssets extends ComponentHook
 
     static function provide()
     {
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$hasRenderedAComponentThisRequest = false;
             static::$forceAssetInjection = false;
         });
 
-        app('events')->listen(RequestHandled::class, function ($handled) {
+        app('events')->listen(RequestHandled::class, function ($handled): void {
             // If this is a successful HTML response...
             if (! str($handled->response->headers->get('content-type'))->contains('text/html')) return;
             if (! method_exists($handled->response, 'status') || $handled->response->status() !== 200) return;

@@ -23,7 +23,7 @@ class SupportLegacyModels extends ComponentHook
             EloquentCollectionSynth::class,
         ]);
 
-        on('flush-state', function() {
+        on('flush-state', function(): void {
             static::flushRules();
         });
     }

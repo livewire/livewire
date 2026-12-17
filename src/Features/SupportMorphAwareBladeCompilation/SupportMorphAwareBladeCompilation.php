@@ -15,7 +15,7 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
 
     public static function provide()
     {
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$shouldInjectConditionalMarkers = config('livewire.inject_morph_markers', true);
             static::$shouldInjectLoopMarkers = config('livewire.smart_wire_keys', true);
         });

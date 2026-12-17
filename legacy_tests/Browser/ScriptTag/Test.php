@@ -11,7 +11,7 @@ class Test extends TestCase
     {
         $this->markTestSkipped(); // @todo: should we support this in V3?
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 ->assertScript('window.scriptTagWasCalled === undefined')
                 ->waitForLivewire()->click('@button')

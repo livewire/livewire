@@ -766,7 +766,7 @@ class UnitTest extends \Tests\TestCase
         // An empty collection dehydrates with `modelClass` as `null`. Convert
         // deprecations to exceptions so the test fails if hydrating passes
         // that `null` as an array offset (deprecated in PHP 8.5)...
-        set_error_handler(function ($severity, $message) {
+        set_error_handler(function ($severity, $message): void {
             throw new \ErrorException($message, 0, $severity);
         }, E_DEPRECATED | E_USER_DEPRECATED);
 

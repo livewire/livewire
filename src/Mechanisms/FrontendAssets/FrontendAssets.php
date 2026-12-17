@@ -34,7 +34,7 @@ class FrontendAssets extends Mechanism
         Blade::directive('livewireScriptConfig', [static::class, 'livewireScriptConfig']);
         Blade::directive('livewireStyles', [static::class, 'livewireStyles']);
 
-        app('livewire')->provide(function() {
+        app('livewire')->provide(function(): void {
             $this->publishes(
                 [
                     __DIR__.'/../../../dist' => public_path('vendor/livewire'),
@@ -43,7 +43,7 @@ class FrontendAssets extends Mechanism
             );
         });
 
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             $instance = app(static::class);
 
             $instance->hasRenderedScripts = false;

@@ -62,7 +62,7 @@ class SupportScriptsAndAssets extends ComponentHook
     {
         $compiler = app('blade.compiler');
 
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$alreadyRunAssetKeys = [];
             static::$countersByViewPath = [];
             static::$renderedAssets = [];

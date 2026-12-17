@@ -239,7 +239,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireRequest{$this->id} === undefined");
                         }, 'Livewire request was never triggered');
@@ -291,7 +291,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireRequest{$this->id}");
                         }, 'Livewire request was triggered');
@@ -337,7 +337,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireNavigate{$this->id} === undefined");
                         }, 'Livewire navigate was never triggered');
@@ -401,7 +401,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireNavigateRequestFinished{$this->id} === undefined");
                         }, 'Livewire navigate request was never completed');
@@ -453,7 +453,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireNavigateRequestStarted{$this->id}");
                         }, 'Livewire navigate request was completed');
@@ -505,7 +505,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireNavigatePrefetchRequest{$this->id} === undefined");
                         }, 'Livewire navigate prefetch request was never triggered');
@@ -560,7 +560,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         // Wait for the specified prefetch delay before checking
                         $browser->pause($this->prefetchDelay);
 

@@ -122,7 +122,7 @@ trait MakesAssertions
 
         $content = $this->html();
 
-        tap(strip_tags($content), function ($content) use ($values) {
+        tap(strip_tags($content), function ($content) use ($values): void {
             foreach ($values as $value) {
                 PHPUnit::assertStringContainsString((string) $value, $content);
             }
@@ -142,7 +142,7 @@ trait MakesAssertions
 
         $content = $this->html();
 
-        tap(strip_tags($content), function ($content) use ($values) {
+        tap(strip_tags($content), function ($content) use ($values): void {
             foreach ($values as $value) {
                 PHPUnit::assertStringNotContainsString((string) $value, $content);
             }

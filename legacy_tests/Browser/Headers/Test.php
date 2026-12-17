@@ -10,7 +10,7 @@ class Test extends TestCase
     {
         $this->markTestSkipped(); // @todo: Caleb needs to think more deeply about JS hooks for V3...
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 /**
                  * Basic action (click).

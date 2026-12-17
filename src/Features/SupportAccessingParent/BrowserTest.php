@@ -9,7 +9,7 @@ class BrowserTest extends TestCase
 {
     public function test_can_access_parent()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, [ParentCounter::class, 'child-counter' => ChildCounter::class])
                 ->assertSeeIn('@output', '1')
                 ->waitForLivewire()->click('@button')
@@ -21,7 +21,7 @@ class BrowserTest extends TestCase
 
     public function test_accessing_parent_on_root_component_returns_undefined()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, RootComponentWithParentAccess::class)
                 ->assertSeeIn('@output', 'undefined')
             ;

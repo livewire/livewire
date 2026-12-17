@@ -59,7 +59,7 @@ class SupportFormObjects extends ComponentHook
 
         $this->callFormHook($form, $beforeNestedMethod, [$newValue, $keyAfterLastDot]);
 
-        return function () use ($form, $path, $afterMethod, $afterNestedMethod, $keyAfterFirstDot, $keyAfterLastDot, $newValue) {
+        return function () use ($form, $path, $afterMethod, $afterNestedMethod, $keyAfterFirstDot, $keyAfterLastDot, $newValue): void {
             $this->callFormHook($form, 'updated', [$path, $newValue]);
 
             $this->callFormHook($form, $afterMethod, [$newValue, $keyAfterFirstDot]);

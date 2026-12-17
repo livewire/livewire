@@ -8,7 +8,7 @@ class Test extends TestCase
 {
     public function test_dollar_wire_dispatch_works()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, ['parent' => DispatchComponent::class, 'child' => DispatchNestedComponent::class])
                 ->assertDontSee('dispatch worked')
                 ->waitForLivewire()

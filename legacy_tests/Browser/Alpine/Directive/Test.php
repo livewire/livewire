@@ -9,7 +9,7 @@ class Test extends TestCase
 {
     public function test_bind_x_data_after_livewire_commit()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, DirectiveComponent::class)
                 ->waitForLivewire()
                 ->click('@button')

@@ -12,7 +12,7 @@ class Test extends TestCase
     {
         $this->onlyRunOnChrome();
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, DownloadComponent::class)
                 ->waitForLivewire()->click('@download')
                 ->waitUsing(5, 75, function () {
@@ -66,11 +66,11 @@ class Test extends TestCase
     {
         $this->onlyRunOnChrome();
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
 
             // Download with content-type header.
             $this->visitLivewireComponent($browser, DownloadComponent::class)
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $b->script([
                         "window.Livewire.hook('commit', ({ component, succeed }) => {
                             succeed(({ effects }) => {
@@ -80,7 +80,7 @@ class Test extends TestCase
                     ]);
                 })
                 ->waitForLivewire()->click('@download-with-content-type-header')
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $this->assertEquals('text/html', $b->value('@content-type'));
                 })
                 ->waitUsing(5, 75, function () {
@@ -122,7 +122,7 @@ class Test extends TestCase
              * It mimics this test: dusk="download-an-untitled-file-with-content-type-header"
              */
             $this->visitLivewireComponent($browser, DownloadComponent::class)
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $b->script([
                         "window.Livewire.hook('commit', ({ component, succeed }) => {
                             succeed(({ effects }) => {
@@ -132,7 +132,7 @@ class Test extends TestCase
                     ]);
                 })
                 ->waitForLivewire()->click('@download-an-untitled-file-with-invalid-content-type-header')
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $this->assertEquals('foo', $b->value('@content-type'));
                 })
                 ->waitUsing(5, 75, function () {
@@ -148,7 +148,7 @@ class Test extends TestCase
 
             // Download an untitled file with content-type header.
             $this->visitLivewireComponent($browser, DownloadComponent::class)
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $b->script([
                         "window.Livewire.hook('commit', ({ component, succeed }) => {
                             succeed(({ effects }) => {
@@ -158,7 +158,7 @@ class Test extends TestCase
                     ]);
                 })
                 ->waitForLivewire()->click('@download-an-untitled-file-with-content-type-header')
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $this->assertEquals('text/html', $b->value('@content-type'));
                 })
                 ->waitUsing(5, 75, function () {
@@ -175,7 +175,7 @@ class Test extends TestCase
              */
 
             $this->visitLivewireComponent($browser, DownloadComponent::class)
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $b->script([
                         "window.Livewire.hook('commit', ({ component, succeed }) => {
                             succeed(({ effects }) => {
@@ -185,7 +185,7 @@ class Test extends TestCase
                     ]);
                 })
                 ->waitForLivewire()->click('@download-from-response-with-content-type-header')
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $this->assertEquals('text/csv', $b->value('@content-type'));
                 })
                 ->waitUsing(5, 75, function () {
@@ -203,7 +203,7 @@ class Test extends TestCase
     {
         $this->onlyRunOnChrome();
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, DownloadComponent::class)
                 ->waitForLivewire()->click('@dispatch-download')
                 ->waitUsing(5, 75, function () {

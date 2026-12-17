@@ -38,7 +38,7 @@ class EchoBrowserTest extends BrowserTestCase
             }
         })
         ->assertSeeIn('@count', '0')
-        ->waitForLivewire(function ($b) {
+        ->waitForLivewire(function ($b): void {
             $b->script("window.Echo.fakeTrigger({ channel: 'orders', event: 'OrderShipped' })");
         })
         ->assertSeeIn('@count', '1');
@@ -70,7 +70,7 @@ class EchoBrowserTest extends BrowserTestCase
             }
         })
         ->assertSeeIn('@orderId', '0')
-        ->waitForLivewire(function ($b) {
+        ->waitForLivewire(function ($b): void {
             $b->script("window.Echo.fakeTrigger({ channel: 'orders', event: 'OrderShipped', payload: { order_id : 1234 }})");
         })
         ->assertSeeIn('@orderId', '1234');
@@ -112,7 +112,7 @@ class EchoBrowserTest extends BrowserTestCase
         })
         ->assertScript('return window.fakeEchoListeners.length', 1)
         ->assertScript('return window.fakeEchoLeftChannels.length', 0)
-        ->waitForNavigate(function ($b) {
+        ->waitForNavigate(function ($b): void {
             $b->click('@link');
         })
         ->waitFor('@second-page')
@@ -160,7 +160,7 @@ class EchoBrowserTest extends BrowserTestCase
             }
         })
         ->assertScript('return window.fakeEchoListeners.length', 1)
-        ->waitForNavigate(function ($b) {
+        ->waitForNavigate(function ($b): void {
             $b->click('@link');
         })
         ->waitFor('@second-page')

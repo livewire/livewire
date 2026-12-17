@@ -256,7 +256,7 @@ class UnitTest extends \Tests\TestCase
             }
         })
             ->call('save')
-            ->tap(function ($component) {
+            ->tap(function ($component): void {
                 $this->assertCount(1, $component->errors()->get('form.title'));
                 $this->assertCount(1, $component->errors()->get('form.content'));
             })
@@ -306,14 +306,14 @@ class UnitTest extends \Tests\TestCase
         ->set('form.number', '')
         // Check the message bag directly because rule assertions do not prove
         // messages were replaced for the same error key.
-        ->tap(function ($component) {
+        ->tap(function ($component): void {
             $this->assertEquals(
                 ['The number field is required.'],
                 $component->errors()->get('form.number')
             );
         })
         ->set('form.number', 'a')
-        ->tap(function ($component) {
+        ->tap(function ($component): void {
             $this->assertEquals(
                 ['The number field must be an integer.'],
                 $component->errors()->get('form.number')
@@ -1406,8 +1406,8 @@ class PostFormValidateWithInterceptStub extends Form
 
     public function boot()
     {
-        $this->withValidator(function ($validator) {
-            $validator->after(function ($validator) {
+        $this->withValidator(function ($validator): void {
+            $validator->after(function ($validator): void {
                 if (str($this->title)->startsWith('"')) {
                     $validator->errors()->add('title', 'Titles cannot start with quotations');
                 }

@@ -41,7 +41,7 @@ function invade($obj)
 
         public function __set($name, $value)
         {
-            $setProperty = function () use ($name, &$value) {
+            $setProperty = function () use ($name, &$value): void {
                 $this->{$name} = $value;
             };
 
@@ -81,7 +81,7 @@ function revert(&$variable)
 {
     $cache = $variable;
 
-    return function () use (&$variable, $cache) {
+    return function () use (&$variable, $cache): void {
         $variable = $cache;
     };
 }

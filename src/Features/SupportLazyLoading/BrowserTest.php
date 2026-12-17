@@ -158,12 +158,12 @@ class BrowserTest extends BrowserTestCase
 
     public function test_can_lazy_load_component_using_route()
     {
-        $this->beforeServingApplication(function() {
+        $this->beforeServingApplication(function(): void {
             Livewire::component('page', Page::class);
             Route::get('/', Page::class)->lazy()->middleware('web');
         });
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -178,12 +178,12 @@ class BrowserTest extends BrowserTestCase
 
     public function test_can_defer_lazy_load_component_using_route()
     {
-        $this->beforeServingApplication(function() {
+        $this->beforeServingApplication(function(): void {
             Livewire::component('page', Page::class);
             Route::get('/', Page::class)->defer()->middleware('web');
         });
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -198,12 +198,12 @@ class BrowserTest extends BrowserTestCase
 
     public function test_can_lazy_load_component_without_mount_using_route()
     {
-        $this->beforeServingApplication(function() {
+        $this->beforeServingApplication(function(): void {
             Livewire::component('page-without-mount', PageWithoutMount::class);
             Route::get('/', PageWithoutMount::class)->lazy()->middleware('web');
         });
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))
@@ -218,12 +218,12 @@ class BrowserTest extends BrowserTestCase
 
     public function test_can_defer_lazy_load_component_without_mount_using_route()
     {
-        $this->beforeServingApplication(function() {
+        $this->beforeServingApplication(function(): void {
             Livewire::component('page-without-mount', PageWithoutMount::class);
             Route::get('/', PageWithoutMount::class)->defer()->middleware('web');
         });
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/')
                 ->tap(fn ($b) => $b->script('window._lw_dusk_test = true'))

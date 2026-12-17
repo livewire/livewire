@@ -9,7 +9,7 @@ class Test extends TestCase
 {
     public function test()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 /**
                  * Has initial value.
@@ -32,9 +32,9 @@ class Test extends TestCase
                 /**
                  * Value will change if marked as dirty AND input is focused.
                  */
-                ->waitForLivewire(function ($b) {
+                ->waitForLivewire(function ($b): void {
                     $b->click('@foo')
-                    ->tap(function ($b) { $b->script('window.Livewire.first().updateFooTo("changed-again")'); });
+                    ->tap(function ($b): void { $b->script('window.Livewire.first().updateFooTo("changed-again")'); });
                 })
                 ->assertInputValue('@foo', 'changed-again')
 
@@ -82,7 +82,7 @@ class Test extends TestCase
 
     public function test_it_provides_a_nice_warning_in_console_for_an_empty_wire_model()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, EmptyWireModelComponent::class)
                 ->assertConsoleLogHasWarning('Livewire: [wire:model] is missing a value.')
                 ;

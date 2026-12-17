@@ -11,7 +11,7 @@ trait HandlesPageComponents
         // simple invokable controllers. Ex: Route::get('...', SomeLivewireComponent::class);
         $html = null;
 
-        $layoutConfig = SupportPageComponents::interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration(function () use (&$html) {
+        $layoutConfig = SupportPageComponents::interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration(function () use (&$html): void {
             $params = SupportPageComponents::gatherMountMethodParamsFromRouteParameters($this);
 
             $name = $this->getName() !== null ? $this->getName() : $this::class;

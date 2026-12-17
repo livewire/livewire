@@ -20,7 +20,7 @@ class ModelAttributesCanBeBoundDirectlyUnitTest extends \Tests\TestCase
     {
         parent::setUp();
 
-        Schema::create('model_for_attribute_bindings', function ($table) {
+        Schema::create('model_for_attribute_bindings', function ($table): void {
             $table->bigIncrements('id');
             $table->string('title');
             $table->timestamps();

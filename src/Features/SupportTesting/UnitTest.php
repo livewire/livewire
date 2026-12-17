@@ -282,7 +282,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
 
     function test_livewire_route_works_with_user_route_with_the_same_signature()
     {
-        Route::get('/{param1}/{param2}', function() {
+        Route::get('/{param1}/{param2}', function(): void {
             throw new \Exception('I shouldn\'t get executed!');
         });
 

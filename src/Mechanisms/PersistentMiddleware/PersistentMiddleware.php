@@ -37,7 +37,7 @@ class PersistentMiddleware extends Mechanism
 
     function boot()
     {
-        on('dehydrate', function ($component, $context) {
+        on('dehydrate', function ($component, $context): void {
             [$path, $method] = $this->extractPathAndMethodFromRequest();
             $isLivewireRoute = app(HandleRequests::class)->isLivewireRoute();
 
@@ -52,7 +52,7 @@ class PersistentMiddleware extends Mechanism
             }
         });
 
-        on('snapshot-verified', function ($snapshot) {
+        on('snapshot-verified', function ($snapshot): void {
             // Only apply middleware to requests hitting the Livewire update endpoint, and not any fake requests such as a test.
             if (! app(HandleRequests::class)->isLivewireRoute()) return;
 
@@ -67,7 +67,7 @@ class PersistentMiddleware extends Mechanism
             $this->applyPersistentMiddleware();
         });
 
-        on('flush-state', function() {
+        on('flush-state', function(): void {
             // Only flush these at the end of a full request, so that child components have access to this data.
             $this->path = null;
             $this->method = null;

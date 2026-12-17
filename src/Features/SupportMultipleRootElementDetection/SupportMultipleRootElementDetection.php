@@ -12,7 +12,7 @@ class SupportMultipleRootElementDetection extends ComponentHook
         on('mount', function ($component) {
             if (! config('app.debug')) return;
 
-            return function ($html) use ($component) {
+            return function ($html) use ($component): void {
                 (new static)->warnAgainstMoreThanOneRootElement($component, $html);
             };
         });
