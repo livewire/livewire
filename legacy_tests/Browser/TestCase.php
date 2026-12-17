@@ -215,7 +215,7 @@ class TestCase extends BaseTestCase
 
     protected function resolveApplicationHttpKernel($app)
     {
-        $app->singleton('Illuminate\Contracts\Http\Kernel', 'LegacyTests\HttpKernel');
+        $app->singleton('Illuminate\Contracts\Http\Kernel', \LegacyTests\HttpKernel::class);
     }
 
     protected function livewireClassesPath($path = '')

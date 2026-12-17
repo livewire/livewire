@@ -108,7 +108,7 @@ class SecurityPolicyUnitTest extends \Tests\TestCase
         $denied = SecurityPolicy::getDeniedClasses();
 
         $this->assertIsArray($denied);
-        $this->assertContains('Illuminate\Console\Command', $denied);
+        $this->assertContains(Command::class, $denied);
         $this->assertContains('Symfony\Component\Process\Process', $denied);
         $this->assertContains('Illuminate\Broadcasting\BroadcastEvent', $denied);
         $this->assertContains('Illuminate\Queue\Jobs\Job', $denied);
