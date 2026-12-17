@@ -36,10 +36,8 @@ class SupportAutoInjectedAssets extends ComponentHook
             $assets = array_values(SupportScriptsAndAssets::getAssets());
 
             // If there are additional head assets, inject those...
-            if (count($assets) > 0) {
-                foreach ($assets as $asset) {
-                    $assetsHead .= $asset."\n";
-                }
+            foreach ($assets as $asset) {
+                $assetsHead .= $asset."\n";
             }
 
             // If we're injecting Livewire assets...
@@ -70,8 +68,8 @@ class SupportAutoInjectedAssets extends ComponentHook
 
     protected static function getLivewireAssets()
     {
-        $livewireStyles = FrontendAssets::styles();
-        $livewireScripts = FrontendAssets::scripts();
+        FrontendAssets::styles();
+        FrontendAssets::scripts();
     }
 
     public function dehydrate()

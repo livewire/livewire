@@ -94,7 +94,7 @@ class BaseSession extends LivewireAttribute
     protected function key()
     {
         if (! $this->key) {
-            return (string) 'lw' . crc32($this->component->getName() . $this->getName());
+            return 'lw' . crc32($this->component->getName() . $this->getName());
         }
 
         return self::replaceDynamicPlaceholders($this->key, $this->component);

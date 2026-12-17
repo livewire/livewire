@@ -37,9 +37,7 @@ class SupportCompiledWireKeys extends ComponentHook
     public static function registerPrecompilers()
     {
         Blade::precompiler(function ($contents) {
-            $contents = static::compile($contents);
-
-            return $contents;
+            return static::compile($contents);
         });
     }
 

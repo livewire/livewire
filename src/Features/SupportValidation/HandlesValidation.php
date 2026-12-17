@@ -340,8 +340,6 @@ trait HandlesValidation
             return $form->validateOnly($stripPrefix, $rules, $messages, $attributes, $dataOverrides);
         }
 
-        $isUsingGlobalRules = is_null($rules);
-
         [$rules, $messages, $attributes] = $this->providedOrGlobalRulesMessagesAndAttributes($rules, $messages, $attributes);
 
         // Loop through rules and swap any wildcard '*' with keys from field, then filter down to only

@@ -123,7 +123,7 @@ class ComponentWithValidatedEnum extends TestComponent
 
     public function save()
     {
-        $validatedData = $this->validate();
+        $this->validate();
         // Check that the validated enum is still an Enum value
         if (!($this->enum instanceof ValidatedEnum)) {
             throw new \Exception('The type of Enum has been changed.');

@@ -190,9 +190,9 @@ class BrowserTest extends BrowserTestCase
     function test_can_update_bound_value_from_lifecyle_hook()
     {
         Livewire::visit(new class extends Component {
-            public $foo = null;
+            public $foo;
 
-            public $bar = null;
+            public $bar;
 
             public function updatedFoo(): void
             {

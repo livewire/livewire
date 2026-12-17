@@ -720,7 +720,7 @@ class UnitTest extends \Tests\TestCase
             request()->validate(['bar' => 'required']);
         });
 
-        $post = $this
+        $this
             ->from('/full-page-component')
             ->followingRedirects()
             ->post(url('/non-livewire-form'))

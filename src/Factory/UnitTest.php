@@ -166,7 +166,7 @@ class UnitTest extends \Tests\TestCase
 
         $finder->addLocation(classNamespace: 'Livewire\Factory\Fixtures');
 
-        $component = $factory->create('simple-component');
+        $factory->create('simple-component');
 
         $this->assertEquals(SimpleComponent::class, $factory->resolveComponentClass('simple-component'));
         // $this->assertEquals(SimpleComponent::class, $factory->resolveComponentClass(SimpleComponent::class));

@@ -14,9 +14,8 @@ class LivewireTagPrecompiler extends ComponentTagCompiler
         $value = $this->compileSlotClosingTags($value);
         $value = $this->compileOpeningTags($value);
         $value = $this->compileClosingTags($value);
-        $value = $this->compileSelfClosingTags($value);
 
-        return $value;
+        return $this->compileSelfClosingTags($value);
     }
 
     public function compileSlotTags($value)
@@ -88,8 +87,6 @@ class LivewireTagPrecompiler extends ComponentTagCompiler
                 // Add single quotes to the component name to compile it as string in quotes
                 $component = "'{$component}'";
             }
-
-            $keyInnerContent = null;
 
             if (isset($attributes['key']) || isset($attributes['wire:key'])) {
                 $keyInnerContent = $attributes['key'] ?? $attributes['wire:key'];

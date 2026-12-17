@@ -46,7 +46,7 @@ class ExtendBlade extends Mechanism
 
             $this->renderCounter++;
 
-            return function ($html) use ($view, $undo, $target) {
+            return function ($html) use ($undo) {
                 $this->endLivewireRendering();
 
                 $this->renderCounter--;

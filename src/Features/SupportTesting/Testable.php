@@ -303,7 +303,7 @@ class Testable
         // This is where either the pre-signed S3 url or the regular Livewire signed
         // upload url would do its thing and return a hashed version of the uploaded
         // file in a tmp directory.
-        $storage = \Livewire\Features\SupportFileUploads\FileUploadConfiguration::storage();
+        \Livewire\Features\SupportFileUploads\FileUploadConfiguration::storage();
         try {
             $fileHashes = (new \Livewire\Features\SupportFileUploads\FileUploadController)->validateAndStore($files, \Livewire\Features\SupportFileUploads\FileUploadConfiguration::disk());
         } catch (\Illuminate\Validation\ValidationException $e) {

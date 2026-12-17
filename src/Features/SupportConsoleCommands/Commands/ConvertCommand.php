@@ -177,7 +177,6 @@ class ConvertCommand extends Command
         $classPath = $mfcPath . '/' . $componentName . '.php';
         $viewPath = $mfcPath . '/' . $componentName . '.blade.php';
         $testPath = $mfcPath . '/' . $componentName . '.test.php';
-        $jsPath = $mfcPath . '/' . $componentName . '.js';
 
         if (! $this->files->exists($classPath)) {
             $this->components->error('Multi-file component class file not found.');
@@ -223,9 +222,7 @@ class ConvertCommand extends Command
             ->map(fn ($segment) => Str::kebab($segment))
             ->implode('.');
 
-        $stub = str_replace('[component-name]', $componentName, $stub);
-
-        return $stub;
+        return str_replace('[component-name]', $componentName, $stub);
     }
 
     protected function getStubPath(string $stub): string

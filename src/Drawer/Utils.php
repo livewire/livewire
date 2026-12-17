@@ -182,9 +182,7 @@ class Utils extends BaseUtils
             }
         };
 
-        $view = app('view')->make($component->resolveView(), $data);
-
-        return $view;
+        return app('view')->make($component->resolveView(), $data);
     }
 
     static function applyMiddleware(\Illuminate\Http\Request $request, $middleware = [])

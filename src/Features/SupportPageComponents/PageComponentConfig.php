@@ -8,7 +8,7 @@ use Livewire\Mechanisms\HandleComponents\ViewContext;
 class PageComponentConfig
 {
     public $slots = [];
-    public $viewContext = null;
+    public $viewContext;
     public $response;
 
     function __construct(
