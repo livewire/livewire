@@ -18,11 +18,10 @@ use Illuminate\Contracts\Routing\UrlRoutable;
  */
 class ImplicitRouteBinding
 {
-    protected $container;
-
-    public function __construct($container)
+    public function __construct(
+        protected $container,
+    )
     {
-        $this->container = $container;
     }
 
     public function resolveAllParameters(Route $route, Component $component)

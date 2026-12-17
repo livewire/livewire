@@ -1856,11 +1856,10 @@ class CustomWireableValidationCollection extends Collection implements Wireable
 
 class CustomWireableValidationDTO implements Wireable
 {
-    public $amount;
-
-    public function __construct($amount)
+    public function __construct(
+        public $amount,
+    )
     {
-        $this->amount = $amount;
     }
 
     public function toLivewire()

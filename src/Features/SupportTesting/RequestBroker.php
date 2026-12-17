@@ -14,11 +14,10 @@ class RequestBroker
 {
     use MakesHttpRequests, InteractsWithExceptionHandling;
 
-    protected $app;
-
-    public function __construct($app)
+    public function __construct(
+        protected $app,
+    )
     {
-        $this->app = $app;
     }
 
     public function temporarilyDisableExceptionHandlingAndMiddleware($callback)
