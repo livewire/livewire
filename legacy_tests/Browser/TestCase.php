@@ -73,9 +73,7 @@ class TestCase extends BaseTestCase
 
         // $thing = get_class($this);
 
-        $isUsingAlpineV3 = static::$useAlpineV3;
-
-        $this->tweakApplication(function () use ($isUsingAlpineV3) {
+        $this->tweakApplication(function () {
             $tmp = __DIR__ . '/_runtime_components.json';
             if (file_exists($tmp)) {
                 // We can't just "require" this file because of race conditions...
