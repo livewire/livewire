@@ -92,10 +92,10 @@ class UnitTest extends \Tests\TestCase
             ->call('dispatchFoo')
             ->assertDispatched('bar', id: 3)
             ->assertDispatched('foo', id: 2)
-            ->assertNotDispatched('foo', fn ($event, $params) => $params['id'] === 3)
-            ->assertNotDispatched('missing', fn () => true)
-            ->assertDispatched('foo', fn ($event, $params) => $event === 'foo' && $params['id'] === 1)
-            ->assertDispatched('foo', fn ($event, $params) => $event === 'foo' && $params['id'] === 2);
+            ->assertNotDispatched('foo', fn ($event, $params): bool => $params['id'] === 3)
+            ->assertNotDispatched('missing', fn (): bool => true)
+            ->assertDispatched('foo', fn ($event, $params): bool => $event === 'foo' && $params['id'] === 1)
+            ->assertDispatched('foo', fn ($event, $params): bool => $event === 'foo' && $params['id'] === 2);
     }
 
     public function test_not_dispatched_callback_fails_when_a_later_event_matches()
@@ -111,7 +111,7 @@ class UnitTest extends \Tests\TestCase
         $this->expectException(\PHPUnit\Framework\ExpectationFailedException::class);
         $this->expectExceptionMessage('Failed asserting that an event [foo] was not fired.');
 
-        $component->assertNotDispatched('foo', fn ($event, $params) => $params['id'] === 2);
+        $component->assertNotDispatched('foo', fn ($event, $params): bool => $params['id'] === 2);
     }
 
     public function test_it_can_register_multiple_listeners_via_attribute(): void

@@ -365,7 +365,7 @@ class UnitTest extends TestCase
         });
 
         $beforeActionCount = count(
-            array_filter($beforeActionRoute->middleware(), fn ($m) => $m === RequireLivewireHeaders::class)
+            array_filter($beforeActionRoute->middleware(), fn ($m): bool => $m === RequireLivewireHeaders::class)
         );
 
         $this->assertEquals(1, $beforeActionCount);
@@ -386,7 +386,7 @@ class UnitTest extends TestCase
         });
 
         $afterActionCount = count(
-            array_filter($afterActionRoute->middleware(), fn ($m) => $m === RequireLivewireHeaders::class)
+            array_filter($afterActionRoute->middleware(), fn ($m): bool => $m === RequireLivewireHeaders::class)
         );
 
         $this->assertEquals(1, $afterActionCount);

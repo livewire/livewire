@@ -617,7 +617,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         Livewire::test(ComponentWithMethodThatReturnsData::class)
             ->call('foo')
             ->assertReturned('bar')
-            ->assertReturned(fn ($data) => $data === 'bar');
+            ->assertReturned(fn ($data): bool => $data === 'bar');
     }
 
     function test_type_errors_thrown_from_component_actions_are_rethrown()

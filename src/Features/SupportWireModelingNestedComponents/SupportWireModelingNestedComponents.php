@@ -13,7 +13,7 @@ class SupportWireModelingNestedComponents extends ComponentHook
 
     public static function provide()
     {
-        on('flush-state', fn() => static::$outersByComponentId = []);
+        on('flush-state', fn(): array => static::$outersByComponentId = []);
 
         // On a subsequent request, a parent encounters a child component
         // with wire:model on it, and that child has already been mounted

@@ -48,7 +48,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
 
     public function test_get_route_from_request_sets_container_on_matched_route()
     {
-        Route::get('/test-container-path', fn() => 'test');
+        Route::get('/test-container-path', fn(): string => 'test');
 
         $request = Request::create('/test-container-path', 'GET');
 
@@ -157,9 +157,9 @@ class UnitTest extends \LegacyTests\Unit\TestCase
 
     public function test_persistent_middleware_runs_again_when_a_route_reappears_non_consecutively_in_a_bundle()
     {
-        Route::get('/persistent-middleware-a', fn () => 'a')
+        Route::get('/persistent-middleware-a', fn (): string => 'a')
             ->middleware(RecordPersistentMiddlewareRoute::class);
-        Route::get('/persistent-middleware-b', fn () => 'b')
+        Route::get('/persistent-middleware-b', fn (): string => 'b')
             ->middleware(RecordPersistentMiddlewareRoute::class);
 
         Livewire::addPersistentMiddleware(RecordPersistentMiddlewareRoute::class);
@@ -185,7 +185,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
                     'persistent-middleware-a',
                     'persistent-middleware-b',
                     'persistent-middleware-a',
-                ])->map(fn ($path) => [
+                ])->map(fn ($path): array => [
                     'calls' => [],
                     'updates' => [],
                     'snapshot' => $snapshotFor($path),
@@ -203,7 +203,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
 
     public function test_persistent_middleware_response_is_returned_on_subsequent_requests()
     {
-        Route::get('/with-response-middleware', fn () => 'page')
+        Route::get('/with-response-middleware', fn (): string => 'page')
             ->middleware(ReturnsResponseMiddleware::class);
 
         Livewire::addPersistentMiddleware(ReturnsResponseMiddleware::class);
@@ -248,7 +248,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
     {
         $snapshot = $this->renderProtectedComponent('app.example.test');
 
-        Route::domain('example.test')->get('/protected', static fn () => 'Unprotected route');
+        Route::domain('example.test')->get('/protected', static fn (): string => 'Unprotected route');
 
         ProtectedActionMiddleware::$allowed = false;
 
@@ -269,7 +269,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $snapshot = $this->renderProtectedComponent('app.example.test');
 
         $this->removeProtectedRoute();
-        Route::fallback(static fn () => 'Fallback route')->domain('app.example.test');
+        Route::fallback(static fn (): string => 'Fallback route')->domain('app.example.test');
 
         $this->updateComponent('app.example.test', $snapshot)->assertNotFound();
         $this->assertSame(0, ProtectedActionComponent::$calls);
@@ -280,7 +280,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $snapshot = $this->renderProtectedComponent('app.example.test');
 
         $this->removeProtectedRoute();
-        Route::domain('app.example.test')->post('/protected', static fn () => 'Different method');
+        Route::domain('app.example.test')->post('/protected', static fn (): string => 'Different method');
 
         $this->updateComponent('app.example.test', $snapshot)->assertNotFound();
         $this->assertSame(0, ProtectedActionComponent::$calls);
@@ -372,7 +372,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         $snapshot = Utils::extractAttributeDataFromHtml(Livewire::mount('protected-action'), 'wire:snapshot');
 
         Livewire::addPersistentMiddleware(ProtectedActionMiddleware::class);
-        Route::get('/'.ltrim($snapshot['memo']['path'], '/'), fn () => 'page')->middleware(ProtectedActionMiddleware::class);
+        Route::get('/'.ltrim($snapshot['memo']['path'], '/'), fn (): string => 'page')->middleware(ProtectedActionMiddleware::class);
         ProtectedActionMiddleware::$allowed = false;
 
         $this->updateComponent('localhost', $snapshot)->assertNotFound();
@@ -436,7 +436,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
     private function updateOn(string $uri, array $snapshots)
     {
         return $this->withHeaders(['X-Livewire' => 'true'])->postJson($uri, [
-            'components' => array_map(fn ($snapshot) => [
+            'components' => array_map(fn ($snapshot): array => [
                 'snapshot' => json_encode($snapshot, JSON_THROW_ON_ERROR),
                 'updates' => [],
                 'calls' => [['method' => '$refresh', 'params' => []]],
@@ -557,7 +557,7 @@ class UseRecordDatabase
         DB::purge('records');
 
         if ($fresh) {
-            Schema::connection('records')->create('persistent_records', fn ($table) => $table->id() && $table->string('name'));
+            Schema::connection('records')->create('persistent_records', fn ($table): bool => $table->id() && $table->string('name'));
             DB::connection('records')->table('persistent_records')->insert(['id' => 1, 'name' => "record {$database}"]);
         }
     }

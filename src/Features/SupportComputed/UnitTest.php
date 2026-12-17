@@ -250,7 +250,7 @@ class UnitTest extends TestCase
         $logger = \Mockery::mock(\Psr\Log\LoggerInterface::class);
         $logger->shouldReceive('warning')
             ->once()
-            ->withArgs(fn ($message) => str_contains($message, '::foo]')
+            ->withArgs(fn ($message): bool => str_contains($message, '::foo]')
                 && str_contains($message, '[stdClass]')
                 && str_contains($message, 'was not served from cache'));
         app()->instance('log', $logger);

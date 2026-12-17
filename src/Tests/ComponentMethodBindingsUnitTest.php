@@ -354,7 +354,7 @@ class ComponentWithOptionalEnumMountInjections extends Component
 
     public function mount(UrlGenerator $generator, ?EnumToBeBound $enum = null, $param = 'param-default')
     {
-        $this->name = collect([$generator->to('/some-url'), $enum?->value, $param])->filter(fn($value) => !is_null($value))->join(':');
+        $this->name = collect([$generator->to('/some-url'), $enum?->value, $param])->filter(fn($value): bool => !is_null($value))->join(':');
     }
 
     public function render()

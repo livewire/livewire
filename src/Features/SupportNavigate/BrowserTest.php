@@ -101,8 +101,8 @@ class BrowserTest extends \Tests\BrowserTestCase
             Route::get('/parent', ParentComponent::class)->middleware('web');
             Route::get('/page-with-link-to-page-without-livewire', PageWithLinkAway::class);
 
-            Route::get('/nonce', fn () => self::renderNoncePage('First Nonce Page', 'ABCD1234'));
-            Route::get('/nonce2', fn () => self::renderNoncePage('Second Nonce Page', 'EFGH5678'));
+            Route::get('/nonce', fn (): string => self::renderNoncePage('First Nonce Page', 'ABCD1234'));
+            Route::get('/nonce2', fn (): string => self::renderNoncePage('Second Nonce Page', 'EFGH5678'));
             Route::get('/page-without-livewire-component', fn () => Blade::render(<<<'HTML'
                 <html>
                     <head>
@@ -124,7 +124,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
             Route::get('/first-noscript', FirstNoscriptPage::class)->middleware('web');
             Route::get('/second-noscript', SecondNoscriptPage::class)->middleware('web');
-            Route::get('/no-javascript', fn () => '<div dusk="no-javascript-side">No javascript side triggered.</div>')
+            Route::get('/no-javascript', fn (): string => '<div dusk="no-javascript-side">No javascript side triggered.</div>')
                 ->middleware('web')->name('no-javascript');
             Route::get('/page-with-link-to-an-error-page', PageWithLinkToAnErrorPage::class)->middleware('web');
             Route::get('/plain-text', fn () => response('<b dusk="bold">Plain</b>')->header('Content-Type', 'text/plain'))->middleware('web');

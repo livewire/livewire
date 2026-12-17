@@ -37,9 +37,9 @@ class SupportAttributes extends ComponentHook
     function update($propertyName, $fullPath, $newValue)
     {
         $callbacks = $this->getLivewireAttributes()
-            ->filter(fn ($attr) => $attr->getLevel() === AttributeLevel::PROPERTY)
+            ->filter(fn ($attr): bool => $attr->getLevel() === AttributeLevel::PROPERTY)
             // Call "update" on the root property attribute even if it's a deep update...
-            ->filter(fn ($attr) => str($fullPath)->startsWith($attr->getName() . '.') || $fullPath === $attr->getName())
+            ->filter(fn ($attr): bool => str($fullPath)->startsWith($attr->getName() . '.') || $fullPath === $attr->getName())
             ->map(function ($attribute) use ($fullPath, $newValue) {
                 if (method_exists($attribute, 'update')) {
                     return $attribute->update($fullPath, $newValue);
@@ -56,8 +56,8 @@ class SupportAttributes extends ComponentHook
     function call($method, $params, $returnEarly)
     {
         $callbacks = $this->getLivewireAttributes()
-            ->filter(fn ($attr) => $attr->getLevel() === AttributeLevel::METHOD)
-            ->filter(fn ($attr) => $attr->getName() === $method)
+            ->filter(fn ($attr): bool => $attr->getLevel() === AttributeLevel::METHOD)
+            ->filter(fn ($attr): bool => $attr->getName() === $method)
             ->map(function ($attribute) use ($params, $returnEarly) {
                 if (method_exists($attribute, 'call')) {
                     return $attribute->call($params, $returnEarly);
