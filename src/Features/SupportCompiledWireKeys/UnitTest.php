@@ -51,7 +51,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(2, count($childKeys));
+        $this->assertSame(2, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B',
@@ -68,7 +68,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(2, count($childKeys));
+        $this->assertSame(2, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B',
@@ -91,7 +91,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(3, count($childKeys));
+        $this->assertSame(3, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-A',
@@ -120,7 +120,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(3, count($childKeys));
+        $this->assertSame(3, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B',
@@ -149,7 +149,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(3, count($childKeys));
+        $this->assertSame(3, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B',
@@ -172,7 +172,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(4, count($childKeys));
+        $this->assertSame(4, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B-0-B',
@@ -197,7 +197,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(9, count($childKeys));
+        $this->assertSame(9, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-A-0-A',
@@ -232,7 +232,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(9, count($childKeys));
+        $this->assertSame(9, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B-0-B',
@@ -268,7 +268,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(9, count($childKeys));
+        $this->assertSame(9, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B-0-B',
@@ -297,7 +297,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(4, count($childKeys));
+        $this->assertSame(4, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B',
@@ -322,7 +322,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(6, count($childKeys));
+        $this->assertSame(6, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-A',
@@ -354,7 +354,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(6, count($childKeys));
+        $this->assertSame(6, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B',
@@ -386,7 +386,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(6, count($childKeys));
+        $this->assertSame(6, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B',
@@ -412,7 +412,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(16, count($childKeys));
+        $this->assertSame(16, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B-0-B',
@@ -449,7 +449,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(36, count($childKeys));
+        $this->assertSame(36, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-A-0-A',
@@ -511,7 +511,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(36, count($childKeys));
+        $this->assertSame(36, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B-0-B',
@@ -573,7 +573,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(36, count($childKeys));
+        $this->assertSame(36, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B-0-B',
@@ -629,7 +629,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(2, count($childKeys));
+        $this->assertSame(2, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-0-0-B',
@@ -647,7 +647,7 @@ class UnitTest extends \Tests\TestCase
 
         $childKeys = array_keys(invade($component)->lastState->getSnapshot()['memo']['children']);
 
-        $this->assertEquals(1, count($childKeys));
+        $this->assertSame(1, count($childKeys));
 
         $this->assertKeysMatchPattern([
             'lw-XXXXXXXX-1', // There should be no loop suffixes here, because the empty block is shown...
@@ -985,7 +985,7 @@ class UnitTest extends \Tests\TestCase
 
         SupportCompiledWireKeys::closeLoop();
 
-        $this->assertEquals(4, count(array_unique($keys)));
+        $this->assertSame(4, count(array_unique($keys)));
     }
 
     public function test_continue_in_loop_does_not_corrupt_key_generation()
@@ -1042,7 +1042,7 @@ class UnitTest extends \Tests\TestCase
 
         // Each outer iteration should have a different key, proving the
         // inner break didn't corrupt the outer loop's index...
-        $this->assertEquals(3, count(array_unique($keys)));
+        $this->assertSame(3, count(array_unique($keys)));
     }
 
     public function test_continue_in_nested_loop_does_not_corrupt_outer_loop_keys()
