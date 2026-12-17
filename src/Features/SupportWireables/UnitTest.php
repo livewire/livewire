@@ -220,11 +220,10 @@ class WireableClass implements Wireable
 
 class EmbeddedWireableClass implements Wireable
 {
-    public $message;
-
-    public function __construct($message)
+    public function __construct(
+        public $message,
+    )
     {
-        $this->message = $message;
     }
 
     public function toLivewire()
@@ -313,11 +312,10 @@ class CustomWireableCollection extends Collection implements Wireable
 
 class CustomWireableDTO implements Wireable
 {
-    public $amount;
-
-    public function __construct($amount)
+    public function __construct(
+        public $amount,
+    )
     {
-        $this->amount = $amount;
     }
 
     public function toLivewire()
