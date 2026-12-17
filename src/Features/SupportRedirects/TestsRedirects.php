@@ -67,7 +67,7 @@ trait TestsRedirects
 
     public function assertNoRedirect()
     {
-        PHPUnit::assertTrue(! isset($this->effects['redirect']));
+        PHPUnit::assertFalse(isset($this->effects['redirect']));
 
         return $this;
     }
