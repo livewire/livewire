@@ -16,7 +16,7 @@ function str($string = null)
     return Str::of($string);
 }
 
-function invade($obj)
+function invade($obj): object
 {
     return new class($obj) {
         public $obj;
@@ -86,11 +86,11 @@ function revert(&$variable)
     };
 }
 
-function wrap($subject) {
+function wrap($subject): Wrapped {
     return new Wrapped($subject);
 }
 
-function pipe($subject) {
+function pipe($subject): Pipe {
     return new Pipe($subject);
 }
 
@@ -114,7 +114,7 @@ function off($name, $callback) {
     app(\Livewire\EventBus::class)->off($name, $callback);
 }
 
-function memoize($target) {
+function memoize($target): object {
     static $memo = new \WeakMap;
 
     return new class ($target, $memo) {
@@ -135,7 +135,7 @@ function memoize($target) {
     };
 }
 
-function store($instance = null)
+function store($instance = null): object
 {
     if (! $instance) $instance = app(\Livewire\Mechanisms\DataStore::class);
 
