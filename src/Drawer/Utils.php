@@ -118,7 +118,7 @@ class Utils extends BaseUtils
     // so out-of-order or mixed integer keys would let those two disagree...
     public static function hasUnambiguousParameterKeys(array $params)
     {
-        return array_is_list($params) || array_filter(array_keys($params), 'is_int') === [];
+        return array_is_list($params) || array_filter(array_keys($params), is_int(...)) === [];
     }
 
     public static function containsDots($subject)

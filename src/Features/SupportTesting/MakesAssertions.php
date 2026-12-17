@@ -118,7 +118,7 @@ trait MakesAssertions
     {
         $value = Arr::wrap($value);
 
-        $values = $escape ? array_map('e', ($value)) : $value;
+        $values = $escape ? array_map(e(...), ($value)) : $value;
 
         $content = $this->html();
 
@@ -138,7 +138,7 @@ trait MakesAssertions
     {
         $value = Arr::wrap($value);
 
-        $values = $escape ? array_map('e', ($value)) : $value;
+        $values = $escape ? array_map(e(...), ($value)) : $value;
 
         $content = $this->html();
 

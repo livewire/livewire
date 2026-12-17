@@ -195,11 +195,11 @@ class SupportLifecycleHooks extends ComponentHook
                 // are the same type (e.g. updating/updated hooks pass only
                 // integer-keyed [$name, $value]), leave them as-is.
                 $keys = array_keys($params);
-                $hasStringKeys = array_filter($keys, 'is_string');
-                $hasIntKeys = array_filter($keys, 'is_int');
+                $hasStringKeys = array_filter($keys, is_string(...));
+                $hasIntKeys = array_filter($keys, is_int(...));
 
                 $paramsToSpread = ($hasStringKeys && $hasIntKeys)
-                    ? array_filter($params, 'is_string', ARRAY_FILTER_USE_KEY)
+                    ? array_filter($params, is_string(...), ARRAY_FILTER_USE_KEY)
                     : $params;
 
                 wrap($this->component)->$method(...$paramsToSpread);
