@@ -61,7 +61,7 @@ class SupportIslands extends ComponentHook
 
             $islands = $this->component->getIslands();
 
-            $islands = array_filter($islands, fn ($island): bool => $island['name'] === $name);
+            $islands = array_filter($islands, fn (array $island): bool => $island['name'] === $name);
 
             if (empty($islands)) return;
 

@@ -320,7 +320,7 @@ class UnitTest extends \Tests\TestCase
 
         // Count queries to the articles table — should only be one, not two
         $queryLog = Article::resolveConnection()->getQueryLog();
-        $articleQueries = array_filter($queryLog, fn ($q): bool => str_contains($q['query'], 'articles'));
+        $articleQueries = array_filter($queryLog, fn (array $q): bool => str_contains($q['query'], 'articles'));
 
         $this->assertCount(1, array_values($articleQueries));
     }
@@ -630,7 +630,7 @@ class UnitTest extends \Tests\TestCase
 
         $selects = array_filter(
             MutableArticle::resolveConnection()->getQueryLog(),
-            fn ($q): bool => str_starts_with($q['query'], 'select'),
+            fn (array $q): bool => str_starts_with($q['query'], 'select'),
         );
 
         $this->assertCount(2, $selects);
