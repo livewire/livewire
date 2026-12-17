@@ -30,7 +30,7 @@ class WireableSynth extends Synth implements ArrayShapedSynth
 
         return [
             $data,
-            ['class' => get_class($target)],
+            ['class' => $target::class],
         ];
     }
 

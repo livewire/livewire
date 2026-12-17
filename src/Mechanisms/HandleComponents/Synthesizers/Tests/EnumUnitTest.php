@@ -101,7 +101,7 @@ class ComponentWithPublicEnumCasters extends TestComponent
 
     public function storeTypeOf()
     {
-        $this->typeOf = get_class($this->enum);
+        $this->typeOf = $this->enum::class;
     }
 }
 

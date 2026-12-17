@@ -26,7 +26,7 @@ class BaseUtils
     }
 
     public static function getPublicPropertiesDefinedOnSubclass($target) {
-        $class = get_class($target);
+        $class = $target::class;
 
         if (!isset(static::$reflectionCache[$class])) {
             static::$reflectionCache[$class] = static::reflectAndCachePropertyMetadata($target, function ($property) {

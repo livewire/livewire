@@ -94,7 +94,7 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
 
     public static function getComputedPropertyNames($target)
     {
-        $className = get_class($target);
+        $className = $target::class;
 
         if (isset(static::$computedPropertyNamesCache[$className])) {
             return static::$computedPropertyNamesCache[$className];

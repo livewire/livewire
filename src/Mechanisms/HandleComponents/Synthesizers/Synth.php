@@ -47,19 +47,19 @@ abstract class Synth {
         }
 
         if ($method === 'get') {
-            throw new \Exception('This synth doesn\'t support getting properties: '.get_class($this));
+            throw new \Exception('This synth doesn\'t support getting properties: '.$this::class);
         }
 
         if ($method === 'set') {
-            throw new \Exception('This synth doesn\'t support setting properties: '.get_class($this));
+            throw new \Exception('This synth doesn\'t support setting properties: '.$this::class);
         }
 
         if ($method === 'unset') {
-            throw new \Exception('This synth doesn\'t support unsetting properties: '.get_class($this));
+            throw new \Exception('This synth doesn\'t support unsetting properties: '.$this::class);
         }
 
         if ($method === 'call') {
-            throw new \Exception('This synth doesn\'t support calling methods: '.get_class($this));
+            throw new \Exception('This synth doesn\'t support calling methods: '.$this::class);
         }
     }
 }

@@ -34,7 +34,7 @@ function invade($obj)
                 return $this->{$name};
             };
 
-            $getProperty = $getProperty->bindTo($this->obj, get_class($this->obj));
+            $getProperty = $getProperty->bindTo($this->obj, $this->obj::class);
 
             return $getProperty();
         }
@@ -45,7 +45,7 @@ function invade($obj)
                 $this->{$name} = $value;
             };
 
-            $setProperty = $setProperty->bindTo($this->obj, get_class($this->obj));
+            $setProperty = $setProperty->bindTo($this->obj, $this->obj::class);
 
             $setProperty();
         }
