@@ -101,7 +101,7 @@ class ComponentWithFillableProperties extends Component
 {
     public $publicProperty = 'public';
     protected $protectedProperty = 'protected';
-    private $privateProperty = 'private';
+    private string $privateProperty = 'private';
 
     public $dotProperty = [];
 
