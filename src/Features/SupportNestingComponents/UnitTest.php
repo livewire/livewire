@@ -231,8 +231,8 @@ class UnitTest extends \Tests\TestCase
         preg_match_all('/wire:snapshot="([^"]+)"/', $parent->html(), $matches);
 
         $children = collect($matches[1])
-            ->map(fn ($raw) => json_decode(htmlspecialchars_decode($raw, ENT_QUOTES), true))
-            ->filter(fn ($snapshot) => $snapshot['memo']['name'] === 'child')
+            ->map(fn ($raw): mixed => json_decode(htmlspecialchars_decode($raw, ENT_QUOTES), true))
+            ->filter(fn ($snapshot): bool => $snapshot['memo']['name'] === 'child')
             ->keyBy(fn ($snapshot) => $snapshot['data']['name'])
             ->all();
 
@@ -243,7 +243,7 @@ class UnitTest extends \Tests\TestCase
     {
         return $this->withHeaders(['X-Livewire' => 'true'])
             ->postJson(EndpointResolver::updatePath(), [
-                'components' => collect($snapshots)->map(fn ($snapshot) => [
+                'components' => collect($snapshots)->map(fn ($snapshot): array => [
                     'snapshot' => json_encode($snapshot),
                     'updates' => [],
                     'calls' => [['method' => '$refresh', 'params' => [], 'metadata' => []]],

@@ -21,7 +21,7 @@ class FileUploadController implements HasMiddleware
             }
         }
 
-        return array_map(fn ($middleware) => new Middleware($middleware), $middleware);
+        return array_map(fn ($middleware): Middleware => new Middleware($middleware), $middleware);
     }
 
     public function handle()

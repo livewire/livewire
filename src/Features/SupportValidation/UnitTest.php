@@ -1206,7 +1206,7 @@ class UnitTest extends \Tests\TestCase
             public function validateTitle()
             {
                 $this->withValidator(function ($validator): void {
-                    $validator->sometimes('title', 'required', fn ($input) => $input->settings['strict'] === true);
+                    $validator->sometimes('title', 'required', fn ($input): bool => $input->settings['strict'] === true);
                 })->validateOnly('title', [
                     'title' => 'string',
                 ]);

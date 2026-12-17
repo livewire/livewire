@@ -20,9 +20,9 @@ class SupportJson extends ComponentHook
             // This listener runs the method itself, before the regular "call" hooks
             // would authorize it, so run any authorization checks first...
             $authorized = $component->getAttributes()
-                ->filter(fn ($i) => $i instanceof BaseAuthorize)
-                ->filter(fn ($i) => $i->getName() === $method)
-                ->filter(fn ($i) => $i->getLevel() === AttributeLevel::METHOD)
+                ->filter(fn ($i): bool => $i instanceof BaseAuthorize)
+                ->filter(fn ($i): bool => $i->getName() === $method)
+                ->filter(fn ($i): bool => $i->getLevel() === AttributeLevel::METHOD)
                 ->every(fn ($i) => $i->call($params));
 
             $component->skipRender();
@@ -62,8 +62,8 @@ class SupportJson extends ComponentHook
     protected static function isJsonMethod($component, $method)
     {
         return $component->getAttributes()
-            ->filter(fn ($attr) => $attr instanceof BaseJson)
-            ->filter(fn ($attr) => $attr->getName() === $method)
+            ->filter(fn ($attr): bool => $attr instanceof BaseJson)
+            ->filter(fn ($attr): bool => $attr->getName() === $method)
             ->isNotEmpty();
     }
 }

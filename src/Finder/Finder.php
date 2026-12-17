@@ -299,7 +299,7 @@ class Finder
     protected function generateClassFromName($name, $classNamespaces = []): string
     {
         $baseClass = collect(str($name)->explode('.'))
-            ->map(fn ($segment) => (string) str($segment)->studly())
+            ->map(fn ($segment): string => (string) str($segment)->studly())
             ->join('\\');
 
         foreach ($classNamespaces as $classNamespace) {

@@ -85,7 +85,7 @@ class BrowserTest extends BrowserTestCase
 
     public function test_island_compilation_preserves_foreign_directives_and_marker_like_content()
     {
-        Blade::directive('islandGreeting', fn ($expression) => '<div dusk="custom-directive">Hello from Blade</div>');
+        Blade::directive('islandGreeting', fn ($expression): string => '<div dusk="custom-directive">Hello from Blade</div>');
 
         Livewire::visit([new class extends \Livewire\Component {
             public function render()

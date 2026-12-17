@@ -43,9 +43,9 @@ class SupportEvents extends ComponentHook
             // its normal "call" hook doesn't get run when the method
             // is called as an event listener...
             $authorized = $this->component->getAttributes()
-                ->filter(fn ($i) => $i instanceof BaseAuthorize)
-                ->filter(fn ($i) => $i->getName() === $method)
-                ->filter(fn ($i) => $i->getLevel() === AttributeLevel::METHOD)
+                ->filter(fn ($i): bool => $i instanceof BaseAuthorize)
+                ->filter(fn ($i): bool => $i->getName() === $method)
+                ->filter(fn ($i): bool => $i->getLevel() === AttributeLevel::METHOD)
                 ->every(fn ($i) => $i->call($params));
 
             if (! $authorized) return $returnEarly();

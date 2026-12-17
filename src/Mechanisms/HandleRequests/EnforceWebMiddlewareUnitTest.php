@@ -26,7 +26,7 @@ class EnforceWebMiddlewareUnitTest extends TestCase
 
         $route = $this->findCustomUpdateRoute();
 
-        $middlewareCount = count(array_filter($route->middleware(), fn ($m) => $m === 'web'));
+        $middlewareCount = count(array_filter($route->middleware(), fn ($m): bool => $m === 'web'));
 
         $this->assertEquals(1, $middlewareCount);
     }
@@ -41,7 +41,7 @@ class EnforceWebMiddlewareUnitTest extends TestCase
 
         $route = $this->findCustomUpdateRoute();
 
-        $middlewareCount = count(array_filter($route->middleware(), fn ($m) => $m === 'web'));
+        $middlewareCount = count(array_filter($route->middleware(), fn ($m): bool => $m === 'web'));
 
         $this->assertEquals(1, $middlewareCount);
     }

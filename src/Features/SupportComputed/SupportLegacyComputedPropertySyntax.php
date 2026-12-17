@@ -58,7 +58,7 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
 
         return $target->getAttributes()
             ->whereInstanceOf(BaseComputed::class)
-            ->first(fn ($attr) => $attr->getName() === $propertyName);
+            ->first(fn ($attr): bool => $attr->getName() === $propertyName);
     }
 
     public static function getComputedProperties($target)

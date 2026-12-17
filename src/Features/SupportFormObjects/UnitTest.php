@@ -1156,7 +1156,7 @@ class UnitTest extends \Tests\TestCase
             ->assertSetStrict('form.title', 'foo')
             ->assertSetStrict('form.content', 'bar')
             ->assertSetStrict('other', 'keep')
-            ->assertSetStrict('form', fn ($form) => $form instanceof PostFormStubWithDefaults)
+            ->assertSetStrict('form', fn ($form): bool => $form instanceof PostFormStubWithDefaults)
             ->set('form.title', 'Another Title')
             ->set('form.content', 'More content...')
             ->assertSetStrict('form.title', 'Another Title')
@@ -1165,7 +1165,7 @@ class UnitTest extends \Tests\TestCase
             ->call('resetFormProperty')
             ->assertSetStrict('form.title', 'foo')
             ->assertSetStrict('form.content', 'bar')
-            ->assertSetStrict('form', fn ($form) => $form instanceof PostFormStubWithDefaults)
+            ->assertSetStrict('form', fn ($form): bool => $form instanceof PostFormStubWithDefaults)
         ;
     }
 

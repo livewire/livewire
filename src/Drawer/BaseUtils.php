@@ -44,7 +44,7 @@ class BaseUtils
             ->filter(function ($property): bool {
                 return $property->isPublic() && ! $property->isStatic() && $property->isDefault();
             })
-            ->filter($filter ?? fn () => true)
+            ->filter($filter ?? fn (): bool => true)
             ->mapWithKeys(function ($property): array {
                 $type = null;
                 if (method_exists($property, 'getType') && $property->getType()) {
@@ -87,7 +87,7 @@ class BaseUtils
             ->filter(function ($property): bool {
                 return $property->isPublic() && ! $property->isStatic() && $property->isDefault();
             })
-            ->filter($filter ?? fn () => true)
+            ->filter($filter ?? fn (): bool => true)
             ->mapWithKeys(function ($property) use ($target): array {
                 // Ensures typed property is initialized in PHP >=7.4, if so, return its value,
                 // if not initialized, return null (as expected in earlier PHP Versions)
