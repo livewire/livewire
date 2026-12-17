@@ -41,7 +41,7 @@ class SupportLegacyModels extends ComponentHook
 
         $segmentRules = static::getRules($component);
 
-        foreach ($path as $key => $segment) {
+        foreach ($path as $segment) {
             if ($end) {
                 throw new \LogicException('Something went wrong');
             }
