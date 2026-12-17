@@ -354,7 +354,7 @@ class UnitTest extends \Tests\TestCase
     {
         $compiler = new Compiler($cacheManager = new CacheManager($this->cacheDir));
 
-        $class = $compiler->compile(__DIR__ . '/Fixtures/sfc-component-with-placeholder.blade.php');
+        $compiler->compile(__DIR__ . '/Fixtures/sfc-component-with-placeholder.blade.php');
 
         $classContents = file_get_contents($cacheManager->getClassPath(__DIR__ . '/Fixtures/sfc-component-with-placeholder.blade.php'));
         $viewContents = file_get_contents($cacheManager->getViewPath(__DIR__ . '/Fixtures/sfc-component-with-placeholder.blade.php'));
@@ -369,7 +369,7 @@ class UnitTest extends \Tests\TestCase
     {
         $compiler = new Compiler($cacheManager = new CacheManager($this->cacheDir));
 
-        $class = $compiler->compile(__DIR__ . '/Fixtures/sfc-component-with-placeholder-in-island.blade.php');
+        $compiler->compile(__DIR__ . '/Fixtures/sfc-component-with-placeholder-in-island.blade.php');
 
         $classContents = file_get_contents($cacheManager->getClassPath(__DIR__ . '/Fixtures/sfc-component-with-placeholder-in-island.blade.php'));
         $viewContents = file_get_contents($cacheManager->getViewPath(__DIR__ . '/Fixtures/sfc-component-with-placeholder-in-island.blade.php'));

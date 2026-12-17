@@ -70,8 +70,8 @@ class SupportAutoInjectedAssets extends ComponentHook
 
     protected static function getLivewireAssets()
     {
-        $livewireStyles = FrontendAssets::styles();
-        $livewireScripts = FrontendAssets::scripts();
+        FrontendAssets::styles();
+        FrontendAssets::scripts();
     }
 
     public function dehydrate()
