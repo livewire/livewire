@@ -58,7 +58,7 @@ class SupportScriptsAndAssets extends ComponentHook
         return $key;
     }
 
-    static function provide()
+    public static function provide()
     {
         $compiler = app('blade.compiler');
 
@@ -125,7 +125,7 @@ class SupportScriptsAndAssets extends ComponentHook
         });
     }
 
-    function hydrate($memo) {
+    public function hydrate($memo) {
         // Store the "scripts" and "assets" memos so they can be re-added later (persisted between requests)...
         if (isset($memo['scripts'])) {
             $this->storeSet('forwardScriptsToDehydrateMemo', $memo['scripts']);
@@ -136,7 +136,7 @@ class SupportScriptsAndAssets extends ComponentHook
         }
     }
 
-    function dehydrate($context)
+    public function dehydrate($context)
     {
         $alreadyRunScriptKeys = $this->storeGet('forwardScriptsToDehydrateMemo', []);
 

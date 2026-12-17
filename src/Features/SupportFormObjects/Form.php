@@ -21,7 +21,7 @@ class Form implements Arrayable
 
     use InteractsWithProperties;
 
-    function __construct(
+    public function __construct(
         protected Component $component,
         protected $propertyName
     ) {}

@@ -6,18 +6,18 @@ use Livewire\Drawer\Utils;
 
 class InitialRender extends Render
 {
-    function __construct(
+    public function __construct(
         protected RequestBroker $requestBroker,
     ) {}
 
-    static function make($requestBroker, $name, $params = [], $fromQueryString = [], $cookies = [], $headers = [])
+    public static function make($requestBroker, $name, $params = [], $fromQueryString = [], $cookies = [], $headers = [])
     {
         $instance = new static($requestBroker);
 
         return $instance->makeInitialRequest($name, $params, $fromQueryString, $cookies, $headers);
     }
 
-    function makeInitialRequest($name, $params, $fromQueryString = [], $cookies = [], $headers = [])
+    public function makeInitialRequest($name, $params, $fromQueryString = [], $cookies = [], $headers = [])
     {
         $uri = '/livewire-unit-test-endpoint/'.str()->random(20);
 

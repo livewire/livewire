@@ -191,7 +191,7 @@ class Regexes
 
     static $bladeDirective = "\B@(@?\w+(?:::\w+)?)([ \t]*)(\( ( (?>[^()]+) | (?3) )* \))?";
 
-    static function specificBladeDirective($directive) {
+    public static function specificBladeDirective($directive) {
         return "(@?$directive(?:::\w+)?)([ \t]*)(\( ( (?>[^()]+) | (?3) )* \))";
     }
 }

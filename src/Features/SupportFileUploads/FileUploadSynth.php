@@ -8,11 +8,11 @@ use Illuminate\Http\UploadedFile;
 class FileUploadSynth extends Synth {
     public static $key = 'fil';
 
-    static function match($target) {
+    public static function match($target) {
         return $target instanceof UploadedFile;
     }
 
-    function dehydrate($target) {
+    public function dehydrate($target) {
         return [$this->dehydratePropertyFromWithFileUploads($target), []];
     }
 
@@ -58,7 +58,7 @@ class FileUploadSynth extends Synth {
         return $value;
     }
 
-    function hydrate($value) {
+    public function hydrate($value) {
         if (TemporaryUploadedFile::canUnserialize($value)) {
             return TemporaryUploadedFile::unserializeFromLivewireRequest($value);
         }

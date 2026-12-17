@@ -22,17 +22,17 @@ class BrowserTest extends \Tests\BrowserTestCase
 
             public $photo;
 
-            function mount()
+            public function mount()
             {
                 Storage::disk('tmp-for-tests')->deleteDirectory('photos');
             }
 
-            function save()
+            public function save()
             {
                 $this->photo->storeAs('photos', 'photo.png', 'tmp-for-tests');
             }
 
-            function render() { return <<<'HTML'
+            public function render() { return <<<'HTML'
             <div>
                 <input type="file" wire:model="photo" dusk="upload">
 
@@ -78,17 +78,17 @@ class BrowserTest extends \Tests\BrowserTestCase
 
             public $photo;
 
-            function mount()
+            public function mount()
             {
                 Storage::disk('tmp-for-tests')->deleteDirectory('photos');
             }
 
-            function save()
+            public function save()
             {
                 $this->photo->storeAs('photos', 'photo.png', 'tmp-for-tests');
             }
 
-            function render() { return <<<'HTML'
+            public function render() { return <<<'HTML'
             <div x-on:livewire-upload-cancel="$el.querySelector('h1').textContent = 'cancelled'">
                 <input type="file" wire:model="photo" dusk="upload">
 
@@ -205,17 +205,17 @@ class BrowserTest extends \Tests\BrowserTestCase
 
             public $photo;
 
-            function mount()
+            public function mount()
             {
                 Storage::disk('tmp-for-tests')->deleteDirectory('photos');
             }
 
-            function resetFileInput()
+            public function resetFileInput()
             {
                 unset($this->photo);
             }
 
-            function render() { return <<<'HTML'
+            public function render() { return <<<'HTML'
                 <div>
                     <input type="file" wire:model="photo" dusk="upload">
 
@@ -245,17 +245,17 @@ class BrowserTest extends \Tests\BrowserTestCase
 
             public $photos = [];
 
-            function mount()
+            public function mount()
             {
                 Storage::disk('tmp-for-tests')->deleteDirectory('photos');
             }
 
-            function resetFileInput()
+            public function resetFileInput()
             {
                 $this->photos = [];
             }
 
-            function render() { return <<<'HTML'
+            public function render() { return <<<'HTML'
                 <div>
                     <input type="file" wire:model="photos" dusk="upload" multiple>
 
@@ -287,7 +287,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
             public $showUpload = false;
 
-            function render() { return <<<'HTML'
+            public function render() { return <<<'HTML'
                 <div>
                     <button wire:click="$toggle('showUpload')" dusk="toggle">Toggle</button>
 
@@ -332,12 +332,12 @@ class BrowserTest extends \Tests\BrowserTestCase
             public $photo;
             public $result = 'pending';
 
-            function mount()
+            public function mount()
             {
                 Storage::disk('tmp-for-tests')->deleteDirectory('photos');
             }
 
-            function render() { return <<<'HTML'
+            public function render() { return <<<'HTML'
                 <div>
                     <input type="file" wire:model="photo" dusk="upload">
 
@@ -371,12 +371,12 @@ class BrowserTest extends \Tests\BrowserTestCase
             public $photo;
             public $result = 'pending';
 
-            function mount()
+            public function mount()
             {
                 Storage::disk('tmp-for-tests')->deleteDirectory('photos');
             }
 
-            function render() { return <<<'HTML'
+            public function render() { return <<<'HTML'
                 <div>
                     <input type="file" wire:model="photo" dusk="upload">
 
@@ -440,7 +440,7 @@ class HttpsSignedUploadComponent extends Component
 
     public $photo;
 
-    function render() {
+    public function render() {
         return <<<'HTML'
             <div>
                 <input type="file" wire:model="photo" dusk="upload">

@@ -17,7 +17,7 @@ class TestableLivewireCanAssertRedirectToRouteUnitTest extends \Tests\TestCase
         })->name('foo');
     }
 
-    function test_can_assert_a_redirect_to_a_route()
+    public function test_can_assert_a_redirect_to_a_route()
     {
         $component = Livewire::test(RedirectRouteComponent::class);
 
@@ -26,7 +26,7 @@ class TestableLivewireCanAssertRedirectToRouteUnitTest extends \Tests\TestCase
         $component->assertRedirectToRoute('foo');
     }
 
-    function test_can_detect_failed_redirect()
+    public function test_can_detect_failed_redirect()
     {
         $component = Livewire::test(RedirectRouteComponent::class);
 
@@ -38,7 +38,7 @@ class TestableLivewireCanAssertRedirectToRouteUnitTest extends \Tests\TestCase
 
 class RedirectRouteComponent extends TestComponent
 {
-    function performRedirect()
+    public function performRedirect()
     {
         $this->redirectRoute('foo');
     }

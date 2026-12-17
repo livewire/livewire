@@ -13,7 +13,7 @@ class SupportLegacyModels extends ComponentHook
 {
     protected static $rules;
 
-    static function provide()
+    public static function provide()
     {
         // Only enable this feature if config option is set to `true`.
         if (config('livewire.legacy_model_binding', false) !== true) return;
@@ -28,12 +28,12 @@ class SupportLegacyModels extends ComponentHook
         });
     }
 
-    static function flushRules()
+    public static function flushRules()
     {
         static::$rules = null;
     }
 
-    static function hasRuleFor($component, $path) {
+    public static function hasRuleFor($component, $path) {
         $path = str($path)->explode('.');
 
         $has = false;
@@ -76,15 +76,15 @@ class SupportLegacyModels extends ComponentHook
         return $has;
     }
 
-    static function missingRuleFor($component, $path) {
+    public static function missingRuleFor($component, $path) {
         return ! static::hasRuleFor($component, $path);
     }
 
-    static function getRules($component) {
+    public static function getRules($component) {
         return static::$rules[$component->getId()] ??= static::processRules($component);
     }
 
-    static function getRulesFor($component, $key)
+    public static function getRulesFor($component, $key)
     {
         $rules = static::getRules($component);
 
@@ -97,7 +97,7 @@ class SupportLegacyModels extends ComponentHook
         );
     }
 
-    static function dataGetWithoutWildcardSupport($array, $key, $default)
+    public static function dataGetWithoutWildcardSupport($array, $key, $default)
     {
         $segments = explode('.', $key);
 
@@ -116,7 +116,7 @@ class SupportLegacyModels extends ComponentHook
         return $value;
     }
 
-    static function ruleWithNumbersReplacedByStars($dotNotatedProperty)
+    public static function ruleWithNumbersReplacedByStars($dotNotatedProperty)
     {
         // Convert foo.0.bar.1 -> foo.*.bar.*
         return (string) str($dotNotatedProperty)

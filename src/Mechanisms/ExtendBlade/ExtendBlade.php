@@ -15,27 +15,27 @@ class ExtendBlade extends Mechanism
 
     protected static $livewireComponents = [];
 
-    function startLivewireRendering($component)
+    public function startLivewireRendering($component)
     {
         static::$livewireComponents[] = $component;
     }
 
-    function endLivewireRendering()
+    public function endLivewireRendering()
     {
         array_pop(static::$livewireComponents);
     }
 
-    static function currentRendering()
+    public static function currentRendering()
     {
         return end(static::$livewireComponents);
     }
 
-    static function isRenderingLivewireComponent()
+    public static function isRenderingLivewireComponent()
     {
         return ! empty(static::$livewireComponents);
     }
 
-    function boot()
+    public function boot()
     {
         Blade::directive('this', fn() => "window.Livewire.find('{{ \$_instance->getId() }}')");
 
@@ -86,17 +86,17 @@ class ExtendBlade extends Mechanism
         });
     }
 
-    function livewireOnlyDirective($name, $handler)
+    public function livewireOnlyDirective($name, $handler)
     {
         $this->directives[$name] = $handler;
     }
 
-    function livewireOnlyPrecompiler($handler)
+    public function livewireOnlyPrecompiler($handler)
     {
         $this->precompilers[] = $handler;
     }
 
-    function livewireifyBladeCompiler() {
+    public function livewireifyBladeCompiler() {
         $removals = [];
 
         if ($this->renderCounter === 0) {

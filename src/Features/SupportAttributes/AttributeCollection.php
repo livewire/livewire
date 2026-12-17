@@ -8,7 +8,7 @@ use ReflectionObject;
 
 class AttributeCollection extends Collection
 {
-    static function fromComponent($component, $subTarget = null, $propertyNamePrefix = '')
+    public static function fromComponent($component, $subTarget = null, $propertyNamePrefix = '')
     {
         $instance = new static;
 

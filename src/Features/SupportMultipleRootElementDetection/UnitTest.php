@@ -15,14 +15,14 @@ class UnitTest extends TestCase
         parent::setUp();
     }
 
-    function test_two_or_more_root_elements_throws_an_error()
+    public function test_two_or_more_root_elements_throws_an_error()
     {
         config()->set('app.debug', true);
 
         $this->expectException(MultipleRootElementsDetectedException::class);
 
         Livewire::test(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -37,12 +37,12 @@ class UnitTest extends TestCase
         });
     }
 
-    function test_allow_script_tags_as_second_element()
+    public function test_allow_script_tags_as_second_element()
     {
         config()->set('app.debug', true);
 
         Livewire::test(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -57,12 +57,12 @@ class UnitTest extends TestCase
         })->assertSuccessful();
     }
 
-    function test_allow_script_tags_inside_root_element()
+    public function test_allow_script_tags_inside_root_element()
     {
         config()->set('app.debug', true);
 
         Livewire::test(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -77,12 +77,12 @@ class UnitTest extends TestCase
         })->assertSuccessful();
     }
 
-    function test_allow_style_tags_as_second_element()
+    public function test_allow_style_tags_as_second_element()
     {
         config()->set('app.debug', true);
 
         Livewire::test(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -97,14 +97,14 @@ class UnitTest extends TestCase
         })->assertSuccessful();
     }
 
-    function test_two_root_elements_with_script_sibling_still_throws_error()
+    public function test_two_root_elements_with_script_sibling_still_throws_error()
     {
         config()->set('app.debug', true);
 
         $this->expectException(MultipleRootElementsDetectedException::class);
 
         Livewire::test(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -123,14 +123,14 @@ class UnitTest extends TestCase
         });
     }
 
-    function test_two_root_elements_with_style_sibling_still_throws_error()
+    public function test_two_root_elements_with_style_sibling_still_throws_error()
     {
         config()->set('app.debug', true);
 
         $this->expectException(MultipleRootElementsDetectedException::class);
 
         Livewire::test(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -149,7 +149,7 @@ class UnitTest extends TestCase
         });
     }
 
-    function test_parsing_html_does_not_trigger_warnings()
+    public function test_parsing_html_does_not_trigger_warnings()
     {
         config()->set('app.debug', true);
 
@@ -171,12 +171,12 @@ class UnitTest extends TestCase
         $this->assertTrue(true);
     }
 
-    function test_dont_throw_error_in_production_so_that_there_is_no_perf_penalty()
+    public function test_dont_throw_error_in_production_so_that_there_is_no_perf_penalty()
     {
         config()->set('app.debug', false);
 
         Livewire::test(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>

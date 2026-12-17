@@ -10,7 +10,7 @@ use Livewire\Mechanisms\HandleRequests\EndpointResolver;
 
 class SupportCssModules extends ComponentHook
 {
-    static function provide()
+    public static function provide()
     {
         // Route for scoped styles
         Route::get(EndpointResolver::componentCssPath(), function ($component) {

@@ -12,14 +12,14 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class SupportPageComponents extends ComponentHook
 {
-    static function provide()
+    public static function provide()
     {
         static::registerLayoutViewMacros();
 
         static::resolvePageComponentRouteBindings();
     }
 
-    static function registerLayoutViewMacros()
+    public static function registerLayoutViewMacros()
     {
         View::macro('layoutData', function ($data = []): static {
             if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
@@ -84,7 +84,7 @@ class SupportPageComponents extends ComponentHook
         });
     }
 
-    static function interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration($callback)
+    public static function interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration($callback)
     {
         $layoutConfig = null;
         $slots = [];
@@ -125,7 +125,7 @@ class SupportPageComponents extends ComponentHook
         return $layoutConfig;
     }
 
-    static function gatherMountMethodParamsFromRouteParameters($component)
+    public static function gatherMountMethodParamsFromRouteParameters($component)
     {
         // This allows for route parameters like "slug" in /post/{slug},
         // to be passed into a Livewire component's mount method...
@@ -157,7 +157,7 @@ class SupportPageComponents extends ComponentHook
         return $params;
     }
 
-    static function renderContentsIntoLayout($content, $layoutConfig)
+    public static function renderContentsIntoLayout($content, $layoutConfig)
     {
         try {
             if ($layoutConfig->type === 'component') {

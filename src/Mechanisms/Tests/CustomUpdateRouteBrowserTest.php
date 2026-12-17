@@ -31,7 +31,7 @@ class CustomUpdateRouteBrowserTest extends \Tests\BrowserTestCase
             Livewire::component('test', new class extends Component {
                 public $count = 0;
 
-                function increment()
+                public function increment()
                 {
                     $this->count++;
                 }

@@ -12,7 +12,7 @@ class SupportModels extends ComponentHook
 
     public static $staleModels = [];
 
-    static function provide()
+    public static function provide()
     {
         app('livewire')->propertySynthesizer([
             ModelSynth::class,
@@ -25,7 +25,7 @@ class SupportModels extends ComponentHook
         });
     }
 
-    static function rememberResolvedModel($model)
+    public static function rememberResolvedModel($model)
     {
         $hash = get_class($model).':'.$model->getKey();
 
@@ -36,7 +36,7 @@ class SupportModels extends ComponentHook
         static::$resolvedModels[$hash] = $model;
     }
 
-    static function getResolvedModel($class, $key)
+    public static function getResolvedModel($class, $key)
     {
         $hash = $class.':'.$key;
 

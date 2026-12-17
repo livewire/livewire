@@ -51,12 +51,12 @@ class FrontendAssets extends Mechanism
         });
     }
 
-    function useScriptTagAttributes($attributes)
+    public function useScriptTagAttributes($attributes)
     {
         $this->scriptTagAttributes = array_merge($this->scriptTagAttributes, $attributes);
     }
 
-    function setScriptRoute($callback)
+    public function setScriptRoute($callback)
     {
         $route = $callback([self::class, 'returnJavaScriptAsFile'], EndpointResolver::scriptPath());
 

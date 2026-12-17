@@ -15,7 +15,7 @@ class SupportReactiveProps extends ComponentHook
 
     public static $pendingUpdates = [];
 
-    static function provide()
+    public static function provide()
     {
         on('flush-state', function () {
             static::$pendingChildParams = [];
@@ -51,7 +51,7 @@ class SupportReactiveProps extends ComponentHook
         });
     }
 
-    static function hashValue(mixed $value): ?string
+    public static function hashValue(mixed $value): ?string
     {
         if ($value instanceof Model) {
             $class = $value::class;
@@ -76,7 +76,7 @@ class SupportReactiveProps extends ComponentHook
         return $json === false ? null : (string) crc32($json);
     }
 
-    static function hashesMatch(mixed $left, mixed $right): bool
+    public static function hashesMatch(mixed $left, mixed $right): bool
     {
         $leftHash = static::hashValue($left);
         $rightHash = static::hashValue($right);
@@ -88,7 +88,7 @@ class SupportReactiveProps extends ComponentHook
         return $leftHash === $rightHash;
     }
 
-    static function shouldSkipUpdate($snapshot, $calls): bool
+    public static function shouldSkipUpdate($snapshot, $calls): bool
     {
         $id = $snapshot['memo']['id'] ?? null;
         $reactiveProps = $snapshot['memo']['props'] ?? [];
@@ -164,17 +164,17 @@ class SupportReactiveProps extends ComponentHook
         return true;
     }
 
-    static function hasPassedInProps($id) {
+    public static function hasPassedInProps($id) {
         return isset(static::$pendingChildParams[$id]);
     }
 
-    static function getPassedInProp($id, $name) {
+    public static function getPassedInProp($id, $name) {
         $params = static::$pendingChildParams[$id] ?? [];
 
         return $params[$name] ?? null;
     }
 
-    static function queueUpdate($id, $property, $oldValue, $value, $setValue) {
+    public static function queueUpdate($id, $property, $oldValue, $value, $setValue) {
         static::$pendingUpdates[$id][] = [
             'property' => $property,
             'oldValue' => $oldValue,

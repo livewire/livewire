@@ -176,7 +176,7 @@ class SupportLifecycleHooks extends ComponentHook
         }
     }
 
-    function callTraitHook($name, $params = [])
+    public function callTraitHook($name, $params = [])
     {
         // Performance optimization: Cache trait lookups per component class
         $class = get_class($this->component);

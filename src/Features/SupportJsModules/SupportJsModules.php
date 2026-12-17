@@ -15,7 +15,7 @@ class SupportJsModules extends ComponentHook
 {
     protected static $modulesMountedThisRequest = [];
 
-    static function provide()
+    public static function provide()
     {
         on('flush-state', function () {
             static::$modulesMountedThisRequest = [];

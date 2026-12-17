@@ -30,9 +30,9 @@ class UnitTest extends \Tests\TestCase
             #[Validate('required')]
             public $bar = '';
 
-            function clear() { $this->clearValidation(); }
+            public function clear() { $this->clearValidation(); }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->set('bar', 'testing...')
             ->assertHasNoErrors()
@@ -55,9 +55,9 @@ class UnitTest extends \Tests\TestCase
             #[Rule('required')]
             public $bar = '';
 
-            function clear() { $this->clearValidation(); }
+            public function clear() { $this->clearValidation(); }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->set('bar', 'testing...')
             ->assertHasNoErrors()
@@ -87,9 +87,9 @@ class UnitTest extends \Tests\TestCase
                 ];
             }
 
-            function clear() { $this->clearValidation(); }
+            public function clear() { $this->clearValidation(); }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->set('foo', 'testing...')
             ->assertHasNoErrors()
@@ -108,7 +108,7 @@ class UnitTest extends \Tests\TestCase
             ])]
             public array $items = [];
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->set('items.0', 'ab') // Too short, should trigger 'min:3' error
             ->assertHasErrors(['items.0' => 'min'])
@@ -132,7 +132,7 @@ class UnitTest extends \Tests\TestCase
                 ];
             }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->set('items.0', 'ab') // Too short, should trigger 'min:3' error
             ->assertHasErrors(['items.0' => 'min'])
@@ -149,9 +149,9 @@ class UnitTest extends \Tests\TestCase
             #[Validate('required|min:3')]
             public $bar = '';
 
-            function clear() { $this->clearValidation(); }
+            public function clear() { $this->clearValidation(); }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->assertHasNoErrors()
             ->set('bar', 'te')
@@ -170,9 +170,9 @@ class UnitTest extends \Tests\TestCase
             #[Validate('required|min:3', attribute: 'The Foo')]
             public $foo = '';
 
-            function clear() { $this->clearValidation(); }
+            public function clear() { $this->clearValidation(); }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->set('foo', 'te')
             ->assertHasErrors()
@@ -190,9 +190,9 @@ class UnitTest extends \Tests\TestCase
             #[Validate('required|min:3', as: 'The Foo')]
             public $foo = '';
 
-            function clear() { $this->clearValidation(); }
+            public function clear() { $this->clearValidation(); }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->set('foo', 'te')
             ->assertHasErrors()
@@ -264,9 +264,9 @@ class UnitTest extends \Tests\TestCase
             #[Validate('min:5', message: 'Your foo is too short.')]
             public $foo = '';
 
-            function clear() { $this->clearValidation(); }
+            public function clear() { $this->clearValidation(); }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->set('foo', 'te')
             ->assertHasErrors()
@@ -338,9 +338,9 @@ class UnitTest extends \Tests\TestCase
 
             public $bar = '';
 
-            function clear() { $this->clearValidation(); }
+            public function clear() { $this->clearValidation(); }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->set('bar', '')
             ->assertHasNoErrors()
@@ -955,7 +955,7 @@ class UnitTest extends \Tests\TestCase
                 return collect(['prompt' => 'required']);
             }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->call('save')
             ->assertHasErrors(['prompt' => 'required']);
@@ -976,7 +976,7 @@ class UnitTest extends \Tests\TestCase
                 return collect(['prompt.required' => 'The prompt is required.']);
             }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->call('save')
             ->assertHasErrors(['prompt' => 'required']);
@@ -997,7 +997,7 @@ class UnitTest extends \Tests\TestCase
                 return collect(['prompt' => 'prompt field']);
             }
 
-            function save() { $this->validate(); }
+            public function save() { $this->validate(); }
         })
             ->call('save')
             ->assertHasErrors(['prompt' => 'required']);

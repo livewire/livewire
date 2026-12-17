@@ -8,7 +8,7 @@ use Livewire\Component;
 
 class SupportTesting extends ComponentHook
 {
-    static function provide()
+    public static function provide()
     {
         if (! app()->environment('testing')) return;
 
@@ -40,7 +40,7 @@ class SupportTesting extends ComponentHook
         });
     }
 
-    function dehydrate($context)
+    public function dehydrate($context)
     {
         $target = $this->component;
 
@@ -51,12 +51,12 @@ class SupportTesting extends ComponentHook
         }
     }
 
-    function hydrate()
+    public function hydrate()
     {
         $this->storeSet('testing.validator', null);
     }
 
-    function exception($e, $stopPropagation) {
+    public function exception($e, $stopPropagation) {
         if (! $e instanceof ValidationException) return;
 
         $this->storeSet('testing.validator', $e->validator);

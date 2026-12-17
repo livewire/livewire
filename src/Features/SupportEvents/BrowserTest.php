@@ -15,11 +15,11 @@ class BrowserTest extends BrowserTestCase
     public function test_can_listen_for_component_event_with_this_on_in_javascript()
     {
         Livewire::visit(new class extends Component {
-            function foo() {
+            public function foo() {
                 $this->dispatch('foo');
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -43,9 +43,9 @@ class BrowserTest extends BrowserTestCase
             protected $listeners = ['foo' => 'onFoo'];
 
             #[Renderless]
-            function onFoo() { }
+            public function onFoo() { }
 
-            function render()
+            public function render()
             {
                 $this->count++;
 
@@ -68,15 +68,15 @@ class BrowserTest extends BrowserTestCase
 
             protected $listeners = ['foo' => 'onFoo'];
 
-            function onFoo($param) {
+            public function onFoo($param) {
                 $this->button = $param;
             }
 
-            function bar() {
+            public function bar() {
                 $this->dispatch('foo', 'Bar set text');
             }
 
-            function render()
+            public function render()
             {
                 return Blade::render(<<<'HTML'
                 <div>
@@ -101,11 +101,11 @@ class BrowserTest extends BrowserTestCase
             public $foo = 'bar';
 
             #[On('trigger')]
-            function changeFoo() {
+            public function changeFoo() {
                 $this->foo = 'baz';
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -130,12 +130,12 @@ class BrowserTest extends BrowserTestCase
 
             protected $listeners = ['foo' => 'onFoo'];
 
-            function onFoo()
+            public function onFoo()
             {
                 $this->count++;
             }
 
-            function render()
+            public function render()
             {
                 return Blade::render(<<<'HTML'
                 <div>
@@ -158,7 +158,7 @@ class BrowserTest extends BrowserTestCase
                     $this->dispatch('foo', message: 'baz')->to('child');
                 }
 
-                function render()
+                public function render()
                 {
                     return <<<'HTML'
                     <div>
@@ -175,12 +175,12 @@ class BrowserTest extends BrowserTestCase
 
                 protected $listeners = ['foo' => 'onFoo'];
 
-                function onFoo($message)
+                public function onFoo($message)
                 {
                     $this->message = $message;
                 }
 
-                function render()
+                public function render()
                 {
                     return <<<'HTML'
                     <div>
@@ -202,7 +202,7 @@ class BrowserTest extends BrowserTestCase
     public function test_can_unregister_global_livewire_listener()
     {
         Livewire::visit(new class extends Component {
-            function render()
+            public function render()
             {
                 return Blade::render(<<<'HTML'
                 <div x-data="{
@@ -234,7 +234,7 @@ class BrowserTest extends BrowserTestCase
     public function test_can_use_event_data_in_alpine_for_loop_without_throwing_errors()
     {
         Livewire::visit(new class extends Component {
-            function fetchItems()
+            public function fetchItems()
             {
                 $this->dispatch('items-fetched', items: [
                     ['id' => 1, 'name' => 'test 1'],
@@ -243,7 +243,7 @@ class BrowserTest extends BrowserTestCase
                 ]);
             }
 
-            function render()
+            public function render()
             {
                 return Blade::render(<<<'HTML'
                 <div x-data="{ items: [] }" @items-fetched.window="items = $event.detail.items">
@@ -395,7 +395,7 @@ class BrowserTest extends BrowserTestCase
     public function test_empty_wire_expression_does_not_throw_errors()
     {
         Livewire::visit(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -479,7 +479,7 @@ class BrowserTest extends BrowserTestCase
     public function test_can_dispatch_to_element_using_wire_dispatch_el()
     {
         Livewire::visit(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -552,7 +552,7 @@ class BrowserTest extends BrowserTestCase
     public function test_can_dispatch_to_element_using_wire_dispatch_ref()
     {
         Livewire::visit(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -573,7 +573,7 @@ class BrowserTest extends BrowserTestCase
     public function test_can_dispatch_to_element_using_wire_click_dispatch_el()
     {
         Livewire::visit(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -594,7 +594,7 @@ class BrowserTest extends BrowserTestCase
     public function test_can_dispatch_to_element_using_wire_click_dispatch_ref()
     {
         Livewire::visit(new class extends Component {
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>

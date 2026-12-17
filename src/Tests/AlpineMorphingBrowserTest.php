@@ -13,7 +13,7 @@ class AlpineMorphingBrowserTest extends \Tests\BrowserTestCase
         Livewire::visit(new class extends Component {
             public int $counter = 0;
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                 <div>
                     <div x-counter wire:model.live='counter'>
@@ -55,7 +55,7 @@ class AlpineMorphingBrowserTest extends \Tests\BrowserTestCase
     public function test_deep_alpine_state_is_preserved_when_morphing_with_uninitialized_livewire_html()
     {
         Livewire::visit(new class extends Component {
-            function render() {
+            public function render() {
                 return <<<'HTML'
                 <div>
                     <div x-data="{ showCounter: false }">
@@ -106,7 +106,7 @@ class AlpineMorphingBrowserTest extends \Tests\BrowserTestCase
                 $this->items[$index]['complete'] = true;
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>
                         @foreach (collect($this->getItems())->sortBy('complete')->toArray() as $index => $item)
@@ -163,7 +163,7 @@ class AlpineMorphingBrowserTest extends \Tests\BrowserTestCase
                 }
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>
                         @foreach ($items as $idx => $item)
@@ -228,7 +228,7 @@ class AlpineMorphingBrowserTest extends \Tests\BrowserTestCase
                 array_pop($this->items);
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>
                         @foreach ($items as $idx => $item)
@@ -284,7 +284,7 @@ class AlpineMorphingBrowserTest extends \Tests\BrowserTestCase
                 array_pop($this->items);
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>
                         @foreach ($items as $idx => $item)
@@ -328,7 +328,7 @@ class AlpineMorphingBrowserTest extends \Tests\BrowserTestCase
                 $this->items = [];
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>
                         @foreach ($items as $idx => $item)
@@ -379,7 +379,7 @@ class AlpineMorphingBrowserTest extends \Tests\BrowserTestCase
                 $this->items[] = ['id' => count($this->items) + 1, 'name' => 'New Item'];
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>
                         @foreach ($items as $idx => $item)
@@ -428,7 +428,7 @@ class AlpineMorphingBrowserTest extends \Tests\BrowserTestCase
                 array_pop($this->items);
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>
                         @foreach ($items as $idx => $item)

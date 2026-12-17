@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Blade;
 
 class RenderComponent extends Mechanism
 {
-    function boot()
+    public function boot()
     {
         Blade::directive('livewire', [static::class, 'livewire']);
     }

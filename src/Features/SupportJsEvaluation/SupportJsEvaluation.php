@@ -6,7 +6,7 @@ use Livewire\ComponentHook;
 
 class SupportJsEvaluation extends ComponentHook
 {
-    function dehydrate($context)
+    public function dehydrate($context)
     {
         if (! $this->storeHas('js')) return;
 

@@ -9,7 +9,7 @@ use Livewire\Attributes\Computed;
 
 class BrowserTest extends BrowserTestCase
 {
-    function test_can_use_wire_dirty()
+    public function test_can_use_wire_dirty()
     {
         Livewire::visit(new class extends Component {
             public $prop = false;
@@ -37,7 +37,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_can_use_dollar_dirty_to_check_if_component_is_dirty()
+    public function test_can_use_dollar_dirty_to_check_if_component_is_dirty()
     {
         Livewire::visit(new class extends Component {
             public $title = '';
@@ -60,7 +60,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_can_use_dollar_dirty_to_check_if_specific_property_is_dirty()
+    public function test_can_use_dollar_dirty_to_check_if_specific_property_is_dirty()
     {
         Livewire::visit(new class extends Component {
             public $title = '';
@@ -92,7 +92,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_dollar_dirty_clears_after_network_request()
+    public function test_dollar_dirty_clears_after_network_request()
     {
         Livewire::visit(new class extends Component {
             public $title = '';
@@ -121,7 +121,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_dollar_dirty_does_not_clear_after_failed_network_request()
+    public function test_dollar_dirty_does_not_clear_after_failed_network_request()
     {
         Livewire::visit(new class extends Component {
             public $title = '';
@@ -154,7 +154,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_dirty_keeps_tracking_every_target_after_a_commit()
+    public function test_wire_dirty_keeps_tracking_every_target_after_a_commit()
     {
         Livewire::visit(new class extends Component {
             public $first = false;
@@ -187,7 +187,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_can_update_bound_value_from_lifecyle_hook()
+    public function test_can_update_bound_value_from_lifecyle_hook()
     {
         Livewire::visit(new class extends Component {
             public $foo = null;
@@ -280,7 +280,7 @@ class BrowserTest extends BrowserTestCase
             ->assertSelected('@child', 'bar');
     }
 
-    function test_wire_data_reflects_key_order_changes()
+    public function test_wire_data_reflects_key_order_changes()
     {
         Livewire::visit(new class extends Component {
             public $items = [
@@ -313,7 +313,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_data_reflects_nested_key_order_changes()
+    public function test_wire_data_reflects_nested_key_order_changes()
     {
         Livewire::visit(new class extends Component {
             public $data = [
@@ -349,7 +349,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_data_reflects_key_order_and_value_changes()
+    public function test_wire_data_reflects_key_order_and_value_changes()
     {
         Livewire::visit(new class extends Component {
             public $items = [
@@ -464,7 +464,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_data_reflects_key_insertion_order()
+    public function test_wire_data_reflects_key_insertion_order()
     {
         Livewire::visit(new class extends Component {
             public $items = [
@@ -933,7 +933,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_model_blur_syncs_value_on_form_submit_via_enter()
+    public function test_wire_model_blur_syncs_value_on_form_submit_via_enter()
     {
         Livewire::visit(new class extends Component {
             public $title = '';
@@ -976,7 +976,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_model_change_syncs_value_on_form_submit_via_enter()
+    public function test_wire_model_change_syncs_value_on_form_submit_via_enter()
     {
         Livewire::visit(new class extends Component {
             public $title = '';
@@ -1019,7 +1019,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_model_enter_syncs_value_on_form_submit_via_enter()
+    public function test_wire_model_enter_syncs_value_on_form_submit_via_enter()
     {
         Livewire::visit(new class extends Component {
             public $title = '';
@@ -1062,7 +1062,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_model_with_large_numeric_key_does_not_create_massive_array()
+    public function test_wire_model_with_large_numeric_key_does_not_create_massive_array()
     {
         Livewire::visit(new class extends Component {
             public array $data = [];
@@ -1085,7 +1085,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_model_with_nested_numeric_key_does_not_create_massive_array()
+    public function test_wire_model_with_nested_numeric_key_does_not_create_massive_array()
     {
         Livewire::visit(new class extends Component {
             public array $items = [];
@@ -1108,7 +1108,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_model_with_sequential_array_still_works()
+    public function test_wire_model_with_sequential_array_still_works()
     {
         Livewire::visit(new class extends Component {
             public array $items = ['first', 'second'];
@@ -1131,7 +1131,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_model_sets_value_when_string_array_key_does_not_exist()
+    public function test_wire_model_sets_value_when_string_array_key_does_not_exist()
     {
         Livewire::visit(new class extends Component {
             public array $items = [
@@ -1175,7 +1175,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_wire_model_with_large_numeric_key_on_non_empty_array_preserves_data()
+    public function test_wire_model_with_large_numeric_key_on_non_empty_array_preserves_data()
     {
         Livewire::visit(new class extends Component {
             public array $data = ['a', 'b'];
@@ -1198,7 +1198,7 @@ class BrowserTest extends BrowserTestCase
         ;
     }
 
-    function test_queued_set_does_not_drop_updates_to_properties_that_share_its_prefix()
+    public function test_queued_set_does_not_drop_updates_to_properties_that_share_its_prefix()
     {
         Livewire::visit(new class extends Component {
             public $foo = '';

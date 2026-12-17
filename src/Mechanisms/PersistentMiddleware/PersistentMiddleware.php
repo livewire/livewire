@@ -35,7 +35,7 @@ class PersistentMiddleware extends Mechanism
     protected $lastMiddlewareRoute;
     protected $resolvedRouteModels = [];
 
-    function boot()
+    public function boot()
     {
         on('dehydrate', function ($component, $context) {
             [$path, $method] = $this->extractPathAndMethodFromRequest();
@@ -79,22 +79,22 @@ class PersistentMiddleware extends Mechanism
         });
     }
 
-    function addPersistentMiddleware($middleware)
+    public function addPersistentMiddleware($middleware)
     {
         static::$persistentMiddleware = Router::uniqueMiddleware(array_merge(static::$persistentMiddleware, (array) $middleware));
     }
 
-    function setPersistentMiddleware($middleware)
+    public function setPersistentMiddleware($middleware)
     {
         static::$persistentMiddleware = Router::uniqueMiddleware((array) $middleware);
     }
 
-    function getPersistentMiddleware()
+    public function getPersistentMiddleware()
     {
         return static::$persistentMiddleware;
     }
 
-    function getResolvedRouteModel($class, $key)
+    public function getResolvedRouteModel($class, $key)
     {
         return $this->resolvedRouteModels[$class.':'.$key] ?? null;
     }
