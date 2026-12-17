@@ -440,7 +440,7 @@ class Finder
         $leadingPath = !empty($segments) ? implode('/', $segments) . '/' : '';
 
         // Determine if emoji should be used (prefer explicit parameter, then config)
-        $useEmoji = $useEmoji ?? config('livewire.make_command.emoji', true);
+        $useEmoji ??= config('livewire.make_command.emoji', true);
         $prefix = $useEmoji ? self::ZAP : '';
 
         // Build the file path
@@ -472,7 +472,7 @@ class Finder
         $leadingPath = !empty($segments) ? implode('/', $segments) . '/' : '';
 
         // Determine if emoji should be used (prefer explicit parameter, then config)
-        $useEmoji = $useEmoji ?? config('livewire.make_command.emoji', true);
+        $useEmoji ??= config('livewire.make_command.emoji', true);
         $prefix = $useEmoji ? self::ZAP : '';
 
         // Build the directory path
