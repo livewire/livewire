@@ -9,6 +9,7 @@ use Livewire\Mechanisms\HandleComponents\Synthesizers\ArrayShapedSynth;
 use Livewire\Mechanisms\HandleComponents\Synthesizers\Synth;
 use Livewire\Mechanisms\HandleComponents\Synthesizers;
 use Livewire\Drawer\Utils;
+use Livewire\Features;
 use ReflectionUnionType;
 
 class HandleSynths extends Mechanism
@@ -24,6 +25,32 @@ class HandleSynths extends Mechanism
         Synthesizers\FloatSynth::class,
     ];
 
+    // These built-ins only match objects, so they cannot override an array snapshot.
+    private const ARRAY_COMPATIBLE_FEATURE_SYNTHS = [
+        Features\SupportFileUploads\FileUploadSynth::class,
+        Features\SupportFormObjects\FormObjectSynth::class,
+        Features\SupportLegacyModels\EloquentCollectionSynth::class,
+        Features\SupportLegacyModels\EloquentModelSynth::class,
+        Features\SupportModels\EloquentCollectionSynth::class,
+        Features\SupportModels\ModelSynth::class,
+        Features\SupportWireables\WireableSynth::class,
+    ];
+
+    protected bool $nativeArraySnapshots = false;
+
+    protected bool $hasCustomSynth = false;
+
+    public function boot()
+    {
+        $this->nativeArraySnapshots = config('livewire.native_array_snapshots', false)
+            && extension_loaded('livewire_native_snapshots');
+    }
+
+    public function usesNativeArraySnapshots(): bool
+    {
+        return $this->nativeArraySnapshots && ! $this->hasCustomSynth;
+    }
+
     // Performance optimization: Cache which synthesizer matches which type
     protected array $typeCache = [];
 
@@ -31,6 +58,10 @@ class HandleSynths extends Mechanism
     {
         foreach ((array) $synth as $class) {
             array_unshift($this->synthesizers, $class);
+
+            if (! in_array($class, self::ARRAY_COMPATIBLE_FEATURE_SYNTHS, true)) {
+                $this->hasCustomSynth = true;
+            }
         }
     }
 
