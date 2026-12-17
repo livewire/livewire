@@ -62,7 +62,7 @@ class IslandCompiler
         $result = $this->restoreBladeComments($result, $comments);
 
         for ($i=$maxNestingLevel; $i >= $currentNestingLevel; $i--) {
-            $result = preg_replace_callback('/(\[STARTISLAND:([0-9]+):' . $i . '\])\(((?:[^()]++|\((?3)\))*)\)(.*?)(\[ENDISLAND:' . $i . '\])/s', function ($matches) use ($i) {
+            $result = preg_replace_callback('/(\[STARTISLAND:([0-9]+):' . $i . '\])\(((?:[^()]++|\((?3)\))*)\)(.*?)(\[ENDISLAND:' . $i . '\])/s', function ($matches) use ($i): string {
                 $occurrence = $matches[2];
                 $innerContent = $matches[4];
                 $expression = $matches[3];
@@ -196,7 +196,7 @@ PHP;
     {
         $comments = [];
 
-        $contents = preg_replace_callback('/\{\{--(.*?)--\}\}/s', function ($match) use (&$comments) {
+        $contents = preg_replace_callback('/\{\{--(.*?)--\}\}/s', function ($match) use (&$comments): string {
             $placeholder = '[BLADE_COMMENT:' . count($comments) . ']';
             $comments[] = $match[0];
             return $placeholder;

@@ -153,7 +153,7 @@ class DuskBrowserMacros
     {
         return function ($key, $expected) {
             /** @var \Laravel\Dusk\Browser $this */
-            $this->waitUsing(6, 25, function () use ($key, $expected) {
+            $this->waitUsing(6, 25, function () use ($key, $expected): bool {
                 $search = $this->driver->executeScript('return window.location.search');
 
                 parse_str(ltrim($search, '?'), $params);
@@ -171,7 +171,7 @@ class DuskBrowserMacros
     {
         return function ($js, $expected = true) {
             /** @var \Laravel\Dusk\Browser $this */
-            $this->waitUsing(6, 25, function () use ($js, $expected) {
+            $this->waitUsing(6, 25, function () use ($js, $expected): bool {
                 return head($this->script(
                     str($js)->start('return ')
                 )) === $expected;

@@ -20,7 +20,7 @@ class PublicPropertyHydrationHooksUnitTest extends \Tests\TestCase
             ->assertSetStrict('typeOfs.allCaps', 'FOO')
             ->assertSetStrict('typeOfs.stringable', 'Illuminate\Support\Stringable')
             ->assertSetStrict('dateWithFormat', '00-01-01')
-            ->assertSetStrict('collection', function ($value) {
+            ->assertSetStrict('collection', function ($value): bool {
                 return $value->toArray() === ['foo', 'bar'];
             })
             ->assertSetStrict('allCaps', 'foo')

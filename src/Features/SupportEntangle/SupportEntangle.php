@@ -9,7 +9,7 @@ class SupportEntangle extends ComponentHook
 {
     public static function provide()
     {
-        Blade::directive('entangle', function ($expression) {
+        Blade::directive('entangle', function ($expression): string {
             return <<<EOT
             <?php if ((object) ({$expression}) instanceof \Livewire\WireDirective) : ?>window.Livewire.find('{{ \$__livewire->getId() }}').entangle('{{ {$expression}->value() }}'){{ {$expression}->hasModifier('live') ? '.live' : '' }}<?php else : ?>window.Livewire.find('{{ \$__livewire->getId() }}').entangle('{{ {$expression} }}')<?php endif; ?>
             EOT;

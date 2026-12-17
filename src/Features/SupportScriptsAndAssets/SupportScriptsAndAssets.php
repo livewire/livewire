@@ -69,7 +69,7 @@ class SupportScriptsAndAssets extends ComponentHook
             static::$nonLivewireAssets = [];
         });
 
-        $compiler->directive('script', function () use ($compiler) {
+        $compiler->directive('script', function () use ($compiler): string {
             $key = static::getUniqueBladeCompileTimeKey($compiler);
 
             return <<<PHP
@@ -80,7 +80,7 @@ class SupportScriptsAndAssets extends ComponentHook
             PHP;
         });
 
-        $compiler->directive('endscript', function () {
+        $compiler->directive('endscript', function (): string {
             return <<<PHP
                 <?php
                     \$__output = ob_get_clean();
@@ -90,7 +90,7 @@ class SupportScriptsAndAssets extends ComponentHook
             PHP;
         });
 
-        $compiler->directive('assets', function () use ($compiler) {
+        $compiler->directive('assets', function () use ($compiler): string {
             $key = static::getUniqueBladeCompileTimeKey($compiler);
 
             return <<<PHP
@@ -102,7 +102,7 @@ class SupportScriptsAndAssets extends ComponentHook
             PHP;
         });
 
-        $compiler->directive('endassets', function () {
+        $compiler->directive('endassets', function (): string {
             return <<<PHP
                 <?php
                     \$__output = ob_get_clean();

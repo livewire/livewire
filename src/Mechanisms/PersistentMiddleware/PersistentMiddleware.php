@@ -268,7 +268,7 @@ class PersistentMiddleware extends Mechanism
 
         return $middleware
             ->filter(function ($value, $key) use ($persistentMiddleware) {
-                return $persistentMiddleware->contains(function($iValue, $iKey) use ($value) {
+                return $persistentMiddleware->contains(function($iValue, $iKey) use ($value): bool {
                     // Some middlewares can be closures.
                     if (! is_string($value)) return false;
 

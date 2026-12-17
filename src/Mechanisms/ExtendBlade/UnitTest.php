@@ -54,7 +54,7 @@ class UnitTest extends \Tests\TestCase
 
     public function test_livewire_only_directives_apply_to_livewire_components_and_not_normal_blade()
     {
-        Livewire::directive('foo', function ($expression) {
+        Livewire::directive('foo', function ($expression): string {
             return 'bar';
         });
 
@@ -72,7 +72,7 @@ class UnitTest extends \Tests\TestCase
     public function test_livewire_only_precompilers_apply_to_livewire_components_and_not_normal_blade()
     {
         Livewire::precompiler(function ($string) {
-            return preg_replace_callback('/@foo/sm',  function ($matches) {
+            return preg_replace_callback('/@foo/sm',  function ($matches): string {
                 return 'bar';
             }, $string);
         });

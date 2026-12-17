@@ -10,7 +10,7 @@ class SupportBladeAttributes extends ComponentHook
 {
     static function provide()
     {
-        ComponentAttributeBag::macro('wire', function ($name) {
+        ComponentAttributeBag::macro('wire', function ($name): WireDirective {
             $entries = head((array) $this->whereStartsWith('wire:'.$name));
 
             $directive = head(array_keys($entries));

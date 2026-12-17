@@ -23,7 +23,7 @@ class SupportIslands extends ComponentHook
 
     public static function registerIslandDirective()
     {
-        Blade::directive('island', function ($expression) {
+        Blade::directive('island', function ($expression): string {
             return "<?php if (isset(\$__livewire)) echo \$__livewire->renderIslandDirective({$expression}); ?>";
         });
     }

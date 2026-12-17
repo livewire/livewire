@@ -166,7 +166,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
 
         RecordPersistentMiddlewareRoute::$paths = [];
 
-        $snapshotFor = function ($path) {
+        $snapshotFor = function ($path): string|false {
             $snapshot = Livewire::test(EmptyComponent::class)->snapshot;
 
             $snapshot['memo']['path'] = $path;

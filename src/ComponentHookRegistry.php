@@ -115,7 +115,7 @@ class ComponentHookRegistry
     }
 
     static function proxyCallToHooks($target, $method) {
-        return function (...$params) use ($target, $method) {
+        return function (...$params) use ($target, $method): \Closure {
             $forwardCallbacks = [];
 
             foreach (static::$components[$target] ?? [] as $hook) {

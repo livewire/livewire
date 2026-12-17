@@ -77,7 +77,7 @@ class SupportPagination extends ComponentHook
             return Cursor::fromEncoded($this->component->paginators[$pageName]);
         });
 
-        Paginator::currentPageResolver(function ($pageName) {
+        Paginator::currentPageResolver(function ($pageName): int {
             $this->ensurePaginatorIsInitialized($pageName);
 
             $page = $this->component->paginators[$pageName];

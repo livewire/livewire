@@ -64,7 +64,7 @@ class EnforceWebMiddlewareUnitTest extends TestCase
 
     protected function findCustomUpdateRoute()
     {
-        return collect(Route::getRoutes()->getRoutes())->first(function ($route) {
+        return collect(Route::getRoutes()->getRoutes())->first(function ($route): bool {
             return str($route->getName())->endsWith('livewire.update')
                 && $route->getName() !== 'default-livewire.update';
         });

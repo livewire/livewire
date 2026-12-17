@@ -174,7 +174,7 @@ trait HandlesValidation
         if (empty($this->getRules())) return collect();
 
         return collect($this->getRules())
-            ->filter(function ($value, $key) use ($name) {
+            ->filter(function ($value, $key) use ($name): bool {
                 return Utils::beforeFirstDot($key) === $name;
             });
     }
@@ -190,7 +190,7 @@ trait HandlesValidation
 
         return collect($this->getRules())
             ->keys()
-            ->map(function ($key) {
+            ->map(function ($key): string {
                 return (string) str($key)->before('.*');
             })->contains($dotNotatedProperty);
     }
@@ -348,7 +348,7 @@ trait HandlesValidation
         // rules that match the field, but return the rules without wildcard characters replaced,
         // so that custom attributes and messages still work as they need wildcards to work.
         $rulesForField = collect($rules)
-            ->filter(function($value, $rule) use ($field) {
+            ->filter(function($value, $rule) use ($field): bool {
                 if(! str($field)->is($rule)) {
                     return false;
                 }

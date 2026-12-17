@@ -484,7 +484,7 @@ class UnitTest extends TestCase
 
     public function test_can_authorize_defined_gates_with_array_as_argument()
     {
-        Gate::define('create-comment', function (AuthorizationUser $user, string $commentClass, AuthorizationPost $post) {
+        Gate::define('create-comment', function (AuthorizationUser $user, string $commentClass, AuthorizationPost $post): bool {
             return (int) $user->id === 1 && $post->id === 1;
         });
 
