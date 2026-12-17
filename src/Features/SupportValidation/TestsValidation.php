@@ -60,7 +60,7 @@ trait TestsValidation
         $expectedErrorKeys = (new Collection($keys))->map(fn ($value, $key) => is_int($key) ? $value : $key)->all();
         $unexpectedErrorKeys = Arr::except($this->errors()->toArray(), $expectedErrorKeys);
 
-        PHPUnit::assertSame(0, count($unexpectedErrorKeys), "Component has unexpected errors: ".implode(', ', array_keys($unexpectedErrorKeys)));
+        PHPUnit::assertCount(0, $unexpectedErrorKeys, "Component has unexpected errors: ".implode(', ', array_keys($unexpectedErrorKeys)));
 
         return $this;
     }
