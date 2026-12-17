@@ -109,14 +109,14 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        $all = $this->all();
+        $keysToReset = array_diff(array_keys($this->all()), $properties);
 
-        if (($keysToReset = array_diff(array_keys($all), $properties)) === []) {
+        if($keysToReset === []) {
             return;
         }
 
         // Convert Form objects to arrays so "Arr::has" can see their public properties...
-        $current = array_map(fn ($value) => $value instanceof Form ? get_object_vars($value) : $value, $all);
+        $current = array_map(fn ($value) => $value instanceof Form ? get_object_vars($value) : $value, $this->all());
 
         // Remember nested values that would otherwise be wiped by the top-level reset...
         $preserved = $this->only(array_filter($properties, function ($path) use ($current, $properties) {
