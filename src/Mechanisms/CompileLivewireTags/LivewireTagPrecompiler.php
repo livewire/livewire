@@ -88,8 +88,6 @@ class LivewireTagPrecompiler extends ComponentTagCompiler
                 $component = "'{$component}'";
             }
 
-            $keyInnerContent = null;
-
             if (isset($attributes['key']) || isset($attributes['wire:key'])) {
                 $keyInnerContent = $attributes['key'] ?? $attributes['wire:key'];
                 unset($attributes['key'], $attributes['wire:key']);
