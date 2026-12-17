@@ -15,9 +15,7 @@ class DataStore extends Mechanism
 
     public function set($instance, $key, $value)
     {
-        if (! isset($this->lookup[$instance])) {
-            $this->lookup[$instance] = [];
-        }
+        $this->lookup[$instance] ??= [];
 
         $this->lookup[$instance][$key] = $value;
     }
@@ -72,13 +70,9 @@ class DataStore extends Mechanism
 
     public function push($instance, $key, $value, $iKey = null)
     {
-        if (! isset($this->lookup[$instance])) {
-            $this->lookup[$instance] = [];
-        }
+        $this->lookup[$instance] ??= [];
 
-        if (! isset($this->lookup[$instance][$key])) {
-            $this->lookup[$instance][$key] = [];
-        }
+        $this->lookup[$instance][$key] ??= [];
 
         if ($iKey) {
             $this->lookup[$instance][$key][$iKey] = $value;

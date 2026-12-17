@@ -98,7 +98,7 @@ class ComponentHookRegistry
 
     static public function initializeHook($hook, $target)
     {
-        if (! isset(static::$components[$target])) static::$components[$target] = [];
+        static::$components[$target] ??= [];
 
         $hook = new $hook;
 

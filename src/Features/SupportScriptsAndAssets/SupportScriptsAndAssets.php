@@ -49,7 +49,7 @@ class SupportScriptsAndAssets extends ComponentHook
         // number of already compiled directives here...
         $viewPath = crc32($compiler->getPath() ?? '');
 
-        if (! isset(static::$countersByViewPath[$viewPath])) static::$countersByViewPath[$viewPath] = 0;
+        static::$countersByViewPath[$viewPath] ??= 0;
 
         $key = $viewPath.'-'.static::$countersByViewPath[$viewPath];
 
