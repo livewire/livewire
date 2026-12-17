@@ -14,7 +14,7 @@ class TestCase extends \Orchestra\Testbench\Dusk\TestCase
 {
     public function setUp(): void
     {
-        $this->afterApplicationCreated(function () {
+        $this->afterApplicationCreated(function (): void {
             $this->makeACleanSlate();
 
             if (env('DUSK_HEADLESS_DISABLED', false) == false) {
@@ -22,7 +22,7 @@ class TestCase extends \Orchestra\Testbench\Dusk\TestCase
             }
         });
 
-        $this->beforeApplicationDestroyed(function () {
+        $this->beforeApplicationDestroyed(function (): void {
             $this->makeACleanSlate();
         });
 

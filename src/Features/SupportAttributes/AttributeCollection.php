@@ -15,14 +15,14 @@ class AttributeCollection extends Collection
         $reflected = new ReflectionObject($subTarget ?? $component);
 
         foreach (static::getClassAttributesRecursively($reflected) as $attribute) {
-            $instance->push(tap($attribute->newInstance(), function ($attribute) use ($component, $subTarget) {
+            $instance->push(tap($attribute->newInstance(), function ($attribute) use ($component, $subTarget): void {
                 $attribute->__boot($component, AttributeLevel::ROOT, null, null, $subTarget);
             }));
         }
 
         foreach ($reflected->getMethods() as $method) {
             foreach ($method->getAttributes(Attribute::class, ReflectionAttribute::IS_INSTANCEOF) as $attribute) {
-                $instance->push(tap($attribute->newInstance(), function ($attribute) use ($component, $method, $propertyNamePrefix, $subTarget) {
+                $instance->push(tap($attribute->newInstance(), function ($attribute) use ($component, $method, $propertyNamePrefix, $subTarget): void {
                     $attribute->__boot($component, AttributeLevel::METHOD, $propertyNamePrefix . $method->getName(), $method->getName(), $subTarget);
                 }));
             }
@@ -30,7 +30,7 @@ class AttributeCollection extends Collection
 
         foreach ($reflected->getProperties() as $property) {
             foreach ($property->getAttributes(Attribute::class, ReflectionAttribute::IS_INSTANCEOF) as $attribute) {
-                $instance->push(tap($attribute->newInstance(), function ($attribute) use ($component, $property, $propertyNamePrefix, $subTarget) {
+                $instance->push(tap($attribute->newInstance(), function ($attribute) use ($component, $property, $propertyNamePrefix, $subTarget): void {
                     $attribute->__boot($component, AttributeLevel::PROPERTY, $propertyNamePrefix . $property->getName(), $property->getName(), $subTarget);
                 }));
             }

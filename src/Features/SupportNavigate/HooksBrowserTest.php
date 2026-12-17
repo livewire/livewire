@@ -12,7 +12,7 @@ class HooksBrowserTest extends \Tests\BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             View::addNamespace('test-views', __DIR__ . '/test-views');
 
             Livewire::component('page', NthPage::class);
@@ -23,7 +23,7 @@ class HooksBrowserTest extends \Tests\BrowserTestCase
 
     public function test_navigation_triggers_lifecycle_hooks()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/page')
                 ->assertScript('return window.__hooks[0].name === "livewire:navigated"')
@@ -38,7 +38,7 @@ class HooksBrowserTest extends \Tests\BrowserTestCase
 
     public function test_back_and_forward_button_triggers_the_same_lifecycle_hooks_as_a_normal_navigate()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/page')
                 ->assertScript('return window.__hooks[0].name === "livewire:navigated"')
@@ -61,7 +61,7 @@ class HooksBrowserTest extends \Tests\BrowserTestCase
 
     public function test_back_button_hook_contains_info_about_caching_after_the_cache_runs_out()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/page')
                 ->waitForNavigate()->click('@link.to.2')

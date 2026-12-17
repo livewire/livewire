@@ -33,7 +33,7 @@ class EnforceWebMiddlewareUnitTest extends TestCase
 
     public function test_web_middleware_is_detected_from_route_group(): void
     {
-        Route::middleware('web')->group(function () {
+        Route::middleware('web')->group(function (): void {
             Livewire::setUpdateRoute(function ($handle) {
                 return Route::post('/custom/livewire/update', $handle);
             });

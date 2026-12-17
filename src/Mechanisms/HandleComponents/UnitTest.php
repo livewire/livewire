@@ -246,7 +246,7 @@ class UnitTest extends \Tests\TestCase
             new class extends \Tests\TestComponent { },
             ['data-foo' => 'bar']
         )
-        ->tap(function ($component) {
+        ->tap(function ($component): void {
             $this->assertEquals(['data-foo' => 'bar'], $component->instance()->getHtmlAttributes());
         });
     }

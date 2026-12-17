@@ -30,7 +30,7 @@ class UnitTest extends \Tests\TestCase
         app()->forgetInstance('blade.compiler');
         Facade::clearResolvedInstance('blade.compiler');
 
-        app()->resolving('blade.compiler', function ($compiler) {
+        app()->resolving('blade.compiler', function ($compiler): void {
             // If we resolve the blade compiler from the container we would get a different path...
             $compiler->setPath(base_path('wrong-path.blade.php'));
         });
@@ -263,7 +263,7 @@ class NormalExceptionIsThrownInViewStub extends Component
     public function render()
     {
         return app('view')->make('execute-callback', [
-            'callback' => function () {
+            'callback' => function (): void {
                 throw new Exception();
             },
         ]);
@@ -275,7 +275,7 @@ class LivewireExceptionIsThrownInViewStub extends Component
     public function render()
     {
         return app('view')->make('execute-callback', [
-            'callback' => function () {
+            'callback' => function (): void {
                 throw new SomeCustomLivewireException();
             },
         ]);

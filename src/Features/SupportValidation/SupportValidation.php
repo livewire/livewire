@@ -16,7 +16,7 @@ class SupportValidation extends ComponentHook
     {
         static::$view = null;
 
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$view = null;
         });
     }
@@ -34,7 +34,7 @@ class SupportValidation extends ComponentHook
 
         $revert = Utils::shareWithViews('errors', $errors);
 
-        return function () use ($revert) {
+        return function () use ($revert): void {
             // After the component has rendered, let's revert our global
             // sharing of the "errors" variable with blade views...
             $revert();
@@ -47,7 +47,7 @@ class SupportValidation extends ComponentHook
 
         $revert = Utils::shareWithViews('errors', $errors);
 
-        return function () use ($revert) {
+        return function () use ($revert): void {
             $revert();
         };
     }

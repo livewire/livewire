@@ -32,7 +32,7 @@ class SupportTesting extends ComponentHook
         // changes. See https://github.com/livewire/livewire/issues/10262.
         if (! class_exists(\Illuminate\Support\Facades\ParallelTesting::class)) return;
 
-        \Illuminate\Support\Facades\ParallelTesting::setUpTestCase(function () {
+        \Illuminate\Support\Facades\ParallelTesting::setUpTestCase(function (): void {
             if (! app()->resolved('livewire.compiler')) return;
 
             app('livewire.compiler')->cacheManager->cacheDirectory =

@@ -12,7 +12,7 @@ class SupportDisablingBackButtonCache extends ComponentHook
 
     public static function provide()
     {
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$disableBackButtonCache = false;
         });
 

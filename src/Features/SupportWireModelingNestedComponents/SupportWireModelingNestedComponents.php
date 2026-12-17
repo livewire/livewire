@@ -19,7 +19,7 @@ class SupportWireModelingNestedComponents extends ComponentHook
         // with wire:model on it, and that child has already been mounted
         // in a previous request, capture the value being passed in so we
         // can later set the child's property if it exists in this request.
-        on('mount.stub', function ($tag, $id, $params, $parent, $key, $slots, $attributes) {
+        on('mount.stub', function ($tag, $id, $params, $parent, $key, $slots, $attributes): void {
             $outer = collect($attributes)->first(function ($value, $key) {
                 return str($key)->startsWith('wire:model');
             });
@@ -56,7 +56,7 @@ class SupportWireModelingNestedComponents extends ComponentHook
 
     public function render($view, $data)
     {
-        return function ($html, $replaceHtml) {
+        return function ($html, $replaceHtml): void {
             $bindings = $this->storeGet('bindings', false);
             $directives = $this->storeGet('bindings-directives', false);
 

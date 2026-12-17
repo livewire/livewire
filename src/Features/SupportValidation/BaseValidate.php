@@ -86,7 +86,7 @@ class BaseValidate extends LivewireAttribute
     {
         if ($this->onUpdate === false) return;
 
-        return function () use ($fullPath) {
+        return function () use ($fullPath): void {
             // If this attribute is added to a "form object", we want to run
             // the validateOnly method on the form object, not the base component...
             $target = $this->subTarget ?: $this->component;
@@ -100,7 +100,7 @@ class BaseValidate extends LivewireAttribute
 
             // Here we have to run the form object validator from the context
             // of the base "wrapped" component so that validation works...
-            wrap($this->component)->tap(function () use ($target, $name) {
+            wrap($this->component)->tap(function () use ($target, $name): void {
                 $target->validateOnly($name);
             });
         };

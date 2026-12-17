@@ -31,7 +31,7 @@ class SupportNestedComponentListeners extends ComponentHook
 
     public function render($view, $data)
     {
-        return function ($html, $replaceHtml) {
+        return function ($html, $replaceHtml): void {
             $attributes = $this->storeGet('generatedAttributes', false);
 
             if (! $attributes) return;

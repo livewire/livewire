@@ -7,7 +7,7 @@ use function Livewire\trigger;
 class BrowserTestCase extends TestCase
 {
     public static function tweakApplicationHook() {
-        return function () {};
+        return function (): void {};
     }
 
     public function setUp(): void

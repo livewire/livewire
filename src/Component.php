@@ -115,7 +115,7 @@ abstract class Component
     {
         $value = 'noneset';
 
-        $returnValue = function ($newValue) use (&$value) {
+        $returnValue = function ($newValue) use (&$value): void {
             $value = $newValue;
         };
 
@@ -139,7 +139,7 @@ abstract class Component
     {
         $value = 'noneset';
 
-        $returnValue = function ($newValue) use (&$value) {
+        $returnValue = function ($newValue) use (&$value): void {
             $value = $newValue;
         };
 

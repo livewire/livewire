@@ -9,7 +9,7 @@ class SupportAttributes extends ComponentHook
 {
     function boot(...$params)
     {
-        $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
+        $this->getLivewireAttributes()->each(function ($attribute) use ($params): void {
             if (method_exists($attribute, 'boot')) {
                 $attribute->boot(...$params);
             }
@@ -18,7 +18,7 @@ class SupportAttributes extends ComponentHook
 
     function mount(...$params)
     {
-        $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
+        $this->getLivewireAttributes()->each(function ($attribute) use ($params): void {
             if (method_exists($attribute, 'mount')) {
                 $attribute->mount(...$params);
             }
@@ -27,7 +27,7 @@ class SupportAttributes extends ComponentHook
 
     function hydrate(...$params)
     {
-        $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
+        $this->getLivewireAttributes()->each(function ($attribute) use ($params): void {
             if (method_exists($attribute, 'hydrate')) {
                 $attribute->hydrate(...$params);
             }
@@ -46,7 +46,7 @@ class SupportAttributes extends ComponentHook
                 }
             });
 
-        return function (...$params) use ($callbacks) {
+        return function (...$params) use ($callbacks): void {
             foreach ($callbacks as $callback) {
                 if (is_callable($callback)) $callback(...$params);
             }
@@ -64,7 +64,7 @@ class SupportAttributes extends ComponentHook
                 }
             });
 
-        return function (...$params) use ($callbacks) {
+        return function (...$params) use ($callbacks): void {
             foreach ($callbacks as $callback) {
                 if (is_callable($callback)) $callback(...$params);
             }
@@ -80,7 +80,7 @@ class SupportAttributes extends ComponentHook
                 }
             });
 
-        return function (...$params) use ($callbacks) {
+        return function (...$params) use ($callbacks): void {
             foreach ($callbacks as $callback) {
                 if (is_callable($callback)) {
                     $callback(...$params);
@@ -91,7 +91,7 @@ class SupportAttributes extends ComponentHook
 
     function dehydrate(...$params)
     {
-        $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
+        $this->getLivewireAttributes()->each(function ($attribute) use ($params): void {
             if (method_exists($attribute, 'dehydrate')) {
                 $attribute->dehydrate(...$params);
             }
@@ -100,7 +100,7 @@ class SupportAttributes extends ComponentHook
 
     function destroy(...$params)
     {
-        $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
+        $this->getLivewireAttributes()->each(function ($attribute) use ($params): void {
             if (method_exists($attribute, 'destroy')) {
                 $attribute->destroy(...$params);
             }
@@ -109,7 +109,7 @@ class SupportAttributes extends ComponentHook
 
     function exception(...$params)
     {
-        $this->getLivewireAttributes()->each(function ($attribute) use ($params) {
+        $this->getLivewireAttributes()->each(function ($attribute) use ($params): void {
             if (method_exists($attribute, 'exception')) {
                 $attribute->exception(...$params);
             }

@@ -10,7 +10,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             app('livewire.finder')->addNamespace('testns', viewPath: __DIR__ . '/fixtures');
 
             Route::get('/test-module.js', function () {

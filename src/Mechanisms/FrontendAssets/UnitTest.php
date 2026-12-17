@@ -208,7 +208,7 @@ class UnitTest extends \Tests\TestCase
         config()->set('app.debug', false);
         config()->set('app.asset_url', 'https://example.com/');
 
-        $manager = $this->partialMock(LivewireManager::class, function ($mock) {
+        $manager = $this->partialMock(LivewireManager::class, function ($mock): void {
             $mock->shouldReceive('isRunningServerless')
                 ->once()
                 ->andReturn(true);

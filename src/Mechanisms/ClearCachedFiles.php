@@ -13,7 +13,7 @@ class ClearCachedFiles extends Mechanism
         ];
 
         if (app()->runningInConsole()) {
-            app('events')->listen(\Illuminate\Console\Events\CommandFinished::class, function ($event) use ($eventCommands) {
+            app('events')->listen(\Illuminate\Console\Events\CommandFinished::class, function ($event) use ($eventCommands): void {
                 if (in_array($event->command, $eventCommands) && $event->exitCode === 0) {
                     app('livewire.compiler')->clearCompiled($event->output);
                 }

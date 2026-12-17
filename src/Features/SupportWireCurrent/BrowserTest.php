@@ -13,7 +13,7 @@ class BrowserTest extends BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             View::addNamespace('test-views', __DIR__ . '/test-views');
 
             Livewire::component('first-page', FirstPage::class);
@@ -29,7 +29,7 @@ class BrowserTest extends BrowserTestCase
 
     public function test_wire_current_matches_urls_properly()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->waitForText('On first')
@@ -114,7 +114,7 @@ class BrowserTest extends BrowserTestCase
 
     public function test_wire_current_supports_adding_data_current_attribute()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/first')
                 ->waitForText('On first')
@@ -151,7 +151,7 @@ class BrowserTest extends BrowserTestCase
 
     public function test_wire_current_works_inside_a_component_and_after_an_update()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/wire-current-inside-component')
                 ->waitForText('Current Page')

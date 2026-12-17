@@ -118,7 +118,7 @@ class EloquentCollectionSynth extends Synth implements ArrayShapedSynth
 
         $connection = $collection->first()->getConnectionName();
 
-        $collection->each(function ($model) use ($connection) {
+        $collection->each(function ($model) use ($connection): void {
             // If there is no connection name, it must be a new model so continue.
             if (is_null($model->getConnectionName())) {
                 return;

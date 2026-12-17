@@ -10,7 +10,7 @@ class Test extends TestCase
     {
         $this->markTestSkipped(); // @todo: not settled on V3 hooks yet...
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 /**
                  * element root is DOM diffed
@@ -22,7 +22,7 @@ class Test extends TestCase
                 /**
                  * element inserted in the middle moves subsequent elements instead of removing them
                  */
-                ->tap(function ($b) { $b->script([
+                ->tap(function ($b): void { $b->script([
                     'window.elementWasRemoved = false',
                     "Livewire.hook('element.removed', () => { window.elementWasRemoved = true })",
                 ]);})
@@ -32,7 +32,7 @@ class Test extends TestCase
                 /**
                  * element inserted before element with same tag name is handled as if they were different.
                  */
-                ->tap(function ($b) { $b->script([
+                ->tap(function ($b): void { $b->script([
                     'window.lastAddedElement = false',
                     "Livewire.hook('element.init', ({ el )} => { window.lastAddedElement = el })",
                 ]);})
@@ -47,7 +47,7 @@ class Test extends TestCase
                 ->assertScript('Livewire.components.components()[0].morphChanges.removed.length', 0)
 
 
-                ->tap(function ($b) { $b->script([
+                ->tap(function ($b): void { $b->script([
                     'window.lastAddedElement = false',
                     'window.lastUpdatedElement = false',
                     "Livewire.hook('element.updated', el => { window.lastUpdatedElement = el })",

@@ -16,7 +16,7 @@ class BrowserTest extends BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             Livewire::addPersistentMiddleware(RedirectLivewireUpdateToHtml::class);
 
             Route::get('/redirected-livewire-update', RedirectedLivewireUpdatePage::class)
@@ -322,7 +322,7 @@ class BrowserTest extends BrowserTestCase
 
     public function test_http_redirects_from_livewire_update_requests_do_not_continue_processing_redirected_html()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/redirected-livewire-update')
                 ->waitForLivewireToLoad()

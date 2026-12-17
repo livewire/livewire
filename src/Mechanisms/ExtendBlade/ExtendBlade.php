@@ -69,7 +69,7 @@ class ExtendBlade extends Mechanism
         app()->singleton(DeterministicBladeKeys::class);
 
         // Reset this singleton between tests and Octane requests...
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             app()->singleton(DeterministicBladeKeys::class);
 
             static::$livewireComponents = [];
@@ -109,7 +109,7 @@ class ExtendBlade extends Mechanism
 
                     invade(app('blade.compiler'))->customDirectives = $customDirectives;
 
-                    $removals[] = function () use ($name) {
+                    $removals[] = function () use ($name): void {
                         $customDirectives = app('blade.compiler')->getCustomDirectives();
 
                         unset($customDirectives[$name]);
@@ -125,7 +125,7 @@ class ExtendBlade extends Mechanism
 
                     invade(app('blade.compiler'))->precompilers = $precompilers;
 
-                    $removals[] = function () use ($handler) {
+                    $removals[] = function () use ($handler): void {
                         $precompilers = invade(app('blade.compiler'))->precompilers;
 
                         $index = array_search($handler, $precompilers);
@@ -140,7 +140,7 @@ class ExtendBlade extends Mechanism
             }
         }
 
-        return function () use ($removals) {
+        return function () use ($removals): void {
             while ($removals) array_pop($removals)();
         };
     }

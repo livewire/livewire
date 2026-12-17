@@ -18,7 +18,7 @@ class Test extends TestCase
 
     public function test_route_bound_properties_are_synced_with_browser_history()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser->visit(route('sync-history', ['step' => 1], false))
                 ->waitForText('Step 1 Active');
 
@@ -33,7 +33,7 @@ class Test extends TestCase
 
     public function test_route_bound_properties_are_synced_with_browser_history_when_no_query_string_is_present()
     {
-        $this->browse(function(Browser $browser) {
+        $this->browse(function(Browser $browser): void {
             $browser->visit(route('sync-history-without-query-string', [ 'step' => 1 ], false))->waitForText('Step 1 Active');
 
             $browser->waitForLivewire()->click('@step-2')->assertRouteIs('sync-history-without-query-string', [ 'step' => 2 ]);
@@ -44,7 +44,7 @@ class Test extends TestCase
 
     public function test_that_query_bound_properties_are_synced_with_browser_history()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser->visit(route('sync-history', ['step' => 1], false))
                 ->waitForText('Help is currently disabled')
                 ->assertQueryStringHas('showHelp', 'false');
@@ -68,7 +68,7 @@ class Test extends TestCase
 
     public function test_that_route_and_query_bound_properties_can_both_be_synced_with_browser_history()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser->visit(route('sync-history', ['step' => 1], false))
                 ->waitForText('Step 1 Active')
                 ->waitForText('Help is currently disabled')
@@ -102,7 +102,7 @@ class Test extends TestCase
 
     public function test_that_query_updates_from_child_components_can_coexist()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser->visit(route('sync-history', ['step' => 1], false))
                 ->waitForText('Step 1 Active')
                 ->waitForText('Dark mode is currently disabled')
@@ -137,7 +137,7 @@ class Test extends TestCase
 
     public function test_that_if_a_parameter_comes_in_from_the_route_and_doesnt_have_a_matching_property_things_dont_break()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser->visit(route('sync-history-without-mount', ['id' => 1], false))
                 ->assertSeeIn('@output', '1')
                 ->waitForLivewire()->click('@button')
@@ -147,7 +147,7 @@ class Test extends TestCase
 
     public function test_that_we_are_not_leaking_old_components_into_history_state_on_refresh()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser->visit(route('sync-history', ['step' => 1], false))
                 ->assertScript('Object.keys(window.history.state.livewire).length', 2)
                 ->refresh()
@@ -157,7 +157,7 @@ class Test extends TestCase
 
     public function test_that_livewire_does_not_overwrite_existing_history_state()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser->visit(route('sync-history', ['step' => 1], false))
                 ->script('window.history.pushState({ ...window.history.state, userHistoryState: { foo: "bar" }}, document.title)');
 
@@ -168,7 +168,7 @@ class Test extends TestCase
 
     public function test_that_we_are_not_setting_history_state_unless_there_are_route_bound_params_or_query_string_properties()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, DeferComponent::class)
                 ->assertScript('history.state', null)
             ;
@@ -177,7 +177,7 @@ class Test extends TestCase
 
     public function test_that_changing_a_radio_multiple_times_and_hitting_back_multiple_times_works()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, SingleRadioComponent::class)
                 ->waitForLivewire()->radio('@foo.bar', 'bar')
                 ->assertRadioSelected('@foo.bar', 'bar')
@@ -212,7 +212,7 @@ class Test extends TestCase
 
     public function test_that_alpine_watchers_used_by_entangle_are_fired_when_back_button_is_hit()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, ComponentWithAlpineEntangle::class)
                 ->assertSeeIn('@blade.output', '1')
                 ->assertSeeIn('@alpine.output', 'bar')
@@ -229,7 +229,7 @@ class Test extends TestCase
 
     public function test_optional_route_bound_properties_are_synced_with_browser_history()
     {
-        $this->browse(function(Browser $browser) {
+        $this->browse(function(Browser $browser): void {
             $browser->visit(route('sync-history-with-optional-parameter', [], false))
                 ->waitForText('Activate Step 1')
                 ->waitForLivewire()

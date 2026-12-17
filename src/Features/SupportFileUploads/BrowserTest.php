@@ -54,12 +54,12 @@ class BrowserTest extends \Tests\BrowserTestCase
         ->attach('@upload', __DIR__ . '/browser_test_image.png')
         ->waitFor('@preview')
         ->assertVisible('@preview')
-        ->tap(function () {
+        ->tap(function (): void {
             Storage::disk('tmp-for-tests')->assertMissing('photos/photo.png');
         })
         ->waitForLivewire()
         ->click('@save')
-        ->tap(function () {
+        ->tap(function (): void {
             Storage::disk('tmp-for-tests')->assertExists('photos/photo.png');
         })
         ;
@@ -301,14 +301,14 @@ class BrowserTest extends \Tests\BrowserTestCase
         // One full mount/teardown cycle so any one-time registrations have happened...
         ->waitForLivewire()->click('@toggle')
         ->waitForLivewire()->click('@toggle')
-        ->tap(function ($b) use (&$cleanupsAfterFirstCycle) {
+        ->tap(function ($b) use (&$cleanupsAfterFirstCycle): void {
             $cleanupsAfterFirstCycle = $b->script('return window.Livewire.all()[0].cleanups.length')[0];
         })
         ->waitForLivewire()->click('@toggle')
         ->waitForLivewire()->click('@toggle')
         ->waitForLivewire()->click('@toggle')
         ->waitForLivewire()->click('@toggle')
-        ->tap(function ($b) use (&$cleanupsAfterFirstCycle) {
+        ->tap(function ($b) use (&$cleanupsAfterFirstCycle): void {
             $cleanupsAfterThreeMoreCycles = $b->script('return window.Livewire.all()[0].cleanups.length')[0];
 
             // Before the fix, every mount/teardown of the file input left a component-lifetime
@@ -404,7 +404,7 @@ class BrowserTest extends \Tests\BrowserTestCase
     {
         // Signs under https, then swaps https:// for http:// on the URL —
         // simulating a proxy Laravel doesn't trust to report its real origin.
-        $this->beforeServingApplication(function () {
+        $this->beforeServingApplication(function (): void {
             Storage::persistentFake('tmp-for-tests');
 
             GenerateSignedUploadUrlFacade::swap(new class extends GenerateSignedUploadUrl {
@@ -423,7 +423,7 @@ class BrowserTest extends \Tests\BrowserTestCase
             Route::get('/https-signed-upload', HttpsSignedUploadComponent::class)->middleware('web');
         });
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser->visit('/https-signed-upload')
                 ->assertMissing('@preview')
                 ->attach('@upload', __DIR__ . '/browser_test_image.png')

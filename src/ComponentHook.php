@@ -28,7 +28,7 @@ abstract class ComponentHook
 
         if (method_exists($this, 'update')) $callbacks[] = $this->update($propertyName, $fullPath, $newValue);
 
-        return function (...$params) use ($callbacks) {
+        return function (...$params) use ($callbacks): void {
             foreach ($callbacks as $callback) {
                 if (is_callable($callback)) $callback(...$params);
             }
@@ -40,7 +40,7 @@ abstract class ComponentHook
 
         if (method_exists($this, 'call')) $callbacks[] = $this->call($method, $params, $returnEarly, $metadata, $componentContext);
 
-        return function (...$params) use ($callbacks) {
+        return function (...$params) use ($callbacks): void {
             foreach ($callbacks as $callback) {
                 if (is_callable($callback)) $callback(...$params);
             }
@@ -52,7 +52,7 @@ abstract class ComponentHook
 
         if (method_exists($this, 'render')) $callbacks[] = $this->render(...$params);
 
-        return function (...$params) use ($callbacks) {
+        return function (...$params) use ($callbacks): void {
             foreach ($callbacks as $callback) {
                 if (is_callable($callback)) $callback(...$params);
             }
@@ -64,7 +64,7 @@ abstract class ComponentHook
 
         if (method_exists($this, 'renderIsland')) $callbacks[] = $this->renderIsland(...$params);
 
-        return function (...$params) use ($callbacks) {
+        return function (...$params) use ($callbacks): void {
             foreach ($callbacks as $callback) {
                 if (is_callable($callback)) $callback(...$params);
             }
@@ -76,7 +76,7 @@ abstract class ComponentHook
 
         if (method_exists($this, 'renderPlaceholder')) $callbacks[] = $this->renderPlaceholder(...$params);
 
-        return function (...$params) use ($callbacks) {
+        return function (...$params) use ($callbacks): void {
             foreach ($callbacks as $callback) {
                 if (is_callable($callback)) $callback(...$params);
             }

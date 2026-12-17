@@ -14,7 +14,7 @@ class Test extends TestCase
 
         File::makeDirectory($this->livewireClassesPath('App'), 0755, true);
 
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $browser->visit(route('load-dynamic-component', [], false))
                 ->waitForText('Step 1 Active')
                 ->waitFor('#click_me')

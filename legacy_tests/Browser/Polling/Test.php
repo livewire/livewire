@@ -40,10 +40,10 @@ class Test extends BrowserTestCase
             ->waitForLivewire()->click('@enable')
             ->assertSeeIn('@output', '2')
             ->assertAttributeMissing('@poll-element', 'data-loading') // Poll should not add data-loading
-            ->waitForLivewire(function () {}) // Wait for the next Livewire roundtrip
+            ->waitForLivewire(function (): void {}) // Wait for the next Livewire roundtrip
             ->assertSeeIn('@output', '3')
             ->assertAttributeMissing('@poll-element', 'data-loading') // Still no data-loading
-            ->waitForLivewire(function () {})
+            ->waitForLivewire(function (): void {})
             ->assertSeeIn('@output', '4')
             ->assertAttributeMissing('@poll-element', 'data-loading') // Still no data-loading
 
@@ -60,13 +60,13 @@ class Test extends BrowserTestCase
              */
             ->waitForLivewire()->click('@enable')
             ->assertSeeIn('@output', '6')
-            ->waitForLivewire(function () {})
+            ->waitForLivewire(function (): void {})
             ->assertSeeIn('@output', '7')
             ->offline()
             ->pause('500')
             ->assertSeeIn('@output', '7')
             ->online()
-            ->waitForLivewire(function () {})
+            ->waitForLivewire(function (): void {})
             ->assertSeeIn('@output', '8')
         ;
     }

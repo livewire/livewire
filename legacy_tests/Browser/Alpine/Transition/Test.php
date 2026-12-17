@@ -17,7 +17,7 @@ class Test extends TestCase
 
     public function test_dollar_sign_wire()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, DollarSignWireComponent::class);
 
             $this->runThroughTransitions($browser);
@@ -30,7 +30,7 @@ class Test extends TestCase
 
     public function test_entangle()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, EntangleComponent::class);
 
             $this->runThroughTransitions($browser);
@@ -43,7 +43,7 @@ class Test extends TestCase
 
     public function test_dot_defer()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, EntangleDeferComponent::class);
 
             // Because this is .defer, we want to mix Alpine and Livewire toggles.

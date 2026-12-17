@@ -14,7 +14,7 @@ class EagerLoadingBrowserTest extends TestCase
 
     public function test_it_restores_eloquent_colletion_eager_loaded_relations_on_hydrate()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, EagerLoadComponent::class)
                     ->assertSeeIn('@posts-comments-relation-loaded', 'true')
                     ->waitForLivewire()->click('@refresh-server')
@@ -25,7 +25,7 @@ class EagerLoadingBrowserTest extends TestCase
 
     public function test_models_without_eager_loaded_relations_are_not_affected()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, EagerLoadComponent::class)
                     ->assertSeeIn('@comments-has-no-relations', 'true')
                     ->waitForLivewire()->click('@refresh-server')

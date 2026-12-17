@@ -29,7 +29,7 @@ trait SupportsSafari
 
         static::$safariProcess->start();
 
-        static::afterClass(function () {
+        static::afterClass(function (): void {
             if (static::$safariProcess) {
                 static::$safariProcess->stop();
             }

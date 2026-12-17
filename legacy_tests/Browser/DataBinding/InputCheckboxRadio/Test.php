@@ -9,7 +9,7 @@ class Test extends TestCase
 {
     public function test()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 /**
                  * Has initial value.
@@ -46,7 +46,7 @@ class Test extends TestCase
 
     public function test_checkboxes_fuzzy_match_integer_values()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, CheckboxesWithIntsComponent::class)
                 // ->tinker()
                 ->assertNotChecked('@int1')

@@ -158,7 +158,7 @@ class UnitTest extends TestCase
         $html = '<div><p><div>nested</div></p></div>';
 
         // Convert warnings to exceptions so the test fails if any are emitted...
-        set_error_handler(function ($severity, $message) {
+        set_error_handler(function ($severity, $message): void {
             throw new \ErrorException($message, 0, $severity);
         }, E_WARNING);
 

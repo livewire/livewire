@@ -12,7 +12,7 @@ class JsonSerializationBrowserTest extends BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             config(['session.serialization' => 'json']);
         };
     }

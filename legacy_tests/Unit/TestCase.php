@@ -12,11 +12,11 @@ class TestCase extends BaseTestCase
 {
     public function setUp(): void
     {
-        $this->afterApplicationCreated(function () {
+        $this->afterApplicationCreated(function (): void {
             $this->makeACleanSlate();
         });
 
-        $this->beforeApplicationDestroyed(function () {
+        $this->beforeApplicationDestroyed(function (): void {
             $this->makeACleanSlate();
         });
 

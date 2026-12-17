@@ -46,7 +46,7 @@ class BaseModelable extends LivewireAttribute
         if ($this->storeGet('hasBeenSeeded', false)) {
             $oldValue = $this->getValue();
 
-            return function () use ($oldValue) {
+            return function () use ($oldValue): void {
                 $this->setValue($oldValue);
             };
         }

@@ -15,7 +15,7 @@ class CspNavigateBrowserTest extends BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             config(['livewire.csp_safe' => true]);
 
             View::addNamespace('csp-test-views', __DIR__ . '/test-views');
@@ -43,7 +43,7 @@ class CspNavigateBrowserTest extends BrowserTestCase
 
     public function test_wire_navigate_does_not_trigger_csp_violations()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/csp-first')
                 ->assertSee('On CSP first')
@@ -57,7 +57,7 @@ class CspNavigateBrowserTest extends BrowserTestCase
 
     public function test_wire_navigate_back_button_does_not_trigger_csp_violations()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/csp-first')
                 ->assertSee('On CSP first')
@@ -74,7 +74,7 @@ class CspNavigateBrowserTest extends BrowserTestCase
 
     public function test_wire_navigate_only_applies_the_page_nonce_to_nonces_the_response_authorized()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/csp-first')
                 ->assertSee('On CSP first')
@@ -90,7 +90,7 @@ class CspNavigateBrowserTest extends BrowserTestCase
 
     public function test_wire_navigate_back_button_only_applies_the_page_nonce_to_nonces_the_response_authorized()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/csp-mixed')
                 ->assertSee('On CSP mixed')
@@ -109,7 +109,7 @@ class CspNavigateBrowserTest extends BrowserTestCase
 
     public function test_lazy_loaded_assets_do_not_trigger_csp_violations()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/csp-lazy')
                 ->waitForText('Lazy child loaded')

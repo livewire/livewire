@@ -10,7 +10,7 @@ class BrowserTest extends BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             config(['livewire.csp_safe' => true]);
         };
     }

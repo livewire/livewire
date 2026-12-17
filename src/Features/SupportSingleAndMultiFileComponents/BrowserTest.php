@@ -9,7 +9,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             app('livewire.finder')->addLocation(viewPath: __DIR__ . '/fixtures');
         };
     }

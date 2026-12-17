@@ -92,7 +92,7 @@ class BrowserTest extends \Tests\BrowserTestCase
             }
         ])
             // We just want to assert that `$wire.$errors` returns the same values as the backend equivalent...
-            ->tap(function ($browser) {
+            ->tap(function ($browser): void {
                 $this->assertEquals($browser->text('@backend-messages'), $browser->text('@frontend-messages'));
                 $this->assertEquals($browser->text('@backend-keys'), $browser->text('@frontend-keys'));
                 $this->assertEquals($browser->text('@backend-has'), $browser->text('@frontend-has'));
@@ -109,7 +109,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
             // Actually run validation and ensure they match...
             ->waitForLivewire()->click('@save')
-            ->tap(function ($browser) {
+            ->tap(function ($browser): void {
                 $this->assertEquals($browser->text('@backend-messages'), $browser->text('@frontend-messages'));
                 $this->assertEquals($browser->text('@backend-keys'), $browser->text('@frontend-keys'));
                 $this->assertEquals($browser->text('@backend-has'), $browser->text('@frontend-has'));
