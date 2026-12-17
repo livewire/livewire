@@ -46,10 +46,7 @@ class DuskBrowserMacros
             /** @var \Laravel\Dusk\Browser $this */
             $fullSelector = $this->resolver->format($selector);
 
-            PHPUnit::assertTrue(
-                is_null($this->resolver->find($selector)),
-                "Element [{$fullSelector}] is present."
-            );
+            PHPUnit::assertNull($this->resolver->find($selector), "Element [{$fullSelector}] is present.");
 
             return $this;
         };

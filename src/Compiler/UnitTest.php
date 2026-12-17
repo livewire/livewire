@@ -477,14 +477,14 @@ class UnitTest extends \Tests\TestCase
         $compiler->compile(__DIR__ . '/Fixtures/sfc-component.blade.php');
 
         // Verify the directories exist
-        $this->assertTrue(is_dir($this->cacheDir . '/classes'));
-        $this->assertTrue(is_dir($this->cacheDir . '/views'));
+        $this->assertDirectoryExists($this->cacheDir . '/classes');
+        $this->assertDirectoryExists($this->cacheDir . '/views');
 
         // Clear the compiled files
         $cacheManager->clearCompiledFiles();
 
         // Verify the cache directory is deleted
-        $this->assertFalse(is_dir($this->cacheDir));
+        $this->assertDirectoryDoesNotExist($this->cacheDir);
     }
 
     public function test_directories_are_lazily_recreated_after_clearing()
@@ -499,14 +499,14 @@ class UnitTest extends \Tests\TestCase
         $cacheManager->clearCompiledFiles();
 
         // Verify the cache directory is deleted
-        $this->assertFalse(is_dir($this->cacheDir));
+        $this->assertDirectoryDoesNotExist($this->cacheDir);
 
         // Compile again - this should lazily recreate the directories
         $class = $compiler->compile(__DIR__ . '/Fixtures/sfc-component.blade.php');
 
         // Verify the directories were recreated
-        $this->assertTrue(is_dir($this->cacheDir . '/classes'));
-        $this->assertTrue(is_dir($this->cacheDir . '/views'));
+        $this->assertDirectoryExists($this->cacheDir . '/classes');
+        $this->assertDirectoryExists($this->cacheDir . '/views');
 
         // Verify the component still works
         $this->assertInstanceOf(Component::class, new $class);
@@ -528,7 +528,7 @@ class UnitTest extends \Tests\TestCase
         $cacheManager->clearCompiledFiles();
 
         // Verify the cache directory is deleted (including .gitignore)
-        $this->assertFalse(is_dir($this->cacheDir));
+        $this->assertDirectoryDoesNotExist($this->cacheDir);
 
         // Compile again - this should lazily recreate the directories AND .gitignore
         $compiler->compile(__DIR__ . '/Fixtures/sfc-component.blade.php');

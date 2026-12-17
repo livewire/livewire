@@ -181,7 +181,7 @@ class UnitTest extends \Tests\TestCase
     {
         $component = Livewire::test(ReceivesEvents::class);
 
-        $this->assertTrue(in_array('bar', $component->effects['listeners']));
+        $this->assertContainsEquals('bar', $component->effects['listeners']);
     }
 
     public function test_server_dispatched_events_are_provided_to_frontend()
@@ -190,7 +190,7 @@ class UnitTest extends \Tests\TestCase
 
         $component->call('dispatchGoo');
 
-        $this->assertTrue(in_array(['name' => 'goo', 'params' => ['car']], $component->effects['dispatches']));
+        $this->assertContainsEquals(['name' => 'goo', 'params' => ['car']], $component->effects['dispatches']);
     }
 
     public function test_server_dispatched_self_events_are_provided_to_frontend()
@@ -199,7 +199,7 @@ class UnitTest extends \Tests\TestCase
 
         $component->call('dispatchSelfGoo');
 
-        $this->assertTrue(in_array(['self' => true, 'name' => 'goo', 'params' => ['car']], $component->effects['dispatches']));
+        $this->assertContainsEquals(['self' => true, 'name' => 'goo', 'params' => ['car']], $component->effects['dispatches']);
     }
 
     public function test_component_can_set_dynamic_listeners()
@@ -215,7 +215,7 @@ class UnitTest extends \Tests\TestCase
 
         $component->call('dispatchToComponentUsingClassname');
 
-        $this->assertTrue(in_array(['component' => 'livewire.features.support-events.it-can-receive-event-using-classname', 'name' => 'foo', 'params' => ['test']], $component->effects['dispatches']));
+        $this->assertContainsEquals(['component' => 'livewire.features.support-events.it-can-receive-event-using-classname', 'name' => 'foo', 'params' => ['test']], $component->effects['dispatches']);
     }
 
 
