@@ -249,14 +249,12 @@ class HandleRequests extends Mechanism
         // This final JSON response contains the component snapshot and must be output without attempting
         // to send additional headers, which would cause "headers already sent" warnings (since Symfony 7.2.7).
         if (headers_sent()) {
-            $response = new StreamedResponse(
+            // Headers won't be sent due to override, but are documented on the object
+            return new StreamedResponse(
                 json_encode($payload),
                 200,
                 ['Content-Type' => 'application/json']
             );
-
-            // Headers won't be sent due to override, but are documented on the object
-            return $response;
         }
 
         return $payload;

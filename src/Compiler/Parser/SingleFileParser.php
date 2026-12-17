@@ -198,18 +198,15 @@ class SingleFileParser extends Parser
         $classContents = trim($this->classPortion);
 
         $classContents = $this->stripTrailingPhpTag($classContents);
-        $classContents = $this->ensureAnonymousClassHasTrailingSemicolon($classContents);
 
-        return $classContents;
+        return $this->ensureAnonymousClassHasTrailingSemicolon($classContents);
     }
 
     public function generateViewContents(): string
     {
         $viewContents = trim($this->viewPortion);
 
-        $viewContents = $this->injectUseStatementsFromClassPortion($viewContents, $this->classPortion);
-
-        return $viewContents;
+        return $this->injectUseStatementsFromClassPortion($viewContents, $this->classPortion);
     }
 
     public function generateViewContentsForMultiFile(): string

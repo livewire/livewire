@@ -222,9 +222,7 @@ class ConvertCommand extends Command
             ->map(fn ($segment) => Str::kebab($segment))
             ->implode('.');
 
-        $stub = str_replace('[component-name]', $componentName, $stub);
-
-        return $stub;
+        return str_replace('[component-name]', $componentName, $stub);
     }
 
     protected function getStubPath(string $stub): string

@@ -1479,16 +1479,12 @@ class UnitTest extends \Tests\TestCase
 
     protected function compile($string)
     {
-        $html = Blade::compileString($string);
-
-        return $html;
+        return Blade::compileString($string);
     }
 
     protected function render($string, $data = [])
     {
-        $html = Blade::render($string, $data);
-
-        return $html;
+        return Blade::render($string, $data);
     }
 
     protected function renderWithinLivewireContext($string, $data = [])

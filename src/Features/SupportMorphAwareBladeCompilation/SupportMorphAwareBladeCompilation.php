@@ -56,9 +56,7 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
                 $directives['@'.$conditionalDirective] = '@end'.$conditionalDirective;
             }
 
-            $entire = static::compileDirectives($entire, $directives);
-
-            return $entire;
+            return static::compileDirectives($entire, $directives);
         });
     }
 

@@ -14,9 +14,8 @@ class LivewireTagPrecompiler extends ComponentTagCompiler
         $value = $this->compileSlotClosingTags($value);
         $value = $this->compileOpeningTags($value);
         $value = $this->compileClosingTags($value);
-        $value = $this->compileSelfClosingTags($value);
 
-        return $value;
+        return $this->compileSelfClosingTags($value);
     }
 
     public function compileSlotTags($value)
