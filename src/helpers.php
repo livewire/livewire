@@ -110,7 +110,7 @@ function before($name, $callback) {
     return app(\Livewire\EventBus::class)->before($name, $callback);
 }
 
-function off($name, $callback) {
+function off($name, $callback): void {
     app(\Livewire\EventBus::class)->off($name, $callback);
 }
 
