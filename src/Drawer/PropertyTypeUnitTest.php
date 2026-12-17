@@ -79,7 +79,7 @@ class PropertyTypeFixture
     public object $object;
     public iterable $iterable;
     public mixed $mixed;
-    public ?string $nullableString;
+    public ?string $nullableString = null;
     public string|array $stringOrArray;
     public PropertyTypeObject $objectType;
     public PropertyTypeInterface $interfaceType;
