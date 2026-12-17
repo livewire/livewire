@@ -241,7 +241,7 @@ class EmbeddedWireableClass implements Wireable
 
 class ComponentWithWireablePublicProperty extends Component
 {
-    public ?WireableClass $wireable;
+    public ?WireableClass $wireable = null;
 
     public $rules = [
         'wireable.message' => 'string|required',
