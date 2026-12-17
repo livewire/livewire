@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportCssModules;
 
 use Livewire\Mechanisms\HandleRequests\EndpointResolver;

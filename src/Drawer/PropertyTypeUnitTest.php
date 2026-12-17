@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Drawer;
 
 class PropertyTypeUnitTest extends \Tests\TestCase

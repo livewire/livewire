@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportLocales;
 
 use Illuminate\Support\Facades\App;
