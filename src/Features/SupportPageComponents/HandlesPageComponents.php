@@ -14,7 +14,7 @@ trait HandlesPageComponents
         $layoutConfig = SupportPageComponents::interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration(function () use (&$html) {
             $params = SupportPageComponents::gatherMountMethodParamsFromRouteParameters($this);
 
-            $name = $this->getName() !== null ? $this->getName() : $this::class;
+            $name = $this->getName() ?? $this::class;
 
             $html = app('livewire')->mount($name, $params);
         });
