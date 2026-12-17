@@ -31,7 +31,7 @@ class CacheManager
     public function getLatestFileModificationTimeOfSource(string $sourcePath): int
     {
         if (is_dir($sourcePath)) {
-            return max(array_map('filemtime', glob($sourcePath . '/*')));
+            return max(array_map(filemtime(...), glob($sourcePath . '/*')));
         }
 
         return filemtime($sourcePath);
