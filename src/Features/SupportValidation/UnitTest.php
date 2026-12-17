@@ -1686,14 +1686,14 @@ class WithValidationMethod extends Component
 
     public function runValidationWithThisMethod()
     {
-        $this->withValidator([$this, 'doSomethingWithValidator'])->validate([
+        $this->withValidator($this->doSomethingWithValidator(...))->validate([
             'foo' => 'required',
         ]);
     }
 
     public function runValidateOnlyWithThisMethod()
     {
-        $this->withValidator([$this, 'doSomethingWithValidator'])->validateOnly('foo', [
+        $this->withValidator($this->doSomethingWithValidator(...))->validateOnly('foo', [
             'foo' => 'required',
         ]);
     }
