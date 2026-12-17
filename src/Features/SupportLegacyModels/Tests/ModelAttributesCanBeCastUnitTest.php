@@ -391,7 +391,7 @@ class ModelForAttributeCasting extends \Illuminate\Database\Eloquent\Model
     }
 }
 
-class QuizAnswer
+class QuizAnswer implements \Stringable
 {
     protected $answer;
 
@@ -413,7 +413,7 @@ class QuizAnswer
         return $this->answer === $givenAnswer;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->getAnswer();
     }

@@ -682,7 +682,7 @@ class BoundModel extends Model
 {
     protected $guarded = [];
 
-    public function __toString()
+    public function __toString(): string
     {
         return 'string-representation';
     }
