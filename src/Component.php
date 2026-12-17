@@ -106,7 +106,7 @@ abstract class Component
             if (isset($value)) {
                 return true;
             }
-        } catch(PropertyNotFoundException $ex) {}
+        } catch(PropertyNotFoundException) {}
 
         return false;
     }

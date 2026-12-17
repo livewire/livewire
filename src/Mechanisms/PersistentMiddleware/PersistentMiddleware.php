@@ -243,7 +243,7 @@ class PersistentMiddleware extends Mechanism
             $route = app('router')->getRoutes()->match($request);
             $route->setContainer(app());
             $request->setRouteResolver(fn() => $route);
-        } catch (NotFoundHttpException | MethodNotAllowedHttpException $exception) {
+        } catch (NotFoundHttpException | MethodNotAllowedHttpException) {
             return null;
         }
 

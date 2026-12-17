@@ -722,7 +722,7 @@ class UnitTest extends \Tests\TestCase
 
             try {
                 Livewire::test(ArticleWithMethodComponent::class)->set($path, 'foo');
-            } catch (\Throwable $e) {}
+            } catch (\Throwable) {}
 
             $this->assertSame(0, ArticleWithMethod::$calls, $path);
         }
@@ -734,7 +734,7 @@ class UnitTest extends \Tests\TestCase
 
         try {
             Livewire::test(ArticleWithMethodComponent::class)->call('_removeUpload', 'article.touched', 'foo');
-        } catch (\Throwable $e) {}
+        } catch (\Throwable) {}
 
         $this->assertSame(0, ArticleWithMethod::$calls);
     }

@@ -34,7 +34,7 @@ class UnitTest extends \Tests\TestCase
     {
         try {
             Livewire::test(ForProtectedLifecycleHooks::class)->call($method);
-        } catch (DirectlyCallingLifecycleHooksNotAllowedException $e) {
+        } catch (DirectlyCallingLifecycleHooksNotAllowedException) {
             return true;
         }
 
