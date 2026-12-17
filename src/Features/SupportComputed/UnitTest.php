@@ -654,7 +654,6 @@ class UnitTest extends TestCase
 
             foreach (['listeners', 'listenersAfter', 'listenersBefore'] as $propertyName) {
                 $property = $reflection->getProperty($propertyName);
-                $property->setAccessible(true);
 
                 foreach ($property->getValue($eventBus) as $listeners) {
                     $total += count($listeners);
