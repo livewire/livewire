@@ -97,7 +97,7 @@ class UnitTest extends \Tests\TestCase
     public function test_it_resolves_the_mount_parameters()
     {
         $component = Livewire::test(ComponentWithOptionalParameters::class);
-        $this->assertSame(null, $component->foo);
+        $this->assertNull($component->foo);
         $this->assertSame([], $component->bar);
 
         $component = Livewire::test(ComponentWithOptionalParameters::class, ['foo' => 'caleb']);
@@ -105,7 +105,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame([], $component->bar);
 
         $component = Livewire::test(ComponentWithOptionalParameters::class, ['bar' => 'porzio']);
-        $this->assertSame(null, $component->foo);
+        $this->assertNull($component->foo);
         $this->assertSame('porzio', $component->bar);
 
         $component = Livewire::test(ComponentWithOptionalParameters::class, ['foo' => 'caleb', 'bar' => 'porzio']);
@@ -113,8 +113,8 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('porzio', $component->bar);
 
         $component = Livewire::test(ComponentWithOptionalParameters::class, ['foo' => null, 'bar' => null]);
-        $this->assertSame(null, $component->foo);
-        $this->assertSame(null, $component->bar);
+        $this->assertNull($component->foo);
+        $this->assertNull($component->bar);
     }
 
     public function test_it_sets_missing_dynamically_passed_in_parameters_to_null()
@@ -127,7 +127,7 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame(10, $componentWithOnlyFoo->foo);
 
         $this->assertSame(5, $componentWithFooBar->bar);
-        $this->assertSame(null, data_get($componentWithOnlyFoo->instance(), 'bar'));
+        $this->assertNull(data_get($componentWithOnlyFoo->instance(), 'bar'));
     }
     public function test_mount_hook()
     {
