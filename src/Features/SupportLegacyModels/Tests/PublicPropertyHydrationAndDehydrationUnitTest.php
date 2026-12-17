@@ -17,7 +17,7 @@ class PublicPropertyHydrationAndDehydrationUnitTest extends \Tests\TestCase
     {
         parent::setUp();
 
-        Schema::create('authors', function ($table) {
+        Schema::create('authors', function ($table): void {
             $table->bigIncrements('id');
             $table->string('title');
             $table->string('name');
@@ -25,7 +25,7 @@ class PublicPropertyHydrationAndDehydrationUnitTest extends \Tests\TestCase
             $table->timestamps();
         });
 
-        Schema::create('posts', function ($table) {
+        Schema::create('posts', function ($table): void {
             $table->bigIncrements('id');
             $table->string('title');
             $table->string('description');
@@ -34,7 +34,7 @@ class PublicPropertyHydrationAndDehydrationUnitTest extends \Tests\TestCase
             $table->timestamps();
         });
 
-        Schema::create('comments', function ($table) {
+        Schema::create('comments', function ($table): void {
             $table->bigIncrements('id');
             $table->string('comment');
             $table->foreignId('post_id');
@@ -42,7 +42,7 @@ class PublicPropertyHydrationAndDehydrationUnitTest extends \Tests\TestCase
             $table->timestamps();
         });
 
-        Schema::create('other_comments', function ($table) {
+        Schema::create('other_comments', function ($table): void {
             $table->bigIncrements('id');
             $table->string('comment');
             $table->foreignId('post_id');

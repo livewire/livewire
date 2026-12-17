@@ -323,7 +323,7 @@ class UnitTest extends \Tests\TestCase
 
     protected function registerNamedRoute()
     {
-        Route::get('foo', function () {
+        Route::get('foo', function (): bool {
             return true;
         })->name('foo');
     }

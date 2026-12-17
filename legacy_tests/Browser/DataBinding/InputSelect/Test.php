@@ -9,7 +9,7 @@ class Test extends TestCase
 {
     public function test()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 /**
                  * Standard select.
@@ -61,7 +61,7 @@ class Test extends TestCase
 
     public function test_it_can_handle_having_selected_on_an_option()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, SelectWithSelectedOnOption::class)
                 ->assertSeeIn('@output', '3')
                 ->assertSelected('@select-input', '3')

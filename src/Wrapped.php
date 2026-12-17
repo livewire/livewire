@@ -24,7 +24,7 @@ class Wrapped
         } catch (\Throwable $e) {
             $shouldPropagate = true;
 
-            $stopPropagation = function () use (&$shouldPropagate) {
+            $stopPropagation = function () use (&$shouldPropagate): void {
                 $shouldPropagate = false;
             };
 

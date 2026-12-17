@@ -123,7 +123,7 @@ class UnitTest extends TestCase
 
         $reported = [];
         app(ExceptionHandler::class)
-            ->reportable(function (CorruptComponentPayloadException $e) use (&$reported) {
+            ->reportable(function (CorruptComponentPayloadException $e) use (&$reported): bool {
                 $reported[] = $e;
 
                 return false;
@@ -140,7 +140,7 @@ class UnitTest extends TestCase
 
         $reported = [];
         app(ExceptionHandler::class)
-            ->reportable(function (CorruptComponentPayloadException $e) use (&$reported) {
+            ->reportable(function (CorruptComponentPayloadException $e) use (&$reported): bool {
                 $reported[] = $e;
 
                 return false;
@@ -177,7 +177,7 @@ class UnitTest extends TestCase
 
         $reported = [];
         app(\Illuminate\Contracts\Debug\ExceptionHandler::class)
-            ->reportable(function (\Throwable $e) use (&$reported) {
+            ->reportable(function (\Throwable $e) use (&$reported): bool {
                 $reported[] = $e;
                 return false;
             });
@@ -201,7 +201,7 @@ class UnitTest extends TestCase
 
         $reported = [];
         app(\Illuminate\Contracts\Debug\ExceptionHandler::class)
-            ->reportable(function (\Throwable $e) use (&$reported) {
+            ->reportable(function (\Throwable $e) use (&$reported): bool {
                 $reported[] = $e;
                 return false;
             });
@@ -278,7 +278,7 @@ class UnitTest extends TestCase
     public function test_catch_all_route_does_not_intercept_livewire_update_requests(): void
     {
         // Register a catch-all route (simulating what happens in routes files)
-        Route::any('{all?}', function () {
+        Route::any('{all?}', function (): string {
             return 'catch-all';
         })->where('all', '.*');
 
@@ -360,12 +360,12 @@ class UnitTest extends TestCase
 
     public function test_require_livewire_headers_middleware_is_not_duplicated_on_update(): void
     {
-        $beforeActionRoute = collect(Route::getRoutes()->getRoutes())->first(function ($route) {
+        $beforeActionRoute = collect(Route::getRoutes()->getRoutes())->first(function ($route): bool {
             return $route->getName() === 'default-livewire.update';
         });
 
         $beforeActionCount = count(
-            array_filter($beforeActionRoute->middleware(), fn ($m) => $m === RequireLivewireHeaders::class)
+            array_filter($beforeActionRoute->middleware(), fn ($m): bool => $m === RequireLivewireHeaders::class)
         );
 
         $this->assertEquals(1, $beforeActionCount);
@@ -381,12 +381,12 @@ class UnitTest extends TestCase
 
         $response->assertOk();
 
-        $afterActionRoute = collect(Route::getRoutes()->getRoutes())->first(function ($route) {
+        $afterActionRoute = collect(Route::getRoutes()->getRoutes())->first(function ($route): bool {
             return $route->getName() === 'default-livewire.update';
         });
 
         $afterActionCount = count(
-            array_filter($afterActionRoute->middleware(), fn ($m) => $m === RequireLivewireHeaders::class)
+            array_filter($afterActionRoute->middleware(), fn ($m): bool => $m === RequireLivewireHeaders::class)
         );
 
         $this->assertEquals(1, $afterActionCount);

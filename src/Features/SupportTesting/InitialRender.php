@@ -47,7 +47,7 @@ class InitialRender extends Render
         return new ComponentState($componentInstance, $response, $componentView, $html, $snapshot, $effects);
     }
 
-    private function registerRouteBeforeExistingRoutes($path, $closure)
+    private function registerRouteBeforeExistingRoutes(string $path, $closure): void
     {
         // To prevent this route from overriding wildcard routes registered within the application,
         // We have to make sure that this route is registered before other existing routes.

@@ -15,7 +15,7 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
 
     public static function provide()
     {
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$shouldInjectConditionalMarkers = config('livewire.inject_morph_markers', true);
             static::$shouldInjectLoopMarkers = config('livewire.smart_wire_keys', true);
         });
@@ -382,10 +382,10 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
         $directivesPattern = '('
             .collect($directives)
                 // Ensure longer directives are in the pattern before shorter ones...
-                ->sortBy(fn ($directive) => strlen($directive), descending: true)
+                ->sortBy(fn ($directive): int => strlen($directive), descending: true)
                 // Only match directives that are an exact match and not ones that
                 // simply start with the provided directive here...
-                ->map(fn ($directive) => $directive.'(?![a-zA-Z])')
+                ->map(fn ($directive): string => $directive.'(?![a-zA-Z])')
                 // @empty is a special case in that it can be used as a standalone directive
                 // and also within a @forelese statement. We only want to target when it's standalone
                 // by enforcing @empty has an opening parenthesis after it when matching...

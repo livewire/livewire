@@ -12,7 +12,7 @@ class ModelValidationBrowserTest extends TestCase
 
     public function test_validating_casted_model_attribute_throws_validation_exception_on_wrong_value_type()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, ModelValidationComponent::class)
                 ->assertValue('@age', '40')
                 ->type('@age', '32.5')

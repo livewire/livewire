@@ -1054,7 +1054,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_cannot_inject_js_through_query_string()
     {
-        $this->beforeServingApplication(function() {
+        $this->beforeServingApplication(function(): void {
             app('livewire')->component('foo', new class extends Component {
                 #[Url]
                 public $foo = 'bar';
@@ -1076,7 +1076,7 @@ class BrowserTest extends \Tests\BrowserTestCase
             })->middleware('web');
         });
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser->visit('/foo?constructor.prototype.html=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E&__proto__.html=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E&constructor[prototype][html]=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E&constructor.prototype.html=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E&__proto__.html=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E&__proto__[html]=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E#constructor.prototype.html=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E&__proto__.html=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E&constructor[prototype][html]=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E&constructor.prototype.html=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E&__proto__.html=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E&__proto__[html]=%22%27%3E%3Cimg+src+onerror%3Dalert%281%29%3E');
 
             try {
@@ -1265,7 +1265,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 
     public function test_push_mode_syncs_url_on_initial_load_when_value_restored_from_session()
     {
-        $this->beforeServingApplication(function () {
+        $this->beforeServingApplication(function (): void {
             app('livewire')->component('session-url-push', SessionUrlPushComponent::class);
 
             Route::get('/session-url-push', function () {
@@ -1273,7 +1273,7 @@ class BrowserTest extends \Tests\BrowserTestCase
             })->middleware('web');
         });
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/session-url-push')
                 ->waitForLivewireToLoad()

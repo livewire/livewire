@@ -105,7 +105,7 @@ class MultiFileParser extends Parser
         $imports = [];
         $scriptContents = preg_replace_callback(
             '/^import\s+.+?;?\s*$/m',
-            function ($matches) use (&$imports) {
+            function ($matches) use (&$imports): string {
                 $imports[] = trim($matches[0]);
                 return '';
             },

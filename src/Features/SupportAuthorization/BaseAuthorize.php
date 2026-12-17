@@ -24,7 +24,7 @@ class BaseAuthorize extends LivewireAttribute
     {
         $authorized = false;
 
-        wrap($this->component)->tap(function () use ($parameters, &$authorized) {
+        wrap($this->component)->tap(function () use ($parameters, &$authorized): void {
             // Authorize defined gate or class name
             if (is_null($this->argument)) {
                 $this->authorize($this->ability);

@@ -11,15 +11,15 @@ class Test extends TestCase
     {
         $this->markTestSkipped(); // @flaky
 
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 ->assertSeeIn('@output', '1')
-                ->waitForLivewire(function () {})
+                ->waitForLivewire(function (): void {})
                 ->assertSeeIn('@output', '2')
                 ->scrollTo('#bottom')
                 ->pause(2000)
                 ->scrollTo('#top')
-                ->waitForLivewire(function () {})
+                ->waitForLivewire(function (): void {})
                 ->assertSeeIn('@output', '3');
         });
     }

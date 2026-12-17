@@ -158,7 +158,7 @@ class UnitTest extends TestCase
 
         Route::livewire('/with-livewire', new class Extends TestComponent {});
 
-        Route::get('/without-livewire', function () {
+        Route::get('/without-livewire', function (): string {
             return '<html></html>';
         });
 
@@ -177,7 +177,7 @@ class UnitTest extends TestCase
     {
         Route::livewire('/with-livewire', new class Extends TestComponent {});
 
-        Route::get('/without-livewire', function () {
+        Route::get('/without-livewire', function (): string {
             return '<html></html>';
         });
 
@@ -194,7 +194,7 @@ class UnitTest extends TestCase
             return Blade::render('<html>@persist("foo") ... @endpersist</html>');
         });
 
-        Route::get('/without-persist', function () {
+        Route::get('/without-persist', function (): string {
             return '<html></html>';
         });
 

@@ -35,7 +35,7 @@ class DataLoadingTest extends BrowserTestCase
             ->assertAttributeMissing('@submit', 'data-loading')
 
             // Click submit and verify data-loading is applied to button, not form
-            ->waitForLivewire(function ($browser) {
+            ->waitForLivewire(function ($browser): void {
                 $browser->click('@submit')
                     ->pause(50)
                     ->assertAttributeMissing('@form', 'data-loading')
@@ -73,7 +73,7 @@ class DataLoadingTest extends BrowserTestCase
             ->assertAttributeMissing('@submit', 'data-loading')
 
             // Press Enter in input field
-            ->waitForLivewire(function ($browser) {
+            ->waitForLivewire(function ($browser): void {
                 $browser->type('@input', 'test')
                     ->keys('@input', '{enter}')
                     ->pause(50)
@@ -115,7 +115,7 @@ class DataLoadingTest extends BrowserTestCase
             }
         })
             // Click draft button - only that button should get data-loading
-            ->waitForLivewire(function ($browser) {
+            ->waitForLivewire(function ($browser): void {
                 $browser->click('@draft-button')
                     ->pause(50)
                     ->assertAttributeMissing('@save-button', 'data-loading')
@@ -123,7 +123,7 @@ class DataLoadingTest extends BrowserTestCase
             })
 
             // Click save button - only that button should get data-loading
-            ->waitForLivewire(function ($browser) {
+            ->waitForLivewire(function ($browser): void {
                 $browser->click('@save-button')
                     ->pause(50)
                     ->assertAttribute('@save-button', 'data-loading', 'true')
@@ -151,7 +151,7 @@ class DataLoadingTest extends BrowserTestCase
         })
             ->assertAttributeMissing('@button', 'data-loading')
 
-            ->waitForLivewire(function ($browser) {
+            ->waitForLivewire(function ($browser): void {
                 $browser->click('@button')
                     ->pause(50)
                     ->assertAttribute('@button', 'data-loading', 'true');

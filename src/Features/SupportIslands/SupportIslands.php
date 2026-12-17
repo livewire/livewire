@@ -16,14 +16,14 @@ class SupportIslands extends ComponentHook
         static::registerIslandDirective();
 
         // Flush implicit island renders before any dehydrate hook, so other hooks (e.g. assets) see their output...
-        before('dehydrate', function ($component) {
+        before('dehydrate', function ($component): void {
             $component->renderImplicitIslandMorphs();
         });
     }
 
     public static function registerIslandDirective()
     {
-        Blade::directive('island', function ($expression) {
+        Blade::directive('island', function ($expression): string {
             return "<?php if (isset(\$__livewire)) echo \$__livewire->renderIslandDirective({$expression}); ?>";
         });
     }
@@ -56,12 +56,12 @@ class SupportIslands extends ComponentHook
         }
 
         // if metadata contains an island, then we should render it...
-        return function (...$params) use ($method, $island, $componentContext, $mount, $metadata) {
+        return function (...$params) use ($method, $island, $componentContext, $mount, $metadata): void {
             ['name' => $name, 'mode' => $mode] = $island;
 
             $islands = $this->component->getIslands();
 
-            $islands = array_filter($islands, fn ($island) => $island['name'] === $name);
+            $islands = array_filter($islands, fn (array $island): bool => $island['name'] === $name);
 
             if (empty($islands)) return;
 

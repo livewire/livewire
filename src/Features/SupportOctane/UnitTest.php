@@ -121,7 +121,7 @@ class UnitTest extends \Tests\TestCase
 
     public function test_event_bus_listeners_dont_grow_across_multiple_requests()
     {
-        $countListeners = function () {
+        $countListeners = function (): int {
             $eventBus = app(EventBus::class);
             $reflection = new \ReflectionClass($eventBus);
             $total = 0;

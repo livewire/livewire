@@ -43,7 +43,7 @@ class BrowserTest extends BrowserTestCase
         ->waitForText('Child 1')
         ->waitForText('Child 2')
         ->waitForText('Child 3')
-        ->tap(function ($b) {
+        ->tap(function ($b): void {
             $time1 = (float) $b->text('@time-1');
             $time2 = (float) $b->text('@time-2');
             $time3 = (float) $b->text('@time-3');
@@ -52,7 +52,7 @@ class BrowserTest extends BrowserTestCase
             $this->assertEquals($time2, $time3);
         })
         ->waitForLivewire()->click('@trigger')
-        ->tap(function ($b) {
+        ->tap(function ($b): void {
             $time1 = (float) $b->waitFor('@time-1')->text('@time-1');
             $time2 = (float) $b->waitFor('@time-2')->text('@time-2');
             $time3 = (float) $b->waitFor('@time-3')->text('@time-3');
@@ -90,7 +90,7 @@ class BrowserTest extends BrowserTestCase
         ->waitForText('Child 1')
         ->waitForText('Child 2')
         ->waitForText('Child 3')
-        ->tap(function ($b) {
+        ->tap(function ($b): void {
             $time1 = (float) $b->text('@time-1');
             $time2 = (float) $b->text('@time-2');
             $time3 = (float) $b->text('@time-3');
@@ -130,7 +130,7 @@ class BrowserTest extends BrowserTestCase
         ->waitForText('Child 1')
         ->waitForText('Child 2')
         ->waitForText('Child 3')
-        ->tap(function ($b) {
+        ->tap(function ($b): void {
             $time1 = (float) $b->text('@time-1');
             $time2 = (float) $b->text('@time-2');
             $time3 = (float) $b->text('@time-3');
@@ -140,7 +140,7 @@ class BrowserTest extends BrowserTestCase
         })
         // Wait for a poll to have happened
         ->pause(500)
-        ->tap(function ($b) {
+        ->tap(function ($b): void {
             $time1 = (float) $b->text('@time-1');
             $time2 = (float) $b->text('@time-2');
             $time3 = (float) $b->text('@time-3');
@@ -179,7 +179,7 @@ class BrowserTest extends BrowserTestCase
         ->waitForText('Child 1')
         ->waitForText('Child 2')
         ->waitForText('Child 3')
-        ->tap(function ($b) {
+        ->tap(function ($b): void {
             $time1 = (float) $b->text('@time-1');
             $time2 = (float) $b->text('@time-2');
             $time3 = (float) $b->text('@time-3');

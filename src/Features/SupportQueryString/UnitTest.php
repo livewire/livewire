@@ -42,7 +42,7 @@ class UnitTest extends \Tests\TestCase
 
         $attributes = $component->instance()->getAttributes();
 
-        $queryFromMethod = $attributes->first(fn (BaseUrl $attribute) => $attribute->getName() === 'queryFromMethod');
+        $queryFromMethod = $attributes->first(fn (BaseUrl $attribute): bool => $attribute->getName() === 'queryFromMethod');
 
         $this->assertEquals(null, $queryFromMethod->getSubName());
     }
@@ -55,7 +55,7 @@ class UnitTest extends \Tests\TestCase
 
         $attributes = $component->instance()->getAttributes();
 
-        $queryFromTrait = $attributes->first(fn (BaseUrl $attribute) => $attribute->getName() === 'queryFromTrait');
+        $queryFromTrait = $attributes->first(fn (BaseUrl $attribute): bool => $attribute->getName() === 'queryFromTrait');
 
         $this->assertEquals(null, $queryFromTrait->getSubName());
     }
@@ -69,7 +69,7 @@ class UnitTest extends \Tests\TestCase
 
         $attributes = $component->instance()->getAttributes();
 
-        $queryFromAttribute = $attributes->first(fn (BaseUrl $attribute) => $attribute->getName() === 'queryFromAttribute');
+        $queryFromAttribute = $attributes->first(fn (BaseUrl $attribute): bool => $attribute->getName() === 'queryFromAttribute');
 
         $this->assertEquals('queryFromAttribute', $queryFromAttribute->getSubName());
     }
@@ -86,8 +86,8 @@ class UnitTest extends \Tests\TestCase
 
         $attributes = $component->instance()->getAttributes();
 
-        $existsAttribute = $attributes->first(fn (BaseUrl $attribute) => $attribute->getName() === 'exists');
-        $noexistsAttribute = $attributes->first(fn (BaseUrl $attribute) => $attribute->getName() === 'noexists');
+        $existsAttribute = $attributes->first(fn (BaseUrl $attribute): bool => $attribute->getName() === 'exists');
+        $noexistsAttribute = $attributes->first(fn (BaseUrl $attribute): bool => $attribute->getName() === 'noexists');
 
         $this->assertEquals('noexist', $existsAttribute->getFromUrlQueryString($existsAttribute->urlName(), 'does not exist'));
         $this->assertEquals('does not exist', $noexistsAttribute->getFromUrlQueryString($noexistsAttribute->urlName(), 'does not exist'));

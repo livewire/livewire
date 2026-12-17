@@ -236,7 +236,7 @@ trait HandlesIslands
             $revertShare();
         }
 
-        $replaceHtml = function ($newHtml) use (&$html) {
+        $replaceHtml = function ($newHtml) use (&$html): void {
             $html = $newHtml;
         };
 
@@ -352,14 +352,14 @@ trait HandlesIslands
     protected function mountIfNeedsMounting($mount)
     {
         if (! $mount) {
-            return function() {};
+            return function(): void {};
         }
 
         $existingMounted = $this->islandsHaveMounted;
 
         $this->islandsHaveMounted = false;
 
-        return function() use ($existingMounted) {
+        return function() use ($existingMounted): void {
             $this->islandsHaveMounted = $existingMounted;
         };
     }

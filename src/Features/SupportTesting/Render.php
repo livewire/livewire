@@ -11,12 +11,12 @@ abstract class Render
         $instance = null;
         $extractedView = null;
 
-        $offA = on('dehydrate', function ($component) use (&$instance) {
+        $offA = on('dehydrate', function ($component) use (&$instance): void {
             $instance = $component;
         });
 
         $offB = on('render', function ($component, $view) use (&$extractedView) {
-            return function () use ($view, &$extractedView) {
+            return function () use ($view, &$extractedView): void {
                 $extractedView = $view;
             };
         });

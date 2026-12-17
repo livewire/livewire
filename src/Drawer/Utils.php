@@ -35,9 +35,9 @@ class Utils extends BaseUtils
     static function stringifyHtmlAttributes($attributes)
     {
         return collect($attributes)
-            ->mapWithKeys(function ($value, $key) {
+            ->mapWithKeys(function ($value, $key): array {
                 return [$key => static::escapeStringForHtml($value)];
-            })->map(function ($value, $key) {
+            })->map(function ($value, $key): string {
                 return sprintf('%s="%s"', $key, $value);
             })->implode(' ');
     }
@@ -152,7 +152,7 @@ class Utils extends BaseUtils
 
         app('view')->share($name, $value);
 
-        return $revert = function () use ($name, $old) {
+        return $revert = function () use ($name, $old): void {
             if ($old === 'notfound') {
                 unset(invade(app('view'))->shared[$name]);
             } else {
@@ -194,7 +194,7 @@ class Utils extends BaseUtils
         $response = (new \Illuminate\Pipeline\Pipeline(app()))
             ->send($request)
             ->through($middleware)
-            ->then(function() use (&$passed) {
+            ->then(function() use (&$passed): \Illuminate\Http\Response {
                 $passed = true;
 
                 return new \Illuminate\Http\Response();

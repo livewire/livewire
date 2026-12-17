@@ -336,8 +336,8 @@ class TemporaryUploadedFile extends UploadedFile
                 $signedPaths = json_decode(str($subject)->after('livewire-files:'), true) ?: [];
 
                 return collect($signedPaths)
-                    ->map(function ($signedPath) { return static::extractPathFromSignedPath($signedPath); })
-                    ->filter(function ($path) { return $path !== false; })
+                    ->map(function ($signedPath): string|false { return static::extractPathFromSignedPath($signedPath); })
+                    ->filter(function ($path): bool { return $path !== false; })
                     ->map(function ($path) { return static::createFromLivewire($path); })
                     ->values()
                     ->all();
@@ -360,7 +360,7 @@ class TemporaryUploadedFile extends UploadedFile
 
     public static function serializeMultipleForLivewireResponse($files)
     {
-        return 'livewire-files:'.json_encode(collect($files)->map(function ($file) {
+        return 'livewire-files:'.json_encode(collect($files)->map(function ($file): string {
             return static::signPath($file->getFilename());
         }));
     }

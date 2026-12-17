@@ -10,7 +10,7 @@ class Test extends TestCase
     {
         $this->markTestSkipped(); // @todo: Considering leaving this feature out of V3 at least initially. Not many use it...
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 ->assertSeeIn('@count', '1')
                 ->mouseover('@button')

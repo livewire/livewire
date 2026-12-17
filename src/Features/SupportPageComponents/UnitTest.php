@@ -490,7 +490,7 @@ class UnitTest extends \Tests\TestCase
         $placeholderListenersBefore = $eventBus->listeners['render.placeholder'] ?? [];
 
         try {
-            SupportPageComponents::interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration(function () {
+            SupportPageComponents::interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration(function (): void {
                 throw new \RuntimeException;
             });
         } catch (\RuntimeException) {
@@ -512,7 +512,7 @@ class UnitTest extends \Tests\TestCase
     {
         config()->set('livewire.component_layout', 'layouts::panel');
 
-        $layoutConfig = SupportPageComponents::interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration(function () {
+        $layoutConfig = SupportPageComponents::interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration(function (): void {
             // Intentionally do nothing – no render / render.placeholder is fired
         });
 

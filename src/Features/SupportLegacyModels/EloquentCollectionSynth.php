@@ -118,7 +118,7 @@ class EloquentCollectionSynth extends Synth implements ArrayShapedSynth
 
         $connection = $collection->first()->getConnectionName();
 
-        $collection->each(function ($model) use ($connection) {
+        $collection->each(function ($model) use ($connection): void {
             // If there is no connection name, it must be a new model so continue.
             if (is_null($model->getConnectionName())) {
                 return;
@@ -139,7 +139,7 @@ class EloquentCollectionSynth extends Synth implements ArrayShapedSynth
 
     protected function filterData($data, $rules)
     {
-        return array_filter($data, function ($key) use ($rules) {
+        return array_filter($data, function ($key) use ($rules): bool {
             return array_key_exists('*', $rules);
         }, ARRAY_FILTER_USE_KEY);
     }

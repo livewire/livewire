@@ -98,7 +98,7 @@ class BrowserTest extends BrowserTestCase
         ->waitForText('Child 1')
         ->waitForText('Child 2')
         ->waitForText('Child 3')
-        ->tap(function ($b) {
+        ->tap(function ($b): void {
             $time1 = (float) $b->text('@time-1');
             $time2 = (float) $b->text('@time-2');
             $time3 = (float) $b->text('@time-3');
@@ -109,7 +109,7 @@ class BrowserTest extends BrowserTestCase
         })
         // Wait for a poll to have happened
         ->pause(500)
-        ->tap(function ($b) {
+        ->tap(function ($b): void {
             $time1 = (float) $b->text('@time-1');
             $time2 = (float) $b->text('@time-2');
             $time3 = (float) $b->text('@time-3');

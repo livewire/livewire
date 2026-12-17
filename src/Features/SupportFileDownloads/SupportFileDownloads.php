@@ -11,7 +11,7 @@ class SupportFileDownloads extends ComponentHook
 {
     function call()
     {
-        return function ($return) {
+        return function ($return): void {
             if ($return instanceof Responsable){
                 $return = $return->toResponse(request());
             }
@@ -24,7 +24,7 @@ class SupportFileDownloads extends ComponentHook
                 $response->headers->get('Content-Disposition')
             );
 
-            $binary = $this->captureOutput(function () use ($response) {
+            $binary = $this->captureOutput(function () use ($response): void {
                 $response->sendContent();
             });
 

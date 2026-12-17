@@ -71,7 +71,7 @@ class FormObjectSynth extends Synth implements ArrayShapedSynth {
             AttributeCollection::fromComponent($component, $form, $path . '.')
         );
 
-        return function () use ($form) {
+        return function () use ($form): void {
             wrap($form)->boot();
         };
     }

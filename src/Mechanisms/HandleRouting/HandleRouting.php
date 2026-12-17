@@ -18,7 +18,7 @@ class HandleRouting extends Mechanism
                 app('livewire')->addComponent($component);
             }
 
-            return tap(Route::get($uri, LivewirePageController::class), function ($route) use ($component) {
+            return tap(Route::get($uri, LivewirePageController::class), function ($route) use ($component): void {
                 $route->action['livewire_component'] = $component;
             });
         });

@@ -250,7 +250,7 @@ class UnitTest extends TestCase
         $logger = \Mockery::mock(\Psr\Log\LoggerInterface::class);
         $logger->shouldReceive('warning')
             ->once()
-            ->withArgs(fn ($message) => str_contains($message, '::foo]')
+            ->withArgs(fn ($message): bool => str_contains($message, '::foo]')
                 && str_contains($message, '[stdClass]')
                 && str_contains($message, 'was not served from cache'));
         app()->instance('log', $logger);
@@ -647,7 +647,7 @@ class UnitTest extends TestCase
 
     public function test_computed_attributes_do_not_accumulate_event_bus_listeners()
     {
-        $countListeners = function () {
+        $countListeners = function (): int {
             $eventBus = app(EventBus::class);
             $reflection = new \ReflectionClass($eventBus);
             $total = 0;

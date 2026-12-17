@@ -1255,7 +1255,7 @@ class UnitTest extends \Tests\TestCase
         // feature is disabled and whether they get registered again...
         $precompilers = \Livewire\invade(app('blade.compiler'))->precompilers;
 
-        \Livewire\invade(app('blade.compiler'))->precompilers = array_filter($precompilers, function ($precompiler) {
+        \Livewire\invade(app('blade.compiler'))->precompilers = array_filter($precompilers, function ($precompiler): bool {
             if (! $precompiler instanceof \Closure) return true;
 
             $closureClass = (new \ReflectionFunction($precompiler))->getClosureScopeClass()->getName();

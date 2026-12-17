@@ -153,7 +153,7 @@ class DuskBrowserMacros
     {
         return function ($key, $expected) {
             /** @var \Laravel\Dusk\Browser $this */
-            $this->waitUsing(6, 25, function () use ($key, $expected) {
+            $this->waitUsing(6, 25, function () use ($key, $expected): bool {
                 $search = $this->driver->executeScript('return window.location.search');
 
                 parse_str(ltrim($search, '?'), $params);
@@ -171,7 +171,7 @@ class DuskBrowserMacros
     {
         return function ($js, $expected = true) {
             /** @var \Laravel\Dusk\Browser $this */
-            $this->waitUsing(6, 25, function () use ($js, $expected) {
+            $this->waitUsing(6, 25, function () use ($js, $expected): bool {
                 return head($this->script(
                     str($js)->start('return ')
                 )) === $expected;
@@ -239,7 +239,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireRequest{$this->id} === undefined");
                         }, 'Livewire request was never triggered');
@@ -291,7 +291,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireRequest{$this->id}");
                         }, 'Livewire request was triggered');
@@ -337,7 +337,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireNavigate{$this->id} === undefined");
                         }, 'Livewire navigate was never triggered');
@@ -401,7 +401,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireNavigateRequestFinished{$this->id} === undefined");
                         }, 'Livewire navigate request was never completed');
@@ -453,7 +453,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireNavigateRequestStarted{$this->id}");
                         }, 'Livewire navigate request was completed');
@@ -505,7 +505,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         $browser->waitUsing(6, 25, function () use ($browser) {
                             return $browser->driver->executeScript("return window.duskIsWaitingForLivewireNavigatePrefetchRequest{$this->id} === undefined");
                         }, 'Livewire navigate prefetch request was never triggered');
@@ -560,7 +560,7 @@ class DuskBrowserMacros
 
                 public function __call($method, $params)
                 {
-                    return tap($this->browser->{$method}(...$params), function ($browser) {
+                    return tap($this->browser->{$method}(...$params), function ($browser): void {
                         // Wait for the specified prefetch delay before checking
                         $browser->pause($this->prefetchDelay);
 

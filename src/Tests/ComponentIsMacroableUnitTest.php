@@ -10,7 +10,7 @@ class ComponentIsMacroableUnitTest extends \Tests\TestCase
 {
     public function test_it_resolves_the_mount_parameters()
     {
-        Component::macro('macroedMethod', function ($first, $second) {
+        Component::macro('macroedMethod', function ($first, $second): array {
             return [$first, $second];
         });
 

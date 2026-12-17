@@ -32,7 +32,7 @@ class LivewireServiceProvider extends \Illuminate\Support\ServiceProvider
 
         app('livewire')->setProvider($this);
 
-        $this->app->singleton('livewire.finder', function () {
+        $this->app->singleton('livewire.finder', function (): Finder {
             $finder = new Finder;
 
             $finder->addLocation(classNamespace: config('livewire.class_namespace'));
@@ -40,7 +40,7 @@ class LivewireServiceProvider extends \Illuminate\Support\ServiceProvider
             return $finder;
         });
 
-        $this->app->singleton('livewire.compiler', function () {
+        $this->app->singleton('livewire.compiler', function (): Compiler {
             return new Compiler(
                 new CacheManager(
                     rtrim(config('view.compiled'), '/\\') . '/livewire'
@@ -48,7 +48,7 @@ class LivewireServiceProvider extends \Illuminate\Support\ServiceProvider
             );
         });
 
-        $this->app->singleton('livewire.factory', function ($app) {
+        $this->app->singleton('livewire.factory', function ($app): Factory {
             return new Factory(
                 $app['livewire.finder'],
                 $app['livewire.compiler']

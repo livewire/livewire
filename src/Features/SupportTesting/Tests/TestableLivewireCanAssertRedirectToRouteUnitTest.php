@@ -12,7 +12,7 @@ class TestableLivewireCanAssertRedirectToRouteUnitTest extends \Tests\TestCase
     {
         parent::setUp();
 
-        Route::get('foo', function () {
+        Route::get('foo', function (): bool {
             return true;
         })->name('foo');
     }

@@ -17,7 +17,7 @@ class SupportMagicActions extends ComponentHook
 
     public static function provide()
     {
-        on('call', function ($component, $method, $params, $componentContext, $returnEarly, $context) {
+        on('call', function ($component, $method, $params, $componentContext, $returnEarly, $context): void {
             if (! in_array($method, self::$magicActions)) {
                 return;
             }

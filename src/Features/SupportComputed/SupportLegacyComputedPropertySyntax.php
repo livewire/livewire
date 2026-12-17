@@ -15,7 +15,7 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
 
     static function provide()
     {
-        on('__get', function ($target, $property, $returnValue) {
+        on('__get', function ($target, $property, $returnValue): void {
             // Handle #[Computed] attribute properties (takes priority over legacy)...
             $attribute = static::findComputedAttribute($target, $property);
 
@@ -31,7 +31,7 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
             }
         });
 
-        on('__unset', function ($target, $property) {
+        on('__unset', function ($target, $property): void {
             // Handle #[Computed] attribute properties (takes priority over legacy)...
             $attribute = static::findComputedAttribute($target, $property);
 
@@ -47,7 +47,7 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
             }
         });
 
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$computedPropertyNamesCache = [];
         });
     }
@@ -58,13 +58,13 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
 
         return $target->getAttributes()
             ->whereInstanceOf(BaseComputed::class)
-            ->first(fn ($attr) => $attr->getName() === $propertyName);
+            ->first(fn ($attr): bool => $attr->getName() === $propertyName);
     }
 
     public static function getComputedProperties($target)
     {
         return collect(static::getComputedPropertyNames($target))
-            ->mapWithKeys(function ($property) use ($target) {
+            ->mapWithKeys(function ($property) use ($target): array {
                 return [$property => static::getComputedProperty($target, $property)];
             })
             ->all();
@@ -103,11 +103,11 @@ class SupportLegacyComputedPropertySyntax extends ComponentHook
         $methodNames = SyntheticUtils::getPublicMethodsDefinedBySubClass($target);
 
         $computedPropertyNames = collect($methodNames)
-            ->filter(function ($method) {
+            ->filter(function ($method): bool {
                 return str($method)->startsWith('get')
                     && str($method)->endsWith('Property');
             })
-            ->map(function ($method) {
+            ->map(function ($method): string {
                 return (string) str($method)->between('get', 'Property')->camel();
             })
             ->all();

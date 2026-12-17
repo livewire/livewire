@@ -16,7 +16,7 @@ class SupportPagination extends ComponentHook
 {
     static function provide()
     {
-        app('livewire')->provide(function () {
+        app('livewire')->provide(function (): void {
             $this->loadViewsFrom(__DIR__.'/views', 'livewire');
 
             $paths = [__DIR__.'/views' => resource_path('views/vendor/livewire')];
@@ -52,7 +52,7 @@ class SupportPagination extends ComponentHook
         $oldDefaultView = Paginator::$defaultView;
         $oldDefaultSimpleView = Paginator::$defaultSimpleView;
 
-        $this->restoreOverriddenPaginationViews = function () use ($oldDefaultView, $oldDefaultSimpleView) {
+        $this->restoreOverriddenPaginationViews = function () use ($oldDefaultView, $oldDefaultSimpleView): void {
             Paginator::defaultView($oldDefaultView);
             Paginator::defaultSimpleView($oldDefaultSimpleView);
         };
@@ -77,7 +77,7 @@ class SupportPagination extends ComponentHook
             return Cursor::fromEncoded($this->component->paginators[$pageName]);
         });
 
-        Paginator::currentPageResolver(function ($pageName) {
+        Paginator::currentPageResolver(function ($pageName): int {
             $this->ensurePaginatorIsInitialized($pageName);
 
             $page = $this->component->paginators[$pageName];

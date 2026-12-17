@@ -10,13 +10,13 @@ class Test extends TestCase
     {
         $this->markTestSkipped(); // @todo: Caleb needs to think more deeply about JS hooks for V3...
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 /**
                  * Event listeners are removed on teardown.
                  **/
                 ->pause(250)
-                ->tap(function ($b) { $b->script('window.Livewire.stop()'); })
+                ->tap(function ($b): void { $b->script('window.Livewire.stop()'); })
                 ->click('@foo')
                 ->pause(100)
                 ->assertDontSeeIn('@output', 'foo')
@@ -25,7 +25,7 @@ class Test extends TestCase
                 /**
                  * Rescanned components dont register twice.
                  **/
-                ->tap(function ($b) { $b->script('window.Livewire.rescan()'); })
+                ->tap(function ($b): void { $b->script('window.Livewire.rescan()'); })
                 ->waitForLivewire()->click('@foo')
                 ->assertSeeIn('@output', 'foo')
                 ->refresh()

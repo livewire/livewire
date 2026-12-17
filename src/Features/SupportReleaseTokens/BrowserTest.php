@@ -11,8 +11,8 @@ class BrowserTest extends \Tests\BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
-            on('request', function ($request) {
+        return function (): void {
+            on('request', function ($request): void {
                 ReleaseToken::$LIVEWIRE_RELEASE_TOKEN = 'bob';
             });
         };

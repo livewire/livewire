@@ -216,7 +216,7 @@ class EloquentModelSynth extends Synth implements ArrayShapedSynth
 
     protected function filterRelations($data, $rules)
     {
-        return array_filter($data, function ($key) use ($rules) {
+        return array_filter($data, function ($key) use ($rules): bool {
             return array_key_exists($key, $rules) || in_array($key, $rules);
         }, ARRAY_FILTER_USE_KEY);
     }

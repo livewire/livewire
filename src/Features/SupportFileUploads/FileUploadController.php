@@ -21,7 +21,7 @@ class FileUploadController implements HasMiddleware
             }
         }
 
-        return array_map(fn ($middleware) => new Middleware($middleware), $middleware);
+        return array_map(fn ($middleware): Middleware => new Middleware($middleware), $middleware);
     }
 
     public function handle()
@@ -46,7 +46,7 @@ class FileUploadController implements HasMiddleware
         });
 
         // Strip out the temporary upload directory from the paths and sign them.
-        return $fileHashPaths->map(function ($path) {
+        return $fileHashPaths->map(function ($path): string {
             $stripped = str_replace(FileUploadConfiguration::path('/'), '', $path);
 
             return TemporaryUploadedFile::signPath($stripped);

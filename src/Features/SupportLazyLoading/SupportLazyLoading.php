@@ -26,7 +26,7 @@ class SupportLazyLoading extends ComponentHook
 
     static function provide()
     {
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$disableWhileTesting = false;
         });
     }
@@ -208,7 +208,7 @@ class SupportLazyLoading extends ComponentHook
 
         $viewContext = new ViewContext;
 
-        $html = $placeholder->render(function ($view) use ($viewContext) {
+        $html = $placeholder->render(function ($view) use ($viewContext): void {
             // Extract leftover slots, sections, and pushes before they get flushed...
             $viewContext->extractFromEnvironment($view->getFactory());
         });
@@ -217,7 +217,7 @@ class SupportLazyLoading extends ComponentHook
             ($isDeferred ? 'x-init' : 'x-intersect') => '$wire.__lazyLoad(\''.$encoded.'\')',
         ]);
 
-        $replaceHtml = function ($newHtml) use (&$html) {
+        $replaceHtml = function ($newHtml) use (&$html): void {
             $html = $newHtml;
         };
 

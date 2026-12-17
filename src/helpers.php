@@ -16,7 +16,7 @@ function str($string = null)
     return Str::of($string);
 }
 
-function invade($obj)
+function invade($obj): object
 {
     return new class($obj) {
         public $obj;
@@ -41,7 +41,7 @@ function invade($obj)
 
         public function __set($name, $value)
         {
-            $setProperty = function () use ($name, &$value) {
+            $setProperty = function () use ($name, &$value): void {
                 $this->{$name} = $value;
             };
 
@@ -81,16 +81,16 @@ function revert(&$variable)
 {
     $cache = $variable;
 
-    return function () use (&$variable, $cache) {
+    return function () use (&$variable, $cache): void {
         $variable = $cache;
     };
 }
 
-function wrap($subject) {
+function wrap($subject): Wrapped {
     return new Wrapped($subject);
 }
 
-function pipe($subject) {
+function pipe($subject): Pipe {
     return new Pipe($subject);
 }
 
@@ -110,11 +110,11 @@ function before($name, $callback) {
     return app(\Livewire\EventBus::class)->before($name, $callback);
 }
 
-function off($name, $callback) {
+function off($name, $callback): void {
     app(\Livewire\EventBus::class)->off($name, $callback);
 }
 
-function memoize($target) {
+function memoize($target): object {
     static $memo = new \WeakMap;
 
     return new class ($target, $memo) {
@@ -135,7 +135,7 @@ function memoize($target) {
     };
 }
 
-function store($instance = null)
+function store($instance = null): object
 {
     if (! $instance) $instance = app(\Livewire\Mechanisms\DataStore::class);
 
