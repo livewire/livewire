@@ -121,9 +121,13 @@ trait InteractsWithProperties
 
             if ($key === $path || ! in_array($key, $keysToReset)) return false;
 
-            return Arr::has([
-                $key => ($value = $all[$key]) instanceof Form ? get_object_vars($value) : $value
-            ], $path);
+            // Using existing helper because "get_object_vars()" give us unintended results...
+            // See: https://www.php.net/manual/en/function.get-object-vars.php#127940
+            if (($value = $all[$key]) instanceof Form) {
+                $value = Utils::getPublicProperties($value, fn ($property) => $property->isInitialized($value));
+            }
+
+            return Arr::has([$key => $value], $path);
         }));
 
         $this->reset($keysToReset);
