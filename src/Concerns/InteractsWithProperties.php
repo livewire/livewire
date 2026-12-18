@@ -109,16 +109,16 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        $all = $this->all();
+        $keysToReset = array_diff(array_keys($this->all()), $properties);
 
-        if (($keysToReset = array_diff(array_keys($all), $properties)) === []) {
+        if($keysToReset === []) {
             return;
         }
 
         // Flatten form objects to their initialized public properties so nested paths resolve safely...
         $source = array_map(fn ($value) => $value instanceof Form
             ? Utils::getPublicProperties($value, fn ($property) => $property->isInitialized($value))
-            : $value, $all);
+            : $value, $this->all());
 
         $preserved = [];
         foreach ($properties as $path) {
