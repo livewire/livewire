@@ -137,7 +137,7 @@ export function dataSet(object, key, value) {
 }
 
 function isNumeric(subject) {
-    return ! isNaN(parseInt(subject))
+    return /^\d+$/.test(String(subject))
 }
 
 /**
@@ -231,7 +231,7 @@ function diffRecursive(left, right, path, diffs, rootLeft, rootRight) {
     // Helper to check if an array has non-numeric (string) keys
     // Arrays with string keys need granular diffs because JSON.stringify ignores them
     let hasNonNumericKeys = (arr) => {
-        return isArray(arr) && Object.keys(arr).some(k => isNaN(parseInt(k)))
+        return isArray(arr) && Object.keys(arr).some(k => ! isNumeric(k))
     }
 
     // Are they COMPLETELY different types?
