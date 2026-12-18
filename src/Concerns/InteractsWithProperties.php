@@ -115,20 +115,17 @@ trait InteractsWithProperties
             return;
         }
 
-        // Remember nested values that would otherwise be wiped by the top-level reset...
-        $preserved = $this->only(array_filter($properties, function ($path) use ($all, $keysToReset) {
-            $key = Utils::beforeFirstDot($path);
+        // Flatten form objects to their initialized public properties so nested paths resolve safely...
+        $source = array_map(fn ($value) => $value instanceof Form
+            ? Utils::getPublicProperties($value, fn ($property) => $property->isInitialized($value))
+            : $value, $all);
 
-            if ($key === $path || ! in_array($key, $keysToReset)) return false;
-
-            // Using existing helper because "get_object_vars()" give us unintended results...
-            // See: https://www.php.net/manual/en/function.get-object-vars.php#127940
-            if (($value = $all[$key]) instanceof Form) {
-                $value = Utils::getPublicProperties($value, fn ($property) => $property->isInitialized($value));
+        $preserved = [];
+        foreach ($properties as $path) {
+            if (Utils::containsDots($path) && Arr::has($source, $path)) {
+                $preserved[$path] = Arr::get($source, $path);
             }
-
-            return Arr::has([$key => $value], $path);
-        }));
+        }
 
         $this->reset($keysToReset);
 
