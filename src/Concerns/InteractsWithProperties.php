@@ -115,7 +115,23 @@ trait InteractsWithProperties
             return;
         }
 
+        // Flatten form objects to their initialized public properties so nested paths resolve safely...
+        $source = array_map(fn ($value) => $value instanceof Form
+            ? Utils::getPublicProperties($value, fn ($property) => $property->isInitialized($value))
+            : $value, $this->all());
+
+        $preserved = [];
+        foreach ($properties as $path) {
+            if (Utils::containsDots($path) && Arr::has($source, $path)) {
+                $preserved[$path] = Arr::get($source, $path);
+            }
+        }
+
         $this->reset($keysToReset);
+
+        foreach ($preserved as $path => $value) {
+            data_set($this, $path, $value);
+        }
     }
 
     public function pull($properties = null)

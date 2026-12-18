@@ -183,6 +183,35 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
         $this->assertEquals('baz', $component->pullResult['foo']);
         $this->assertFalse(array_key_exists('bob', $component->pullResult));
     }
+
+    public function test_reset_except_nested_array_property()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('foo', 'baz')
+            ->set('nestedArrayProp.foo', 'changed')
+            ->set('nestedArrayProp.newKey', 'dynamic')
+            ->call('resetKeysExcept', 'nestedArrayProp.foo')
+            ->assertSetStrict('foo', 'bar')
+            ->assertSetStrict('nestedArrayProp', ['foo' => 'changed', 'nullValue' => null]);
+    }
+
+    public function test_reset_except_keeps_null_value_nested_array_property()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('nestedArrayProp.foo', null)
+            ->call('resetKeysExcept', 'nestedArrayProp.foo')
+            ->assertSetStrict('nestedArrayProp.foo', null);
+    }
+
+    public function test_reset_except_nested_array_property_branch()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('nestedArrayProp.foo', ['bar' => 'changed'])
+            ->set('nestedArrayProp.nullValue', 'changed')
+            ->call('resetKeysExcept', 'nestedArrayProp.foo')
+            ->assertSetStrict('nestedArrayProp.foo', ['bar' => 'changed'])
+            ->assertSetStrict('nestedArrayProp.nullValue', null);
+    }
 }
 
 class ResetPropertiesComponent extends TestComponent
