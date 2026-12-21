@@ -109,9 +109,16 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        $keysToReset = array_diff(array_keys($this->all()), $properties);
+        $source = array_map(
+            fn ($value) => $value instanceof Form ? $value->all() : $value,
+            $this->all()
+        );
 
-        if($keysToReset === []) {
+        $diffs = Arr::except($source, $properties);
+
+        $keysToReset = array_keys(Arr::dot($diffs));
+
+        if ($keysToReset === []) {
             return;
         }
 
