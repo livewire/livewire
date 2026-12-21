@@ -109,20 +109,36 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        $source = array_map(
+        $diffs = $source = array_map(
             fn ($value) => $value instanceof Form ? $value->all() : $value,
             $this->all()
         );
-
-        $diffs = Arr::except($source, $properties);
-
-        $keysToReset = array_keys(Arr::dot($diffs));
-
-        if ($keysToReset === []) {
-            return;
+        
+        // Forget paths individually to avoid stale nested references in Laravel 10/11.
+        // 13.x (fixed): https://github.com/laravel/framework/pull/62410
+        // 12.x (fixed): https://github.com/laravel/framework/pull/62410
+        foreach ($properties as $property) {
+            Arr::forget($diffs, (string) $property);
         }
 
-        $this->reset($keysToReset);
+        $keysToReset = Arr::dot($diffs);
+
+        foreach ($properties as $property) {
+            // Only remove ancestors when the excluded property actually exists.
+            if (Utils::containsDots($property) && Arr::has($source, $property)) {
+                $segments = Utils::dotSegments($property);
+                while (count($segments) > 1) {
+                    array_pop($segments);
+                    unset($keysToReset[implode('.', $segments)]);
+                }
+            }
+        }
+
+        $keysToReset = array_keys($keysToReset);
+
+        if ($keysToReset !== []) {
+            $this->reset($keysToReset);
+        }
     }
 
     public function pull($properties = null)

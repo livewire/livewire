@@ -1352,6 +1352,10 @@ class UnitTest extends \Tests\TestCase
                 $this->resetExcept($keys);
             }
         })
+            ->call('resetKeysExcept', 'form.title')
+            ->assertSetStrict('form.title', null)
+            ->assertSetStrict('form.content', null)
+            ->set('form.content', 'Some content...')
             ->call('resetKeysExcept', 'form.content')
             ->assertSetStrict('form.title', null)
             ->assertSetStrict('form.content', 'Some content...')
