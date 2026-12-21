@@ -75,6 +75,17 @@ class UnitTest extends \Tests\TestCase
             ->assertDontSee('Hello world!');
     }
 
+    public function test_global_placeholder_receives_component_properties()
+    {
+        config()->set('livewire.component_placeholder', 'placeholder');
+
+        Livewire::component('lazy-without-placeholder', LazyWithoutPlaceholder::class);
+
+        $html = Livewire::mount('lazy-without-placeholder');
+
+        $this->assertStringContainsString('<div>bar</div>', $html);
+    }
+
     public function test_a_lazy_component_loads_with_its_own_mount_params()
     {
         SupportLazyLoading::$disableWhileTesting = false;
@@ -214,6 +225,16 @@ class BasicLazyComponent extends Component {
     public function placeholder() {
         return '<div>Loading...</div>';
     }
+
+    public function render()
+    {
+        return '<div>Hello world!</div>';
+    }
+}
+
+#[Lazy]
+class LazyWithoutPlaceholder extends Component {
+    public $myParameter = 'bar';
 
     public function render()
     {

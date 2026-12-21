@@ -237,7 +237,7 @@ class SupportLazyLoading extends ComponentHook
         if (view()->exists($compiledPlaceholder)) {
             $placeholderHtml = $compiledPlaceholder;
         } else if ($globalPlaceholder) {
-            $placeholderHtml = view($globalPlaceholder)->render();
+            $placeholderHtml = view($globalPlaceholder);
         } else {
             $placeholderHtml = '<div></div>';
         }
