@@ -230,7 +230,7 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
     }
 
     // This is for Laravel 10.x and 11.x related to stale nested references in `Arr::forget()`
-    public function test_reset_except_handles_nested_and_top_level_exclusions_with_same_key()
+    public function test_reset_except_handles_nested_and_top_level_exclusions_together()
     {
         Livewire::test(ResetPropertiesComponent::class)
             ->set('nestedArrayProp.foo', 'nested changed')

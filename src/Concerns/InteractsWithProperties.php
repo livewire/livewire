@@ -109,16 +109,18 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
+        $properties = array_map(fn ($property) => (string) $property, $properties);
+
         $diffs = $source = array_map(
             fn ($value) => $value instanceof Form ? $value->all() : $value,
             $this->all()
         );
-        
+
         // Forget paths individually to avoid stale nested references in Laravel 10/11.
         // 13.x (fixed): https://github.com/laravel/framework/pull/62410
         // 12.x (fixed): https://github.com/laravel/framework/pull/62410
         foreach ($properties as $property) {
-            Arr::forget($diffs, (string) $property);
+            Arr::forget($diffs, $property);
         }
 
         $keysToReset = Arr::dot($diffs);
