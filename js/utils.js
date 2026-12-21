@@ -616,12 +616,13 @@ export function replaceNoncesInHtml(html, nonces) {
 }
 
 export function getNoncesFromCspHeaders(headers) {
-    let policies = [
-        headers.get('Content-Security-Policy'),
-        headers.get('Content-Security-Policy-Report-Only'),
-    ].join(' ')
+    // A report-only policy blocks nothing, so its nonces only count when the
+    // response doesn't enforce a policy of its own...
+    let policy = headers.get('Content-Security-Policy')
+        ?? headers.get('Content-Security-Policy-Report-Only')
+        ?? ''
 
-    return Array.from(policies.matchAll(/'nonce-([^']+)'/g), match => match[1])
+    return Array.from(policy.matchAll(/'nonce-([^']+)'/g), match => match[1])
 }
 
 export function cloneScriptTag(el) {
