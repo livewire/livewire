@@ -109,37 +109,29 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        $properties = array_map(fn ($property) => (string) $property, $properties);
+        $source = array_map(fn ($value) => $value instanceof Form
+            ? Utils::getPublicProperties($value, fn ($property) => $property->isInitialized($value))
+            : $value, $this->all());
 
-        $diffs = $source = array_map(
-            fn ($value) => $value instanceof Form ? $value->all() : $value,
-            $this->all()
-        );
+        $diffs = Arr::except($source, $properties);
+        $keysToReset = array_keys(Arr::dot($diffs));
 
-        // Forget paths individually to avoid stale nested references in Laravel 10/11.
-        // 13.x (fixed): https://github.com/laravel/framework/pull/62410
-        // 12.x (fixed): https://github.com/laravel/framework/pull/62410
-        foreach ($properties as $property) {
-            Arr::forget($diffs, $property);
+        if ($keysToReset === []) {
+            return;
         }
 
-        $keysToReset = Arr::dot($diffs);
-
-        foreach ($properties as $property) {
-            // Only remove ancestors when the excluded property actually exists.
-            if (Utils::containsDots($property) && Arr::has($source, $property)) {
-                $segments = Utils::dotSegments($property);
-                while (count($segments) > 1) {
-                    array_pop($segments);
-                    unset($keysToReset[implode('.', $segments)]);
-                }
+        $preserved = [];
+        foreach ($properties as $path) {
+            $path = (string) $path;
+            if (Utils::containsDots($path) && Arr::has($source, $path)) {
+                $preserved[$path] = Arr::get($source, $path);
             }
         }
 
-        $keysToReset = array_keys($keysToReset);
+        $this->reset($keysToReset);
 
-        if ($keysToReset !== []) {
-            $this->reset($keysToReset);
+        foreach ($preserved as $path => $value) {
+            data_set($this, $path, $value);
         }
     }
 

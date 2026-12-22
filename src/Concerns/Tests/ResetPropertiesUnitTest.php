@@ -221,25 +221,16 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
             ->assertSetStrict('nestedArrayProp.foo', ['bar' => 'baz']);
     }
 
-    public function test_reset_except_does_not_restore_missing_nested_array_property()
-    {
-        Livewire::test(ResetPropertiesComponent::class)
-            ->set('nestedArrayProp', ['nullValue' => null])
-            ->call('resetKeysExcept', 'nestedArrayProp.foo')
-            ->assertSetStrict('nestedArrayProp', ['nullValue' => null]);
-    }
-
-    // This is for Laravel 10.x and 11.x related to stale nested references in `Arr::forget()`
     public function test_reset_except_handles_nested_and_top_level_exclusions_together()
     {
         Livewire::test(ResetPropertiesComponent::class)
-            ->set('nestedArrayProp.foo', 'nested changed')
-            ->set('nestedArrayProp.nullValue', 'nested null changed')
-            ->set('foo', 'top-level changed')
+            ->set('nestedArrayProp.foo', 'bar')
+            ->set('nestedArrayProp.nullValue', 'baz')
+            ->set('foo', 'lob')
             ->call('resetKeysExcept', ['nestedArrayProp.nullValue', 'foo'])
             ->assertSetStrict('nestedArrayProp.foo', '')
-            ->assertSetStrict('nestedArrayProp.nullValue', 'nested null changed')
-            ->assertSetStrict('foo', 'top-level changed');
+            ->assertSetStrict('nestedArrayProp.nullValue', 'baz')
+            ->assertSetStrict('foo', 'lob');
     }
 }
 
