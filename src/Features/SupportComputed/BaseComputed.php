@@ -130,14 +130,21 @@ class BaseComputed extends Attribute
 
     protected function handlePersistedUnset()
     {
-        $key = $this->generatePersistedKey();
-
-        Cache::forget($key);
+        $this->forgetFromCache($this->generatePersistedKey());
     }
 
     protected function handleCachedUnset()
     {
-        $key = $this->generateCachedKey();
+        $this->forgetFromCache($this->generateCachedKey());
+    }
+
+    protected function forgetFromCache($key)
+    {
+        if (Cache::supportsTags() && ! empty($this->tags)) {
+            Cache::tags($this->tags)->forget($key);
+
+            return;
+        }
 
         Cache::forget($key);
     }

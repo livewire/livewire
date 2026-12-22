@@ -426,6 +426,96 @@ class UnitTest extends TestCase
             ->assertSetStrict('count', 2);
     }
 
+    function test_can_bust_tagged_cached_computed_cache_using_unset()
+    {
+        Cache::setDefaultDriver('array');
+
+        Livewire::test(new class extends TestComponent {
+            public $fooCount = 0;
+            public $barCount = 0;
+
+            #[Computed(cache: true, tags: ['shared'])]
+            function foo() {
+                $this->fooCount++;
+
+                return 'foo-' . $this->fooCount;
+            }
+
+            #[Computed(cache: true, tags: ['shared'])]
+            function bar() {
+                $this->barCount++;
+
+                return 'bar-' . $this->barCount;
+            }
+
+            function bustFoo() {
+                unset($this->foo);
+            }
+
+            function render() {
+                return <<<'HTML'
+                    <div>{{ $this->foo }} {{ $this->bar }}</div>
+                HTML;
+            }
+        })
+            ->assertSee('foo-1 bar-1')
+            ->assertSetStrict('fooCount', 1)
+            ->assertSetStrict('barCount', 1)
+            ->call('$refresh')
+            ->assertSee('foo-1 bar-1')
+            ->assertSetStrict('fooCount', 1)
+            ->assertSetStrict('barCount', 1)
+            ->call('bustFoo')
+            ->assertSee('foo-2 bar-1')
+            ->assertSetStrict('fooCount', 2)
+            ->assertSetStrict('barCount', 1);
+    }
+
+    function test_can_bust_tagged_persisted_computed_cache_using_unset()
+    {
+        Cache::setDefaultDriver('array');
+
+        Livewire::test(new class extends TestComponent {
+            public $fooCount = 0;
+            public $barCount = 0;
+
+            #[Computed(persist: true, tags: ['shared'])]
+            function foo() {
+                $this->fooCount++;
+
+                return 'foo-' . $this->fooCount;
+            }
+
+            #[Computed(persist: true, tags: ['shared'])]
+            function bar() {
+                $this->barCount++;
+
+                return 'bar-' . $this->barCount;
+            }
+
+            function bustFoo() {
+                unset($this->foo);
+            }
+
+            function render() {
+                return <<<'HTML'
+                    <div>{{ $this->foo }} {{ $this->bar }}</div>
+                HTML;
+            }
+        })
+            ->assertSee('foo-1 bar-1')
+            ->assertSetStrict('fooCount', 1)
+            ->assertSetStrict('barCount', 1)
+            ->call('$refresh')
+            ->assertSee('foo-1 bar-1')
+            ->assertSetStrict('fooCount', 1)
+            ->assertSetStrict('barCount', 1)
+            ->call('bustFoo')
+            ->assertSee('foo-2 bar-1')
+            ->assertSetStrict('fooCount', 2)
+            ->assertSetStrict('barCount', 1);
+    }
+
     function test_can_tag_persisted_computed_with_custom_key_property()
     {
         Cache::setDefaultDriver('array');
