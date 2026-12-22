@@ -61,6 +61,10 @@ trait InteractsWithProperties
         foreach ($properties as $property) {
             $property = str($property);
 
+            if ($property->endsWith('.*')) {
+                $property = $property->beforeLast('.*');
+            }
+
             // Check if the property contains a dot which means it is actually on a nested object like a FormObject
             if (str($property)->contains('.')) {
                 $propertyName = $property->afterLast('.');

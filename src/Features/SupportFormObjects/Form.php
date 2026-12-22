@@ -110,6 +110,10 @@ class Form implements Arrayable
         foreach ($properties as $property) {
             $property = str($property);
 
+            if ($property->endsWith('.*')) {
+                $property = $property->beforeLast('.*');
+            }
+
             if (! $property->contains('.') && property_exists($freshInstance, (string) $property)) {
                 $isInitialized = (new \ReflectionProperty($freshInstance, (string) $property))->isInitialized($freshInstance);
 
