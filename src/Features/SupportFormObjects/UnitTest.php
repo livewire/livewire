@@ -1380,6 +1380,23 @@ class UnitTest extends \Tests\TestCase
             ->call('resetKeysExcept', 'title')
             ->assertSetStrict('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'baz']]);
     }
+
+    public function test_form_reset_except_with_trailing_wildcard()
+    {
+        Livewire::test(new class extends TestComponent {
+            public PostFormStubWithArrayDefaults $form;
+
+            public function resetForm()
+            {
+                $this->form->resetExcept('content.*');
+            }
+        })
+            ->set('form.title', 'Changed title')
+            ->set('form.content', [9, 8, 7])
+            ->call('resetForm')
+            ->assertSetStrict('form.title', 'foo')
+            ->assertSetStrict('form.content', [9, 8, 7]);
+    }
 }
 
 class PostFormStub extends Form
