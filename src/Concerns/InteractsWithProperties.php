@@ -109,23 +109,19 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        $toReset = $source = array_map(fn ($value) => $value instanceof Form
+        // Gather all properties including initialized form object properties
+        $source = array_map(fn ($value) => $value instanceof Form
             ? Utils::getPublicProperties($value, fn ($property) => $property->isInitialized($value))
             : $value, $this->all());
 
-        // Avoids Laravel 10/11 `Arr::forget` reference bug
-        // 12.x (fixed): https://github.com/laravel/framework/pull/62410
-        // 13.x (fixed): https://github.com/laravel/framework/pull/61023
-        foreach ($properties as $property) {
-            Arr::forget($toReset, (string) $property);
-        }
-
-        $keysToReset = array_keys(Arr::dot($toReset));
+        // Prepare top-level properties to reset
+        $keysToReset = array_diff(array_keys($this->all()), $properties);
 
         if ($keysToReset === []) {
             return;
         }
 
+        // Preserve nested array properties to be restored after reset
         $preserved = [];
         foreach ($properties as $path) {
             $path = (string) $path;

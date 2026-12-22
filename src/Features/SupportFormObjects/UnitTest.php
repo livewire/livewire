@@ -1365,6 +1365,21 @@ class UnitTest extends \Tests\TestCase
 
         $this->assertFalse((new \ReflectionProperty($form, 'title'))->isInitialized($form));
     }
+
+    public function test_form_reset_except_restores_array_to_default()
+    {
+        Livewire::test(new class extends TestComponent {
+            public PostFormStubWithArrayDefaults $form;
+
+            public function resetKeysExcept($keys)
+            {
+                $this->form->resetExcept($keys);
+            }
+        })
+            ->set('form.content', [9, 8, 7])
+            ->call('resetKeysExcept', 'title')
+            ->assertSetStrict('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'baz']]);
+    }
 }
 
 class PostFormStub extends Form
