@@ -109,31 +109,28 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
+        // Support dot notation trailing wildcard properties
         $properties = array_map(function ($path) {
             return (string) (str($path)->endsWith('.*') ? str($path)->beforeLast('.*') : $path);
         }, $properties);
 
-        // Prepare top-level properties to reset
         $keysToReset = array_diff(array_keys($this->all()), $properties);
 
         if ($keysToReset === []) {
             return;
         }
 
-        // Resolve all properties lazily including initialized form object properties
-        $source = null;
-        $resolveSource = function () use (&$source) {
-            return $source ??= array_map(fn ($value) => $value instanceof Form
-                ? Utils::getPublicProperties($value, fn ($property) => $property->isInitialized($value))
-                : $value, $this->all());
-        };
-
-        // Preserve nested array properties to be restored after reset
+        // Preserve excluded nested values before resetting their top-level properties...
         $preserved = [];
+        $source = null;
         foreach ($properties as $path) {
             if (! Utils::containsDots($path)) continue;
 
-            $source = $resolveSource();
+            // Skip uninitialized properties because restoring them with `data_set()`
+            // can throw a TypeError when assigning null to typed properties.
+            $source ??= array_map(fn ($value) => $value instanceof Form
+                ? Utils::getPublicProperties($value, fn ($property) => $property->isInitialized($value))
+                : $value, $this->all());
 
             if (Arr::has($source, $path)) {
                 $preserved[$path] = Arr::get($source, $path);
