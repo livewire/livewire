@@ -13,6 +13,22 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
     protected static $shouldInjectConditionalMarkers = false;
     protected static $shouldInjectLoopMarkers = false;
 
+    private const LIVEWIRE_CHECK_OPENING_TAG = '<?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?>';
+    private const LIVEWIRE_CHECK_CLOSING_TAG = '<?php endif; ?>';
+
+    private const LOOP_DIRECTIVES = [
+        'foreach' => true,
+        'forelse' => true,
+        'for' => true,
+        'while' => true,
+    ];
+
+    private const END_LOOP_DIRECTIVES = [
+        'endforeach' => true,
+        'endfor' => true,
+        'endwhile' => true,
+    ];
+
     public static function provide()
     {
         on('flush-state', function () {
@@ -69,14 +85,6 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
      */
     public static function compileDirectives($template, $directives)
     {
-        $openings = array_keys($directives);
-        $closings = array_values($directives);
-
-        $openingDirectivesPattern = static::directivesPattern($openings);
-        $closingDirectivesPattern = static::directivesPattern($closings);
-        // This is for an `@empty` inside a `@forelse` loop, not `@empty()` conditional directive...
-        $loopEmptyDirectivePattern = '/@empty(?!\s*\()/mUxi';
-
         // First, let's match ALL blade directives on the page, not just conditionals...
         preg_match_all(
             '/\B@(@?\w+(?:::\w+)?)([ \t]*)(\( ( [\S\s]*? ) \))?/x',
@@ -89,9 +97,69 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
             return $template;
         }
 
+        $openingLookup = [];
+        $closingLookup = [];
+        $hasEmptyOpening = false;
+
+        foreach ($directives as $opening => $closing) {
+            $openName = strtolower(ltrim($opening, '@'));
+            $closeName = strtolower(ltrim($closing, '@'));
+
+            if ($openName === 'empty') {
+                $hasEmptyOpening = true;
+            } else {
+                $openingLookup[$openName] = true;
+            }
+
+            $closingLookup[$closeName] = true;
+        }
+
+        $openingDirectivesPattern = null;
+        $closingDirectivesPattern = null;
+        // This is for an `@empty` inside a `@forelse` loop, not `@empty()` conditional directive...
+        $loopEmptyDirectivePattern = '/@empty(?!\s*\()/mUxi';
+
+        $openPrefix = static::$shouldInjectConditionalMarkers
+            ? self::LIVEWIRE_CHECK_OPENING_TAG.'<!--[if BLOCK]><![endif]-->'.self::LIVEWIRE_CHECK_CLOSING_TAG
+            : '';
+
+        $loopOpenPrefixInner = (static::$shouldInjectConditionalMarkers ? '<!--[if BLOCK]><![endif]-->' : '')
+            .(static::$shouldInjectLoopMarkers ? '<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::openLoop(); ?>' : '');
+        $loopOpenPrefix = $loopOpenPrefixInner !== ''
+            ? self::LIVEWIRE_CHECK_OPENING_TAG.$loopOpenPrefixInner.self::LIVEWIRE_CHECK_CLOSING_TAG
+            : '';
+        $loopOpenSuffix = static::$shouldInjectLoopMarkers
+            ? self::LIVEWIRE_CHECK_OPENING_TAG.'<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::startLoopIteration(); ?>'.self::LIVEWIRE_CHECK_CLOSING_TAG
+            : '';
+
+        $closeSuffix = static::$shouldInjectConditionalMarkers
+            ? self::LIVEWIRE_CHECK_OPENING_TAG.'<!--[if ENDBLOCK]><![endif]-->'.self::LIVEWIRE_CHECK_CLOSING_TAG
+            : '';
+
+        $loopClosePrefix = static::$shouldInjectLoopMarkers
+            ? self::LIVEWIRE_CHECK_OPENING_TAG.'<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::endLoop(); ?>'.self::LIVEWIRE_CHECK_CLOSING_TAG
+            : '';
+        $loopCloseSuffixInner = (static::$shouldInjectConditionalMarkers ? '<!--[if ENDBLOCK]><![endif]-->' : '')
+            .(static::$shouldInjectLoopMarkers ? '<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?>' : '');
+        $loopCloseSuffix = $loopCloseSuffixInner !== ''
+            ? self::LIVEWIRE_CHECK_OPENING_TAG.$loopCloseSuffixInner.self::LIVEWIRE_CHECK_CLOSING_TAG
+            : '';
+
+        $loopEmptyPrefix = $loopClosePrefix;
+        $loopEmptySuffix = static::$shouldInjectLoopMarkers
+            ? self::LIVEWIRE_CHECK_OPENING_TAG.'<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::closeLoop(); ?>'.self::LIVEWIRE_CHECK_CLOSING_TAG
+            : '';
+
+        $earlyExitMarker = static::$shouldInjectConditionalMarkers
+            ? self::LIVEWIRE_CHECK_OPENING_TAG.'<!--[if ENDBLOCK]><![endif]-->'.self::LIVEWIRE_CHECK_CLOSING_TAG
+            : '';
+
         // Find all tags which shouldn't have directives processed inside them...
-        $ignoredTags = ['script', 'style'];
-        $excludedRanges = static::findIgnoredTagRanges($template, $ignoredTags);
+        $excludedRanges = static::findIgnoredTagRanges($template, ['script', 'style']);
+
+        $templateLength = strlen($template);
+        $cursor = $templateLength;
+        $chunks = [];
 
         for ($i = count($matches[0]) - 1; $i >= 0; $i--) {
             $match = [
@@ -105,12 +173,12 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
             $matchPosition = $matches[0][$i][1];
 
             // If the blade directive is escaped with an extra `@` then we don't want to process it...
-            if (str($match[1])->startsWith('@')) {
+            if ($match[1][0] === '@') {
                 continue;
             }
 
             // Skip directives inside ignored tags...
-            if (static::isInExcludedRange($matchPosition, $excludedRanges)) {
+            if ($excludedRanges !== [] && static::isInExcludedRange($matchPosition, $excludedRanges)) {
                 continue;
             }
 
@@ -119,25 +187,35 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
             // then check again until the tokenizer confirms we find the right one.
             while (
                 isset($match[4])
-                && str($match[0])->endsWith(')')
+                && str_ends_with($match[0], ')')
                 && ! static::hasEvenNumberOfParentheses($match[0])
             ) {
-                // Use position-based approach to find the text after the current match,
-                // rather than searching for the match string (which could find an earlier
-                // occurrence if the same pattern appears multiple times in the template)...
                 $afterPosition = $matchPosition + strlen($match[0]);
 
-                if ($afterPosition >= strlen($template)) {
+                if ($afterPosition >= $templateLength) {
                     break;
                 }
 
-                $after = substr($template, $afterPosition);
+                $closingPos = strpos($template, ')', $afterPosition);
 
-                $rest = str($after)->before(')');
+                // If an unbalanced directive reaches an already-emitted chunk to its right,
+                // materialize the suffix once so the remaining scan sees the exact updated template.
+                if ($chunks !== [] && ($closingPos === false || $closingPos >= $cursor)) {
+                    $chunks[] = substr($template, 0, $cursor);
+                    $template = implode('', array_reverse($chunks));
+                    $chunks = [];
+                    $templateLength = strlen($template);
+                    $cursor = $templateLength;
+                    $closingPos = strpos($template, ')', $afterPosition);
+                }
+
+                $rest = $closingPos === false
+                    ? substr($template, $afterPosition)
+                    : substr($template, $afterPosition, $closingPos - $afterPosition);
 
                 if (
                     isset($matches[0][$i - 1])
-                    && str($rest.')')->contains($matches[0][$i - 1][0])
+                    && str_contains($rest.')', $matches[0][$i - 1][0])
                 ) {
                     unset($matches[0][$i - 1]);
                     $i--;
@@ -148,20 +226,146 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
                 $match[4] = $match[4].$rest;
             }
 
-            // Now we can check to see if the current Blade directive is a conditional,
-            // and if so, prefix/suffix it with HTML comment morph markers...
-            if (preg_match($openingDirectivesPattern, $match[0])) {
-                $template = static::prefixOpeningDirective($match[0], $template, $matchPosition);
-            } elseif (preg_match($closingDirectivesPattern, $match[0])) {
-                $template = static::suffixClosingDirective($match[0], $template, $matchPosition);
-            } elseif (preg_match($loopEmptyDirectivePattern, $match[0])) {
-                $template = static::suffixLoopEmptyDirective($match[0], $template, $matchPosition);
-            } elseif (preg_match('/@(continue|break)(?![a-zA-Z])/', $match[0])) {
-                $template = static::compileEarlyLoopExitDirective($match[0], $template, $matchPosition, $match[1], $match[3]);
+            // If an expanded match overlaps already-emitted chunks, materialize once so offsets match.
+            if ($chunks !== [] && $matchPosition + strlen($match[0]) > $cursor) {
+                $chunks[] = substr($template, 0, $cursor);
+                $template = implode('', array_reverse($chunks));
+                $chunks = [];
+                $templateLength = strlen($template);
+                $cursor = $templateLength;
             }
+
+            $lowerName = strtolower($match[1]);
+            $canUseDirectLookup = ctype_alpha($lowerName) && ($match[3] === null || ! str_contains($match[3], '@'));
+
+            $kind = null;
+
+            if ($canUseDirectLookup) {
+                if (isset($openingLookup[$lowerName]) || ($hasEmptyOpening && $lowerName === 'empty' && $match[3] !== null)) {
+                    $kind = 'open';
+                } elseif (isset($closingLookup[$lowerName])) {
+                    $kind = 'close';
+                } elseif ($lowerName === 'empty' && $match[3] === null) {
+                    $kind = 'loopEmpty';
+                } elseif ($match[1] === 'continue' || $match[1] === 'break') {
+                    $kind = 'earlyExit';
+                }
+            } else {
+                $openingDirectivesPattern ??= static::directivesPattern(array_keys($directives));
+
+                if (preg_match($openingDirectivesPattern, $match[0])) {
+                    $kind = 'open';
+                } else {
+                    $closingDirectivesPattern ??= static::directivesPattern(array_values($directives));
+
+                    if (preg_match($closingDirectivesPattern, $match[0])) {
+                        $kind = 'close';
+                    } elseif (preg_match($loopEmptyDirectivePattern, $match[0])) {
+                        $kind = 'loopEmpty';
+                    } elseif (preg_match('/@(continue|break)(?![a-zA-Z])/', $match[0])) {
+                        $kind = 'earlyExit';
+                    }
+                }
+            }
+
+            if ($kind === null) {
+                continue;
+            }
+
+            $found = $match[0];
+            $prefix = '';
+            $suffix = '';
+            $replacement = null;
+
+            if ($kind === 'open') {
+                $isLoop = $canUseDirectLookup
+                    ? isset(self::LOOP_DIRECTIVES[$lowerName])
+                    : (bool) static::isLoop($found);
+
+                $prefix = $isLoop ? $loopOpenPrefix : $openPrefix;
+                $suffix = $isLoop ? $loopOpenSuffix : '';
+
+                if ($prefix === '' && $suffix === '') {
+                    continue;
+                }
+            } elseif ($kind === 'close') {
+                $found = rtrim($found);
+                $isEndLoop = $canUseDirectLookup
+                    ? isset(self::END_LOOP_DIRECTIVES[$lowerName])
+                    : (bool) static::isEndLoop($found);
+
+                $prefix = $isEndLoop ? $loopClosePrefix : '';
+                $suffix = $isEndLoop ? $loopCloseSuffix : $closeSuffix;
+
+                if ($prefix === '' && $suffix === '') {
+                    continue;
+                }
+            } elseif ($kind === 'loopEmpty') {
+                $found = rtrim($found);
+                $prefix = $loopEmptyPrefix;
+                $suffix = $loopEmptySuffix;
+
+                if ($prefix === '' && $suffix === '') {
+                    continue;
+                }
+            } else {
+                if ($earlyExitMarker === '') {
+                    continue;
+                }
+
+                $expression = $match[3];
+
+                if ($expression && preg_match('/\(\s*(-?\d+)\s*\)$/', $expression, $exitMatches)) {
+                    $replacement = $earlyExitMarker.'<?php '.$match[1].' '.max(1, $exitMatches[1]).'; ?>';
+                } elseif ($expression) {
+                    $replacement = '<?php if'.$expression.': ?>'.$earlyExitMarker.'<?php '.$match[1].'; ?><?php endif; ?>';
+                } else {
+                    $replacement = $earlyExitMarker.'<?php '.$match[1].'; ?>';
+                }
+            }
+
+            $position = max(0, min($templateLength, (int) $matchPosition));
+
+            if (static::isInsideHtmlTag($template, $position)) {
+                continue;
+            }
+
+            $foundLength = strlen($found);
+            $end = $position + $foundLength;
+
+            if ($end > $cursor || substr_compare($template, $found, $position, $foundLength, true) !== 0) {
+                continue;
+            }
+
+            if ($kind === 'close' && static::nextCharIsWord($template, $end, $cursor, $chunks)) {
+                continue;
+            }
+
+            if ($kind === 'loopEmpty' && static::nextNonSpaceIsOpenParen($template, $end, $cursor, $chunks)) {
+                continue;
+            }
+
+            if ($suffix !== '' && static::startsWithInTail($template, $end, $cursor, $chunks, $suffix)) {
+                continue;
+            }
+
+            if ($end < $cursor) {
+                $chunks[] = substr($template, $end, $cursor - $end);
+            }
+
+            $chunks[] = $replacement ?? ($prefix.$found.$suffix);
+            $cursor = $position;
         }
 
-        return $template;
+        if ($chunks === []) {
+            return $template;
+        }
+
+        if ($cursor > 0) {
+            $chunks[] = substr($template, 0, $cursor);
+        }
+
+        return implode('', array_reverse($chunks));
     }
 
     protected static function prefixOpeningDirective($found, $template, $position)
@@ -401,6 +605,15 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
 
     protected static function hasEvenNumberOfParentheses(string $expression)
     {
+        if (
+            str_ends_with($expression, ')')
+            && strcspn($expression, "'\"/#`") === strlen($expression)
+            && ! str_contains($expression, '<<<')
+            && ! str_contains($expression, '?>')
+        ) {
+            return substr_count($expression, '(') === substr_count($expression, ')');
+        }
+
         $tokens = token_get_all('<?php '.$expression);
 
         if (Arr::last($tokens) !== ')') {
@@ -516,37 +729,89 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
      */
     protected static function isInsideHtmlTag(string $template, int $position): bool
     {
-        $before = substr($template, 0, $position);
+        $templateLength = strlen($template);
+        $position = max(0, min($templateLength, $position));
 
         // Search backwards through '<' occurrences to find an HTML tag opener...
-        $searchFrom = strlen($before);
+        $searchFrom = $position;
 
         while ($searchFrom > 0) {
-            // Find last '<' before $searchFrom...
-            $bracketPos = strrpos(substr($before, 0, $searchFrom), '<');
+            // Find last '<' before $searchFrom without copying the prefix...
+            $bracketPos = strrpos($template, '<', $searchFrom - $templateLength - 1);
 
             if ($bracketPos === false) {
                 return false;
             }
 
-            $segment = substr($before, $bracketPos);
+            $nextPos = $bracketPos + 1;
+
+            if ($nextPos >= $position) {
+                $searchFrom = $bracketPos;
+                continue;
+            }
+
+            $next = $template[$nextPos];
 
             // Skip PHP tags (<?php, <?=, <?) and HTML comments (<!--)...
-            if (preg_match('/^<(\?|!--)/', $segment)) {
+            if ($next === '?' || ($next === '!' && $nextPos + 2 < $position && $template[$nextPos + 1] === '-' && $template[$nextPos + 2] === '-')) {
                 $searchFrom = $bracketPos;
                 continue;
             }
 
             // Skip if this '<' doesn't start a valid HTML tag...
-            // Valid: <tagname, </tagname, <!DOCTYPE
-            // Invalid: < in "1 < 5", << operators, etc.
-            if (! preg_match('/^<(\/?[a-zA-Z]|![a-zA-Z]|\/?(\{\{|\{!!))/', $segment)) {
+            // Valid: <tagname, </tagname, <!DOCTYPE, <{{ ... }}, </{{ ... }}, <{!! ... !!}, </{!! ... !!}
+            if (! static::isValidHtmlTagOpener($template, $nextPos, $position)) {
                 $searchFrom = $bracketPos;
                 continue;
             }
 
             // Found a potential HTML tag opener, check if it's closed...
-            return ! static::hasClosingBracketInSegment($segment);
+            return ! static::hasClosingBracketInRange($template, $bracketPos, $position);
+        }
+
+        return false;
+    }
+
+    private static function isValidHtmlTagOpener(string $template, int $nextPos, int $limit): bool
+    {
+        $c = $template[$nextPos];
+
+        if (($c >= 'a' && $c <= 'z') || ($c >= 'A' && $c <= 'Z')) {
+            return true;
+        }
+
+        if ($c === '/') {
+            if ($nextPos + 1 >= $limit) {
+                return false;
+            }
+
+            $c2 = $template[$nextPos + 1];
+
+            if (($c2 >= 'a' && $c2 <= 'z') || ($c2 >= 'A' && $c2 <= 'Z')) {
+                return true;
+            }
+
+            if ($c2 === '{') {
+                return ($nextPos + 2 < $limit && $template[$nextPos + 2] === '{')
+                    || ($nextPos + 3 < $limit && $template[$nextPos + 2] === '!' && $template[$nextPos + 3] === '!');
+            }
+
+            return false;
+        }
+
+        if ($c === '!') {
+            if ($nextPos + 1 >= $limit) {
+                return false;
+            }
+
+            $c2 = $template[$nextPos + 1];
+
+            return ($c2 >= 'a' && $c2 <= 'z') || ($c2 >= 'A' && $c2 <= 'Z');
+        }
+
+        if ($c === '{') {
+            return ($nextPos + 1 < $limit && $template[$nextPos + 1] === '{')
+                || ($nextPos + 2 < $limit && $template[$nextPos + 1] === '!' && $template[$nextPos + 2] === '!');
         }
 
         return false;
@@ -562,15 +827,25 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
      */
     protected static function hasClosingBracketInSegment(string $segment): bool
     {
-        $length = strlen($segment);
+        return static::hasClosingBracketInRange($segment, 0, strlen($segment));
+    }
+
+    private static function hasClosingBracketInRange(string $template, int $start, int $end): bool
+    {
         $inSingleQuote = false;
         $inDoubleQuote = false;
         $parenDepth = 0;
         $braceDepth = 0;
 
-        for ($i = 1; $i < $length; $i++) {
-            $char = $segment[$i];
-            $prevChar = $segment[$i - 1];
+        for ($i = $start + 1; $i < $end; $i++) {
+            $i += strcspn($template, "'\"(){}>", $i, $end - $i);
+
+            if ($i >= $end) {
+                return false;
+            }
+
+            $char = $template[$i];
+            $prevChar = $template[$i - 1];
 
             // Track quote state (but not if escaped)...
             if (! $inDoubleQuote && $char === "'" && $prevChar !== '\\') {
@@ -595,5 +870,86 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
         }
 
         return false;
+    }
+
+    private static function nextCharIsWord(string $template, int $end, int $cursor, array $chunks): bool
+    {
+        $char = null;
+
+        if ($end < $cursor) {
+            $char = $template[$end];
+        } else {
+            for ($k = count($chunks) - 1; $k >= 0; $k--) {
+                if ($chunks[$k] !== '') {
+                    $char = $chunks[$k][0];
+                    break;
+                }
+            }
+        }
+
+        return $char !== null && (ctype_alnum($char) || $char === '_');
+    }
+
+    private static function nextNonSpaceIsOpenParen(string $template, int $end, int $cursor, array $chunks): bool
+    {
+        if ($end < $cursor) {
+            $ws = strspn($template, " \t\n\r\f\v", $end, $cursor - $end);
+            $pos = $end + $ws;
+
+            if ($pos < $cursor) {
+                return $template[$pos] === '(';
+            }
+        }
+
+        for ($k = count($chunks) - 1; $k >= 0; $k--) {
+            $chunk = $chunks[$k];
+            $ws = strspn($chunk, " \t\n\r\f\v");
+
+            if ($ws < strlen($chunk)) {
+                return $chunk[$ws] === '(';
+            }
+        }
+
+        return false;
+    }
+
+    private static function startsWithInTail(string $template, int $end, int $cursor, array $chunks, string $needle): bool
+    {
+        $needleLen = strlen($needle);
+
+        if ($end < $cursor) {
+            $avail = $cursor - $end;
+
+            if ($avail >= $needleLen) {
+                return substr_compare($template, $needle, $end, $needleLen, true) === 0;
+            }
+
+            if (substr_compare($template, substr($needle, 0, $avail), $end, $avail, true) !== 0) {
+                return false;
+            }
+
+            $offset = $avail;
+        } else {
+            $offset = 0;
+        }
+
+        for ($k = count($chunks) - 1; $k >= 0 && $offset < $needleLen; $k--) {
+            $chunk = $chunks[$k];
+            $chunkLen = strlen($chunk);
+
+            if ($chunkLen === 0) {
+                continue;
+            }
+
+            $cmpLen = min($chunkLen, $needleLen - $offset);
+
+            if (substr_compare($chunk, substr($needle, $offset, $cmpLen), 0, $cmpLen, true) !== 0) {
+                return false;
+            }
+
+            $offset += $cmpLen;
+        }
+
+        return $offset === $needleLen;
     }
 }
