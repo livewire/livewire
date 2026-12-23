@@ -109,7 +109,8 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        // Support dot notation trailing wildcard properties
+        // Normalize trailing wildcards before calculating which top-level properties to reset.
+        // Otherwise, the preservation step may try to restore an array into the typed Form property.
         $properties = array_map(function ($path) {
             return (string) (str($path)->endsWith('.*') ? str($path)->beforeLast('.*') : $path);
         }, $properties);
