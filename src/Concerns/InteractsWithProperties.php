@@ -109,6 +109,11 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
+        // Support dot notation trailing wildcard properties
+        $properties = array_map(function ($path) {
+            return (string) (str($path)->endsWith('.*') ? str($path)->beforeLast('.*') : $path);
+        }, $properties);
+
         $keysToReset = array_diff(array_keys($this->all()), $properties);
 
         if ($keysToReset === []) {
@@ -119,10 +124,7 @@ trait InteractsWithProperties
         $preserved = [];
         $source = null;
         foreach ($properties as $path) {
-            if (! Utils::containsDots((string) $path)) continue;
-
-            // Support dot notation trailing wildcard properties
-            $path = (string) (str($path)->endsWith('.*') ? str($path)->beforeLast('.*') : $path);
+            if (! Utils::containsDots($path)) continue;
 
             // Skip uninitialized properties because restoring them with `data_set()`
             // can throw a TypeError when assigning null to typed properties.
