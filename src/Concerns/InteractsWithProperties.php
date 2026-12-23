@@ -110,7 +110,7 @@ trait InteractsWithProperties
         }
 
         $properties = array_map(function ($path) {
-            return (string) str($path)->endsWith('.*') ? str($path)->beforeLast('.*') : $path;
+            return (string) (str($path)->endsWith('.*') ? str($path)->beforeLast('.*') : $path);
         }, $properties);
 
         // Prepare top-level properties to reset
