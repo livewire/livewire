@@ -120,15 +120,22 @@ trait InteractsWithProperties
             return;
         }
 
-        // Gather all properties including initialized form object properties
-        $source = array_map(fn ($value) => $value instanceof Form
-            ? Utils::getPublicProperties($value, fn ($property) => $property->isInitialized($value))
-            : $value, $this->all());
+        // Resolve all properties lazily including initialized form object properties
+        $source = null;
+        $resolveSource = function () use (&$source) {
+            return $source ??= array_map(fn ($value) => $value instanceof Form
+                ? Utils::getPublicProperties($value, fn ($property) => $property->isInitialized($value))
+                : $value, $this->all());
+        };
 
         // Preserve nested array properties to be restored after reset
         $preserved = [];
         foreach ($properties as $path) {
-            if (Utils::containsDots($path) && Arr::has($source, $path)) {
+            if (! Utils::containsDots($path)) continue;
+
+            $source = $resolveSource();
+
+            if (Arr::has($source, $path)) {
                 $preserved[$path] = Arr::get($source, $path);
             }
         }
