@@ -1453,7 +1453,83 @@ class UnitTest extends \Tests\TestCase
                 false,
                 '<!-- x < y --> |@if(true)',
             ],
+            'after trailing < right before directive' => [
+                false,
+                '<|@if(true)',
+            ],
+            'after trailing </ right before directive' => [
+                false,
+                '</|@if(true)',
+            ],
+            'after trailing <! right before directive' => [
+                false,
+                '<!|@if(true)',
+            ],
+            'after trailing <{ right before directive' => [
+                false,
+                '<{|@if(true)',
+            ],
         ];
+    }
+
+    public function test_adjacent_directives_and_unbalanced_parentheses_spanning_directives()
+    {
+        $directives = [
+            '@if' => '@endif',
+            '@foreach' => '@endforeach',
+            '@forelse' => '@endforelse',
+        ];
+
+        $adjacent = SupportMorphAwareBladeCompilation::compileDirectives(
+            '<div>@if($a)@if($b)<span>y</span>@endif @endif</div>',
+            $directives,
+        );
+
+        $this->assertOccurrences(2, '<!--[if BLOCK]><![endif]-->', $adjacent);
+        $this->assertOccurrences(2, '<!--[if ENDBLOCK]><![endif]-->', $adjacent);
+
+        $unbalancedWithQuote = SupportMorphAwareBladeCompilation::compileDirectives(
+            '<div>@if (str_contains($a, ")") && foo(bar())) <span>ok</span> @endif</div>',
+            $directives,
+        );
+
+        $this->assertOccurrences(1, '<!--[if BLOCK]><![endif]-->', $unbalancedWithQuote);
+        $this->assertOccurrences(1, '<!--[if ENDBLOCK]><![endif]-->', $unbalancedWithQuote);
+
+        $unbalancedWithComment = SupportMorphAwareBladeCompilation::compileDirectives(
+            "<div>@if (foo( /* ) */ bar())) <span>ok</span> @endif</div>",
+            $directives,
+        );
+
+        $this->assertOccurrences(1, '<!--[if BLOCK]><![endif]-->', $unbalancedWithComment);
+        $this->assertOccurrences(1, '<!--[if ENDBLOCK]><![endif]-->', $unbalancedWithComment);
+
+        $unbalancedSpanning = SupportMorphAwareBladeCompilation::compileDirectives(
+            "<div>@if (foo(bar()) && \$x === '@endif') <span>ok</span> @endif</div>",
+            $directives,
+        );
+
+        $this->assertOccurrences(1, '<!--[if BLOCK]><![endif]-->', $unbalancedSpanning);
+        $this->assertOccurrences(2, '<!--[if ENDBLOCK]><![endif]-->', $unbalancedSpanning);
+
+        $loopWithTrailingSpace = SupportMorphAwareBladeCompilation::compileDirectives(
+            "<div>@forelse(\$a as \$b)\n@empty   \n@endforelse</div>",
+            $directives,
+        );
+
+        $this->assertOccurrences(1, 'SupportCompiledWireKeys::openLoop()', $loopWithTrailingSpace);
+        $this->assertOccurrences(1, 'SupportCompiledWireKeys::endLoop()', $loopWithTrailingSpace);
+        $this->assertOccurrences(1, 'SupportCompiledWireKeys::closeLoop()', $loopWithTrailingSpace);
+
+        // Compiling an already-compiled template must not duplicate closing suffixes
+        $once = SupportMorphAwareBladeCompilation::compileDirectives(
+            '<div>@foreach($items as $i) @if($i) <span>{{ $i }}</span> @endif @endforeach</div>',
+            $directives,
+        );
+        $twice = SupportMorphAwareBladeCompilation::compileDirectives($once, $directives);
+
+        $this->assertOccurrences(2, '<!--[if ENDBLOCK]><![endif]-->', $twice);
+        $this->assertOccurrences(1, 'SupportCompiledWireKeys::startLoopIteration()', $twice);
     }
 
     protected function reloadFeatures()
