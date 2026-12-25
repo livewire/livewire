@@ -109,9 +109,113 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        $keysToReset = array_diff(array_keys($this->all()), $properties);
+        // Build a tree of the excluded property paths so nested paths
+        // like "items.foo" exclude only that branch, mirroring reset().
+        // A null leaf means the whole property is excluded.
+        $excluded = [];
 
-        if($keysToReset === []) {
+        foreach ($properties as $property) {
+            $segments = explode('.', (string) $property);
+            $node = &$excluded;
+
+            foreach ($segments as $index => $segment) {
+                if ($index === count($segments) - 1) {
+                    $node[$segment] = null;
+                    break;
+                }
+
+                if (array_key_exists($segment, $node) && $node[$segment] === null) {
+                    // A parent path is already fully excluded.
+                    break;
+                }
+
+                $node[$segment] ??= [];
+                $node = &$node[$segment];
+            }
+
+            unset($node);
+        }
+
+        $allKeys = array_keys($this->all());
+
+        $hasKeysToReset = false;
+
+        foreach ($allKeys as $key) {
+            if (! array_key_exists($key, $excluded) || $excluded[$key] !== null) {
+                $hasKeysToReset = true;
+                break;
+            }
+        }
+
+        if (! $hasKeysToReset) {
+            return;
+        }
+
+        $freshInstance = new static;
+        $keysToReset = [];
+
+        $childValue = function ($value, $key) {
+            if (is_array($value)) {
+                return array_key_exists($key, $value) ? $value[$key] : null;
+            }
+
+            if (is_object($value)) {
+                return isset($value->{$key}) ? $value->{$key} : null;
+            }
+
+            return null;
+        };
+
+        // Collect the sibling paths around each excluded branch. Keys are
+        // taken from both the current and the fresh (default) value so
+        // dynamically added keys are reset and deleted keys stay deleted
+        // when they are the excluded branch.
+        $collect = function ($prefix, array $excludedTree, $current, $fresh) use (&$collect, &$keysToReset, $childValue) {
+            $keys = [];
+
+            foreach ([$current, $fresh] as $value) {
+                if ($value instanceof Form) {
+                    $valueKeys = array_keys($value->all());
+                } elseif (is_array($value)) {
+                    $valueKeys = array_keys($value);
+                } elseif (is_object($value)) {
+                    $valueKeys = array_keys(get_object_vars($value));
+                } else {
+                    continue;
+                }
+
+                foreach ($valueKeys as $valueKey) {
+                    if (! in_array($valueKey, $keys, true)) {
+                        $keys[] = $valueKey;
+                    }
+                }
+            }
+
+            foreach ($keys as $key) {
+                $path = $prefix.'.'.$key;
+
+                if (! array_key_exists($key, $excludedTree)) {
+                    $keysToReset[] = $path;
+                } elseif ($excludedTree[$key] !== null) {
+                    $collect($path, $excludedTree[$key], $childValue($current, $key), $childValue($fresh, $key));
+                }
+            }
+        };
+
+        foreach ($allKeys as $key) {
+            if (! array_key_exists($key, $excluded)) {
+                $keysToReset[] = $key;
+            } elseif ($excluded[$key] !== null) {
+                $collect(
+                    (string) $key,
+                    $excluded[$key],
+                    isset($this->{$key}) ? $this->{$key} : null,
+                    isset($freshInstance->{$key}) ? $freshInstance->{$key} : null
+                );
+            }
+        }
+
+        if ($keysToReset === []) {
             return;
         }
 
