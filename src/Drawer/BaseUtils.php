@@ -26,16 +26,31 @@ class BaseUtils
     }
 
     static function getPublicPropertiesDefinedOnSubclass($target) {
+        return static::extractPropertyValuesFromInstance(
+            $target,
+            static::getPublicPropertyMetadata($target)
+        );
+    }
+
+    static function hasPublicPropertyDefinedOnSubclass($target, $property)
+    {
+        $metadata = static::getPublicPropertyMetadata($target);
+
+        return isset($metadata[$property]);
+    }
+
+    protected static function getPublicPropertyMetadata($target)
+    {
         $class = get_class($target);
 
-        if (!isset(static::$reflectionCache[$class])) {
+        if (! isset(static::$reflectionCache[$class])) {
             static::$reflectionCache[$class] = static::reflectAndCachePropertyMetadata($target, function ($property) {
                 return $property->getDeclaringClass()->getName() !== \Livewire\Component::class
                     && $property->getDeclaringClass()->getName() !== \Livewire\Volt\Component::class;
             });
         }
 
-        return static::extractPropertyValuesFromInstance($target, static::$reflectionCache[$class]);
+        return static::$reflectionCache[$class];
     }
 
     protected static function reflectAndCachePropertyMetadata($target, $filter = null)
