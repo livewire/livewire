@@ -1279,7 +1279,15 @@ class UnitTest extends \Tests\TestCase
 
     public function test_reset_except_with_nested_form_property_does_not_reset_the_excepted_field()
     {
-        Livewire::test(ComponentWithFormObject::class)
+        Livewire::test(new class extends TestComponent {
+            public PostFormStubWithDefaults $form;
+            public $other = 'keep';
+
+            public function resetKeysExcept($keys)
+            {
+                $this->resetExcept($keys);
+            }
+        })
             ->set('form.title', 'Some Title')
             ->set('form.content', 'Some content...')
             ->set('other', 'changed')
@@ -1291,7 +1299,15 @@ class UnitTest extends \Tests\TestCase
 
     public function test_reset_except_with_mixed_top_level_and_nested_form_properties()
     {
-        Livewire::test(ComponentWithFormObject::class)
+        Livewire::test(new class extends TestComponent {
+            public PostFormStubWithDefaults $form;
+            public $other = 'keep';
+
+            public function resetKeysExcept($keys)
+            {
+                $this->resetExcept($keys);
+            }
+        })
             ->set('form.title', 'Some Title')
             ->set('form.content', 'Some content...')
             ->set('other', 'changed')
@@ -1303,14 +1319,7 @@ class UnitTest extends \Tests\TestCase
 
     public function test_reset_except_preserves_deeply_nested_form_property()
     {
-        Livewire::test(new class extends TestComponent {
-            public PostFormStubWithArrayDefaults $form;
-
-            public function resetKeysExcept($keys)
-            {
-                $this->resetExcept($keys);
-            }
-        })
+        Livewire::test(ComponentWithFormObject::class)
             ->set('form.title', 'Some Title...')
             ->set('form.content.foo', [])
             ->call('resetKeysExcept', 'form.content.foo')
@@ -1320,14 +1329,7 @@ class UnitTest extends \Tests\TestCase
 
     public function test_form_reset_except_with_nested_array_property()
     {
-        Livewire::test(new class extends TestComponent {
-            public PostFormStubWithArrayDefaults $form;
-
-            public function resetKeysExcept($keys)
-            {
-                $this->resetExcept($keys);
-            }
-        })
+        Livewire::test(ComponentWithFormObject::class)
             ->set('form.title', 'Some Title')
             ->set('form.content.foo', [])
             ->call('resetKeysExcept', 'form.content.foo')
@@ -1361,14 +1363,7 @@ class UnitTest extends \Tests\TestCase
 
     public function test_reset_except_restores_missing_default_keys_in_nested_form_arrays()
     {
-        Livewire::test(new class extends TestComponent {
-            public PostFormStubWithArrayDefaults $form;
-
-            public function resetKeysExcept($keys)
-            {
-                $this->resetExcept($keys);
-            }
-        })
+        Livewire::test(ComponentWithFormObject::class)
             ->set('form.content', ['foo' => ['bar' => 'changed']])
             ->call('resetKeysExcept', 'form.content.foo.bar')
             ->assertSet('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'changed']]);
@@ -1376,14 +1371,7 @@ class UnitTest extends \Tests\TestCase
 
     public function test_form_reset_except_with_trailing_wildcard()
     {
-        Livewire::test(new class extends TestComponent {
-            public PostFormStubWithArrayDefaults $form;
-
-            public function resetKeysExcept($keys)
-            {
-                $this->resetExcept($keys);
-            }
-        })
+        Livewire::test(ComponentWithFormObject::class)
             ->set('form.title', 'Changed title')
             ->set('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'changed']])
             ->call('resetKeysExcept', 'form.content.*')
@@ -1393,14 +1381,7 @@ class UnitTest extends \Tests\TestCase
 
     public function test_reset_except_removes_dynamically_added_nested_form_array_keys()
     {
-        Livewire::test(new class extends TestComponent {
-            public PostFormStubWithArrayDefaults $form;
-
-            public function resetKeysExcept($keys)
-            {
-                $this->resetExcept($keys);
-            }
-        })
+        Livewire::test(ComponentWithFormObject::class)
             ->set('form.content', [1 => false, 2 => true, 'foo' => ['bar' => 'changed', 'newKey' => 'dynamic']])
             ->call('resetKeysExcept', 'form.content.foo.bar')
             ->assertSetStrict('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'changed']]);
@@ -1865,8 +1846,7 @@ class BaseFormWithValidationInLifecycleHookStub extends \Livewire\Features\Suppo
 
 class ComponentWithFormObject extends TestComponent
 {
-    public PostFormStubWithDefaults $form;
-    public $other = 'keep';
+    public PostFormStubWithArrayDefaults $form;
 
     public function resetKeysExcept($keys)
     {
