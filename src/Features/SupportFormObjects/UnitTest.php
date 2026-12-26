@@ -1390,6 +1390,21 @@ class UnitTest extends \Tests\TestCase
             ->assertSetStrict('form.title', 'foo')
             ->assertSetStrict('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'changed']]);
     }
+
+    public function test_reset_except_removes_dynamically_added_nested_form_array_keys()
+    {
+        Livewire::test(new class extends TestComponent {
+            public PostFormStubWithArrayDefaults $form;
+
+            public function resetKeysExcept($keys)
+            {
+                $this->resetExcept($keys);
+            }
+        })
+            ->set('form.content', [1 => false, 2 => true, 'foo' => ['bar' => 'changed', 'newKey' => 'dynamic']])
+            ->call('resetKeysExcept', 'form.content.foo.bar')
+            ->assertSetStrict('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'changed']]);
+    }
 }
 
 class PostFormStub extends Form
