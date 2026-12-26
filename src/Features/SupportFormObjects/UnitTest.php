@@ -1276,6 +1276,121 @@ class UnitTest extends \Tests\TestCase
             ->assertSetStrict('form.content.foo', ['bar' => 'baz'])
             ->assertSetStrict('form.content.1', false);
     }
+
+    public function test_reset_except_with_nested_form_property_does_not_reset_the_excepted_field()
+    {
+        Livewire::test(new class extends TestComponent {
+            public PostFormStubWithDefaults $form;
+            public $other = 'keep';
+
+            public function resetKeysExcept($keys)
+            {
+                $this->resetExcept($keys);
+            }
+        })
+            ->set('form.title', 'Some Title')
+            ->set('form.content', 'Some content...')
+            ->set('other', 'changed')
+            ->call('resetKeysExcept', 'form.title')
+            ->assertSetStrict('form.title', 'Some Title')
+            ->assertSetStrict('form.content', 'bar')
+            ->assertSetStrict('other', 'keep');
+    }
+
+    public function test_reset_except_with_mixed_top_level_and_nested_form_properties()
+    {
+        Livewire::test(new class extends TestComponent {
+            public PostFormStubWithDefaults $form;
+            public $other = 'keep';
+
+            public function resetKeysExcept($keys)
+            {
+                $this->resetExcept($keys);
+            }
+        })
+            ->set('form.title', 'Some Title')
+            ->set('form.content', 'Some content...')
+            ->set('other', 'changed')
+            ->call('resetKeysExcept', ['other', 'form.title'])
+            ->assertSetStrict('form.title', 'Some Title')
+            ->assertSetStrict('form.content', 'bar')
+            ->assertSetStrict('other', 'changed');
+    }
+
+    public function test_reset_except_preserves_deeply_nested_form_property()
+    {
+        Livewire::test(ComponentWithFormObject::class)
+            ->set('form.title', 'Some Title...')
+            ->set('form.content.foo', [])
+            ->call('resetKeysExcept', 'form.content.foo')
+            ->assertSetStrict('form.title', 'foo')
+            ->assertSetStrict('form.content.foo', []);
+    }
+
+    public function test_reset_except_preserves_uninitialized_form_property()
+    {
+        $component = Livewire::test(new class extends TestComponent {
+            public PostFormStubWithRequiredTypedProperties $form;
+
+            public function resetKeysExcept($keys)
+            {
+                $this->resetExcept($keys);
+            }
+        })
+            ->set('form.content', 'Some content...')
+            ->call('resetKeysExcept', 'form.title')
+            ->assertSetStrict('form.title', null)
+            ->assertSetStrict('form.content', null)
+            ->set('form.content', 'Some content...')
+            ->call('resetKeysExcept', 'form.content')
+            ->assertSetStrict('form.title', null)
+            ->assertSetStrict('form.content', 'Some content...');
+
+        $form = $component->instance()->form;
+
+        $this->assertFalse((new \ReflectionProperty($form, 'title'))->isInitialized($form));
+    }
+
+    public function test_reset_except_removes_dynamic_keys_from_uninitialized_form_array()
+    {
+        Livewire::test(new class extends TestComponent {
+            public PostFormStubWithRequiredTypedProperties $form;
+
+            public function resetKeysExcept($keys)
+            {
+                $this->resetExcept($keys);
+            }
+        })
+            ->set('form.items', ['foo' => ['bar' => 'baz', 'newKey' => 'dynamic']])
+            ->call('resetKeysExcept', 'form.items.foo.bar')
+            ->assertSetStrict('form.items', ['foo' => ['bar' => 'baz']]);
+    }
+
+    public function test_reset_except_restores_missing_default_keys_in_nested_form_arrays()
+    {
+        Livewire::test(ComponentWithFormObject::class)
+            ->set('form.content', ['foo' => ['bar' => 'changed']])
+            ->call('resetKeysExcept', 'form.content.foo.bar')
+            ->assertSet('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'changed']]);
+    }
+
+    public function test_reset_except_with_trailing_wildcard()
+    {
+        Livewire::test(ComponentWithFormObject::class)
+            ->set('form.title', 'Changed title')
+            ->set('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'changed']])
+            ->call('resetKeysExcept', 'form.content.*')
+            ->assertSetStrict('form.title', 'foo')
+            ->assertSetStrict('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'changed']]);
+    }
+
+    public function test_reset_except_removes_dynamic_form_array_keys()
+    {
+        Livewire::test(ComponentWithFormObject::class)
+            ->set('form.content', [1 => false, 2 => true, 'foo' => ['bar' => 'changed', 'newKey' => 'dynamic']])
+            ->call('resetKeysExcept', 'form.content.foo.bar')
+            ->assertSetStrict('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'changed']]);
+    }
 }
 
 class PostFormStub extends Form
@@ -1308,6 +1423,8 @@ class PostFormStubWithRequiredTypedProperties extends Form
     public string $title;
 
     public string $content;
+
+    public array $items;
 }
 
 class PostFormStubWithNestedDefaults extends Form
@@ -1731,5 +1848,15 @@ class BaseFormWithValidationInLifecycleHookStub extends \Livewire\Features\Suppo
     public function rules()
     {
         return ['title' => 'required'];
+    }
+}
+
+class ComponentWithFormObject extends TestComponent
+{
+    public PostFormStubWithArrayDefaults $form;
+
+    public function resetKeysExcept($keys)
+    {
+        $this->resetExcept($keys);
     }
 }

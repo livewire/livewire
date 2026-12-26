@@ -110,6 +110,17 @@ class Form implements Arrayable
         foreach ($properties as $property) {
             $property = str($property);
 
+            if ($property->contains('.')) {
+                $objectName = (string) $property->before('.');
+
+                $object = data_get($freshInstance, $objectName, null);
+
+                if (is_null($object) || (is_array($object) && ! Arr::has($object, (string) $property->after('.')))) {
+                    data_forget($this, (string) $property);
+                    continue;
+                }
+            }
+
             if (! $property->contains('.') && property_exists($freshInstance, (string) $property)) {
                 $isInitialized = (new \ReflectionProperty($freshInstance, (string) $property))->isInitialized($freshInstance);
 

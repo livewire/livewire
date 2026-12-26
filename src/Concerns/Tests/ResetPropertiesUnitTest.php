@@ -183,6 +183,71 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
         $this->assertEquals('baz', $component->pullResult['foo']);
         $this->assertFalse(array_key_exists('bob', $component->pullResult));
     }
+
+    public function test_reset_except_nested_array_property()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('foo', 'baz')
+            ->set('nestedArrayProp', ['foo' => 'bar', 'newKey' => 'dynamic'])
+            ->call('resetKeysExcept', 'nestedArrayProp.foo')
+            ->assertSetStrict('foo', 'bar')
+            ->assertSetStrict('nestedArrayProp', ['foo' => 'bar', 'nullValue' => null]);
+    }
+
+    public function test_reset_except_nested_array_property_branch()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('nestedArrayProp', ['foo' => ['bar' => 'changed'], 'nullValue' => 'baz'])
+            ->call('resetKeysExcept', 'nestedArrayProp.foo')
+            ->assertSetStrict('nestedArrayProp', ['foo' => ['bar' => 'changed'], 'nullValue' => null]);
+    }
+
+    public function test_reset_except_preserves_multiple_nested_properties_under_the_same_root()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('nestedArrayProp', ['foo' => ['bar' => 'changed'], 'nullValue' => 'baz'])
+            ->set('foo', 'hah')
+            ->call('resetKeysExcept', ['nestedArrayProp.foo', 'nestedArrayProp.nullValue'])
+            ->assertSetStrict('nestedArrayProp', ['foo' => ['bar' => 'changed'], 'nullValue' => 'baz'])
+            ->assertSetStrict('foo', 'bar');
+    }
+
+    public function test_reset_except_preserves_nested_array_property_when_excluding_its_child()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('nestedArrayProp', ['foo' => ['bar' => 'baz']])
+            ->call('resetKeysExcept', 'nestedArrayProp.foo.bar')
+            ->assertSetStrict('nestedArrayProp', ['foo' => ['bar' => 'baz'], 'nullValue' => null]);
+    }
+
+    public function test_reset_except_restores_missing_default_nested_array_keys()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('nestedArrayProp', ['foo' => null, 'bar' => ['baz', 'wiz']])
+            ->call('resetKeysExcept', 'nestedArrayProp.foo')
+            ->assertSetStrict('nestedArrayProp', ['foo' => null, 'nullValue' => null]);
+    }
+
+    public function test_reset_except_handles_nested_and_top_level_exclusions_together()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('nestedArrayProp', ['foo' => 'bar', 'nullValue' => 'baz'])
+            ->set('foo', 'hah')
+            ->call('resetKeysExcept', ['nestedArrayProp.foo', 'foo'])
+            ->assertSetStrict('nestedArrayProp', ['foo' => 'bar', 'nullValue' => null])
+            ->assertSetStrict('foo', 'hah');
+    }
+
+    public function test_reset_except_with_trailing_form_wildcard()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('nestedArrayProp', ['bar' => 'baz', 'wiz' => ['lob' => 'hah']])
+            ->call('resetKeysExcept', 'nestedArrayProp.*')
+            ->assertSetStrict('nestedArrayProp', ['bar' => 'baz', 'wiz' => ['lob' => 'hah']])
+            ->set('nestedArrayProp', ['bar' => 'baz', 'wiz' => ['lob' => 'hah']])
+            ->call('resetKeysExcept', 'nestedArrayProp.wiz.*')
+            ->assertSet('nestedArrayProp', ['foo' => '', 'nullValue' => null, 'wiz' => ['lob' => 'hah']]);
+    }
 }
 
 class ResetPropertiesComponent extends TestComponent
