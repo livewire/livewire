@@ -109,9 +109,60 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        $keysToReset = array_diff(array_keys($this->all()), $properties);
+        // A trailing wildcard means the same thing as its parent...
+        $properties = preg_replace('/\.\*$/', '', $properties);
 
-        if($keysToReset === []) {
+        // Also sort the paths so that parents are handled before their children,
+        // letting an excluded parent take priority over any of its nested keys...
+        sort($properties);
+
+        $resettable = $this->all();
+
+        $defaults = (new \ReflectionClass($this))->getDefaultProperties();
+
+        foreach ($properties as $path) {
+            $segments = explode('.', $path);
+
+            $key = array_shift($segments);
+
+            // A form resets its own nested properties. It needs all of its paths in
+            // a single call, as anything we don't pass to it will be reset...
+            if ($segments !== [] && ($resettable[$key] ?? null) instanceof Form) {
+                $formProperties = preg_filter("/^{$key}\./", '', $properties);
+
+                $resettable[$key]->resetExcept($formProperties);
+
+                // Remove the form here so it will not be fully reset below.
+                unset($resettable[$key]);
+            }
+
+            foreach ($segments as $segment) {
+                $value = $resettable[$key] ?? null;
+
+                // Replace the parent with its children so they may be reset one at
+                // a time. Any default keys that have since been removed are
+                // added to the list too, so that they get restored.
+                if (is_array($value)) {
+                    $default = data_get($defaults, $key);
+
+                    if (is_array($default)) {
+                        $value += $default;
+                    }
+
+                    unset($resettable[$key]);
+
+                    $resettable += Arr::prependKeysWith($value, "{$key}.");
+                }
+
+                $key .= ".{$segment}";
+            }
+
+            unset($resettable[$path]);
+        }
+
+        $keysToReset = array_keys($resettable);
+
+        if ($keysToReset === []) {
             return;
         }
 
