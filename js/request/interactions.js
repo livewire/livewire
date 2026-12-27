@@ -5,7 +5,7 @@ export function coordinateNetworkInteractions(messageBus) {
     interceptPartition(({ message, compileRequest }) => {
         if (! message.component.isIsolated) return
 
-        compileRequest([message])
+        compileRequest([message]).isolated = true
     })
 
     // Handle lazy components...
@@ -15,7 +15,7 @@ export function coordinateNetworkInteractions(messageBus) {
             ! message.component.hasBeenLazyLoaded &&
             message.component.isLazyIsolated
         ) {
-            compileRequest([message])
+            compileRequest([message]).isolated = true
         }
     })
 

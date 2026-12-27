@@ -243,6 +243,9 @@ function sendMessages() {
 
         requests.forEach(request => {
             if (! hasFoundRequest) {
+                // Bound children are already grouped with their parent. Keep unrelated updates out.
+                if (request.isolated) return
+
                 // Don't add to a request that already has a message for the same component
                 let hasMessageForSameComponent = Array.from(request.messages).some(m => m.component === message.component)
 
