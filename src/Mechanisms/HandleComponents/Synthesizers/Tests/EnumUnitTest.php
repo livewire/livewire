@@ -61,6 +61,34 @@ class EnumUnitTest extends \Tests\TestCase
             ->assertSet('list', [])
         ;
     }
+
+    public function test_array_update_for_enum_property_returns_419_when_debug_is_false()
+    {
+        config()->set('app.debug', false);
+
+        Livewire::test(ComponentWithValidatedEnum::class)
+            ->set('enum', [])
+            ->assertStatus(419);
+
+        Livewire::test(ComponentWithNullablePublicEnumCaster::class)
+            ->set('status', [])
+            ->assertStatus(419);
+
+        Livewire::test(ComponentWithNullablePublicEnumCaster::class)
+            ->set('status', TestingEnum::TEST->value)
+            ->set('status', [])
+            ->assertStatus(419);
+    }
+
+    public function test_array_update_for_enum_property_throws_type_error_when_debug_is_true()
+    {
+        config()->set('app.debug', true);
+
+        $this->expectException(\TypeError::class);
+
+        Livewire::test(ComponentWithNullablePublicEnumCaster::class)
+            ->set('status', []);
+    }
 }
 
 enum TestingEnum: string
