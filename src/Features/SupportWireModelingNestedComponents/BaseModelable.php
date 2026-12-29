@@ -41,7 +41,7 @@ class BaseModelable extends LivewireAttribute
     // the parent changed the bound value. This hook detects if the parent
     // has provided a value during this request and ensures that it is the
     // final value for the child's request...
-    function update($fullPath, $newValue)
+    public function update($fullPath, $newValue)
     {
         if ($this->storeGet('hasBeenSeeded', false)) {
             $oldValue = $this->getValue();

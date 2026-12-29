@@ -25,9 +25,7 @@ class DeterministicBladeKeys
 
     public function counter()
     {
-        if (! isset($this->countersByPath[$this->currentPathHash])) {
-            $this->countersByPath[$this->currentPathHash] = 0;
-        }
+        $this->countersByPath[$this->currentPathHash] ??= 0;
 
         return $this->countersByPath[$this->currentPathHash]++;
     }
@@ -39,9 +37,7 @@ class DeterministicBladeKeys
         // If there is no path this means this Blade is being compiled
         // with ->compileString(...) directly instead of ->compile()
         // therefore we'll generate a hash of the contents instead
-        if ($path === null) {
-            $path = $viewContent;
-        }
+        $path ??= $viewContent;
 
         $this->currentPathHash = crc32($path);
     }

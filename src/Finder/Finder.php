@@ -32,7 +32,7 @@ class Finder
         }
 
         if (is_object($class)) {
-            $class = get_class($class);
+            $class = $class::class;
         }
 
         // Support $class being used a single named argument for class-based components...
@@ -76,14 +76,14 @@ class Finder
     public function normalizeName($nameComponentOrClass): ?string
     {
         if (is_object($nameComponentOrClass)) {
-            $nameComponentOrClass = get_class($nameComponentOrClass);
+            $nameComponentOrClass = $nameComponentOrClass::class;
         }
 
         $class = null;
 
         if (is_subclass_of($class = $nameComponentOrClass, Component::class)) {
             if (is_object($class)) {
-                $class = get_class($class);
+                $class = $class::class;
             }
 
             $name = array_search($class, $this->classComponents);
@@ -440,7 +440,7 @@ class Finder
         $leadingPath = !empty($segments) ? implode('/', $segments) . '/' : '';
 
         // Determine if emoji should be used (prefer explicit parameter, then config)
-        $useEmoji = $useEmoji ?? config('livewire.make_command.emoji', true);
+        $useEmoji ??= config('livewire.make_command.emoji', true);
         $prefix = $useEmoji ? self::ZAP : '';
 
         // Build the file path
@@ -472,7 +472,7 @@ class Finder
         $leadingPath = !empty($segments) ? implode('/', $segments) . '/' : '';
 
         // Determine if emoji should be used (prefer explicit parameter, then config)
-        $useEmoji = $useEmoji ?? config('livewire.make_command.emoji', true);
+        $useEmoji ??= config('livewire.make_command.emoji', true);
         $prefix = $useEmoji ? self::ZAP : '';
 
         // Build the directory path

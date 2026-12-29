@@ -7,11 +7,11 @@ use Illuminate\Support\Collection;
 class CollectionSynth extends ArraySynth implements ArrayShapedSynth {
     public static $key = 'clctn';
 
-    static function match($target) {
+    public static function match($target) {
         return $target instanceof Collection;
     }
 
-    function dehydrate($target, $dehydrateChild) {
+    public function dehydrate($target, $dehydrateChild) {
         $data = $target->all();
 
         foreach ($data as $key => $child) {
@@ -20,11 +20,11 @@ class CollectionSynth extends ArraySynth implements ArrayShapedSynth {
 
         return [
             $data,
-            ['class' => get_class($target)]
+            ['class' => $target::class]
         ];
     }
 
-    function hydrate($value, $meta, $hydrateChild) {
+    public function hydrate($value, $meta, $hydrateChild) {
         if (! isset($meta['class']) || ! is_a($meta['class'], Collection::class, true)) {
             throw new \Exception("Livewire: Class [{$meta['class']}] is not a valid Collection type.");
         }
@@ -36,7 +36,7 @@ class CollectionSynth extends ArraySynth implements ArrayShapedSynth {
         return new $meta['class']($value);
     }
 
-    function &get(&$target, $key) {
+    public function &get(&$target, $key) {
         // We need this "$reader" callback to get a reference to
         // the items property inside collections. Otherwise,
         // we'd receive a copy instead of the reference.

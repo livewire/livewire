@@ -112,11 +112,9 @@ class SupportLifecycleHooks extends ComponentHook
         ];
 
         // Also block trait-suffixed lifecycle hooks (e.g. mountWithFileUploads, bootMyTrait)
-        $class = get_class($this->component);
+        $class = $this->component::class;
 
-        if (! isset(static::$traitCache[$class])) {
-            static::$traitCache[$class] = class_uses_recursive($this->component);
-        }
+        static::$traitCache[$class] ??= class_uses_recursive($this->component);
 
         foreach (static::$traitCache[$class] as $trait) {
             $traitBasename = class_basename($trait);
@@ -164,26 +162,22 @@ class SupportLifecycleHooks extends ComponentHook
     public function callHook($name, $params = [])
     {
         // Performance optimization: Cache method existence checks
-        $class = get_class($this->component);
+        $class = $this->component::class;
         $cacheKey = "{$class}::{$name}";
 
-        if (!isset(static::$methodCache[$cacheKey])) {
-            static::$methodCache[$cacheKey] = method_exists($this->component, $name);
-        }
+        static::$methodCache[$cacheKey] ??= method_exists($this->component, $name);
 
         if (static::$methodCache[$cacheKey]) {
             wrap($this->component)->__call($name, $params);
         }
     }
 
-    function callTraitHook($name, $params = [])
+    public function callTraitHook($name, $params = [])
     {
         // Performance optimization: Cache trait lookups per component class
-        $class = get_class($this->component);
+        $class = $this->component::class;
 
-        if (!isset(static::$traitCache[$class])) {
-            static::$traitCache[$class] = class_uses_recursive($this->component);
-        }
+        static::$traitCache[$class] ??= class_uses_recursive($this->component);
 
         foreach (static::$traitCache[$class] as $trait) {
             $method = $name.class_basename($trait);
@@ -191,9 +185,7 @@ class SupportLifecycleHooks extends ComponentHook
             // Performance optimization: Cache method existence checks
             $cacheKey = "{$class}::{$method}";
 
-            if (!isset(static::$methodCache[$cacheKey])) {
-                static::$methodCache[$cacheKey] = method_exists($this->component, $method);
-            }
+            static::$methodCache[$cacheKey] ??= method_exists($this->component, $method);
 
             if (static::$methodCache[$cacheKey]) {
                 // resolveMethodDependencies() can produce arrays with both
@@ -203,11 +195,11 @@ class SupportLifecycleHooks extends ComponentHook
                 // are the same type (e.g. updating/updated hooks pass only
                 // integer-keyed [$name, $value]), leave them as-is.
                 $keys = array_keys($params);
-                $hasStringKeys = array_filter($keys, 'is_string');
-                $hasIntKeys = array_filter($keys, 'is_int');
+                $hasStringKeys = array_filter($keys, is_string(...));
+                $hasIntKeys = array_filter($keys, is_int(...));
 
                 $paramsToSpread = ($hasStringKeys && $hasIntKeys)
-                    ? array_filter($params, 'is_string', ARRAY_FILTER_USE_KEY)
+                    ? array_filter($params, is_string(...), ARRAY_FILTER_USE_KEY)
                     : $params;
 
                 wrap($this->component)->$method(...$paramsToSpread);

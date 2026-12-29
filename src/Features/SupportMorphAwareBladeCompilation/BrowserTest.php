@@ -12,12 +12,12 @@ class BrowserTest extends \Tests\BrowserTestCase
         Livewire::visit(new class extends Component {
             public $show = true;
 
-            function toggle()
+            public function toggle()
             {
                 $this->show = ! $this->show;
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                 <div>
                     <button wire:click="toggle" dusk="toggle">Toggle</button>
@@ -49,17 +49,17 @@ class BrowserTest extends \Tests\BrowserTestCase
 
             public $enabled = true;
 
-            function enable()
+            public function enable()
             {
                 $this->enabled = true;
             }
 
-            function disable()
+            public function disable()
             {
                 $this->enabled = false;
             }
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                 <div>
                     <div>

@@ -20,62 +20,62 @@ class LivewireManager
 
     public static $v4 = true;
 
-    function setProvider(LivewireServiceProvider $provider)
+    public function setProvider(LivewireServiceProvider $provider)
     {
         $this->provider = $provider;
     }
 
-    function provide($callback)
+    public function provide($callback)
     {
         \Closure::bind($callback, $this->provider, $this->provider::class)();
     }
 
-    function component($name, $class = null)
+    public function component($name, $class = null)
     {
         $this->addComponent($name, class: $class);
     }
 
-    function addComponent($name, $viewPath = null, $class = null)
+    public function addComponent($name, $viewPath = null, $class = null)
     {
         app('livewire.finder')->addComponent($name, class: $class, viewPath: $viewPath);
     }
 
-    function addLocation($viewPath = null, $classNamespace = null)
+    public function addLocation($viewPath = null, $classNamespace = null)
     {
         return app('livewire.finder')->addLocation(classNamespace: $classNamespace, viewPath: $viewPath);
     }
 
-    function addNamespace($namespace, $viewPath = null, $classNamespace = null, $classPath = null, $classViewPath = null)
+    public function addNamespace($namespace, $viewPath = null, $classNamespace = null, $classPath = null, $classViewPath = null)
     {
         return app('livewire.finder')->addNamespace($namespace, classNamespace: $classNamespace, viewPath: $viewPath, classPath: $classPath, classViewPath: $classViewPath);
     }
 
-    function componentHook($hook)
+    public function componentHook($hook)
     {
         ComponentHookRegistry::register($hook);
     }
 
-    function propertySynthesizer($synth)
+    public function propertySynthesizer($synth)
     {
         app(HandleSynths::class)->registerSynth($synth);
     }
 
-    function directive($name, $callback)
+    public function directive($name, $callback)
     {
         app(ExtendBlade::class)->livewireOnlyDirective($name, $callback);
     }
 
-    function precompiler($callback)
+    public function precompiler($callback)
     {
         app(ExtendBlade::class)->livewireOnlyPrecompiler($callback);
     }
 
-    function prepareViewsForCompilationUsing(callable $callback)
+    public function prepareViewsForCompilationUsing(callable $callback)
     {
         app('livewire.compiler')->prepareViewsForCompilationUsing($callback);
     }
 
-    function new($name, $id = null)
+    public function new($name, $id = null)
     {
         return app('livewire.factory')->create($name, $id);
     }
@@ -83,56 +83,56 @@ class LivewireManager
     /**
      * @deprecated This method will be removed in a future version. Use exists() instead.
      */
-    function isDiscoverable($componentNameOrClass)
+    public function isDiscoverable($componentNameOrClass)
     {
         return $this->exists($componentNameOrClass);
     }
 
-    function exists($componentNameOrClass)
+    public function exists($componentNameOrClass)
     {
         return app('livewire.factory')->exists($componentNameOrClass);
     }
 
-    function resolveMissingComponent($resolver)
+    public function resolveMissingComponent($resolver)
     {
         return app('livewire.factory')->resolveMissingComponent($resolver);
     }
 
-    function mount($name, $params = [], $key = null, $slots = [])
+    public function mount($name, $params = [], $key = null, $slots = [])
     {
         return app(HandleComponents::class)->mount($name, $params, $key, $slots);
     }
 
-    function snapshot($component, $context = null)
+    public function snapshot($component, $context = null)
     {
         return app(HandleComponents::class)->snapshot($component, $context);
     }
 
-    function fromSnapshot($snapshot)
+    public function fromSnapshot($snapshot)
     {
         return app(HandleComponents::class)->fromSnapshot($snapshot);
     }
 
-    function listen($eventName, $callback) {
+    public function listen($eventName, $callback) {
         return on($eventName, $callback);
     }
 
-    function current()
+    public function current()
     {
         return last(app(HandleComponents::class)::$componentStack);
     }
 
-    function findSynth($keyOrTarget, $component)
+    public function findSynth($keyOrTarget, $component)
     {
         return app(HandleSynths::class)->find($keyOrTarget, $component);
     }
 
-    function update($snapshot, $diff, $calls)
+    public function update($snapshot, $diff, $calls)
     {
         return app(HandleComponents::class)->update($snapshot, $diff, $calls);
     }
 
-    function updateProperty($component, $path, $value)
+    public function updateProperty($component, $path, $value)
     {
         $dummyContext = new ComponentContext($component, false);
 
@@ -141,42 +141,42 @@ class LivewireManager
         $updatedHook();
     }
 
-    function isLivewireRequest()
+    public function isLivewireRequest()
     {
         return app(HandleRequests::class)->isLivewireRequest();
     }
 
-    function componentHasBeenRendered()
+    public function componentHasBeenRendered()
     {
         return SupportAutoInjectedAssets::$hasRenderedAComponentThisRequest;
     }
 
-    function forceAssetInjection()
+    public function forceAssetInjection()
     {
         SupportAutoInjectedAssets::$forceAssetInjection = true;
     }
 
-    function setUpdateRoute($callback)
+    public function setUpdateRoute($callback)
     {
         return app(HandleRequests::class)->setUpdateRoute($callback);
     }
 
-    function getUriPrefix()
+    public function getUriPrefix()
     {
         return app(HandleRequests::class)->getUriPrefix();
     }
 
-    function getUpdateUri()
+    public function getUpdateUri()
     {
         return app(HandleRequests::class)->getUpdateUri();
     }
 
-    function setScriptRoute($callback)
+    public function setScriptRoute($callback)
     {
         return app(FrontendAssets::class)->setScriptRoute($callback);
     }
 
-    function useScriptTagAttributes($attributes)
+    public function useScriptTagAttributes($attributes)
     {
         return app(FrontendAssets::class)->useScriptTagAttributes($attributes);
     }
@@ -187,40 +187,40 @@ class LivewireManager
 
     protected $headersForTesting = [];
 
-    function withUrlParams($params)
+    public function withUrlParams($params)
     {
         return $this->withQueryParams($params);
     }
 
-    function withQueryParams($params)
+    public function withQueryParams($params)
     {
         $this->queryParamsForTesting = $params;
 
         return $this;
     }
 
-    function withCookie($name, $value)
+    public function withCookie($name, $value)
     {
         $this->cookiesForTesting[$name] = $value;
 
         return $this;
     }
 
-    function withCookies($cookies)
+    public function withCookies($cookies)
     {
         $this->cookiesForTesting = array_merge($this->cookiesForTesting, $cookies);
 
         return $this;
     }
 
-    function withHeaders($headers)
+    public function withHeaders($headers)
     {
         $this->headersForTesting = array_merge($this->headersForTesting, $headers);
 
         return $this;
     }
 
-    function withoutLazyLoading()
+    public function withoutLazyLoading()
     {
         SupportLazyLoading::disableWhileTesting();
 
@@ -235,7 +235,7 @@ class LivewireManager
      *
      * @return Testable<TComponent>
      */
-    function test($name, $params = [])
+    public function test($name, $params = [])
     {
         return Testable::create(
             $name,
@@ -246,7 +246,7 @@ class LivewireManager
         );
     }
 
-    function visit($name, $args = [])
+    public function visit($name, $args = [])
     {
         if (class_exists(\Pest\Browser\Api\Livewire::class)) {
             return \Pest\Browser\Api\Livewire::test($name, $args);
@@ -255,14 +255,14 @@ class LivewireManager
         return DuskTestable::create($name, $params = [], $this->queryParamsForTesting);
     }
 
-    function actingAs(\Illuminate\Contracts\Auth\Authenticatable $user, $driver = null)
+    public function actingAs(\Illuminate\Contracts\Auth\Authenticatable $user, $driver = null)
     {
          Testable::actingAs($user, $driver);
 
          return $this;
     }
 
-    function isRunningServerless()
+    public function isRunningServerless()
     {
         return in_array($_ENV['SERVER_SOFTWARE'] ?? null, [
             'vapor',
@@ -270,32 +270,32 @@ class LivewireManager
         ]);
     }
 
-    function addPersistentMiddleware($middleware)
+    public function addPersistentMiddleware($middleware)
     {
         app(PersistentMiddleware::class)->addPersistentMiddleware($middleware);
     }
 
-    function setPersistentMiddleware($middleware)
+    public function setPersistentMiddleware($middleware)
     {
         app(PersistentMiddleware::class)->setPersistentMiddleware($middleware);
     }
 
-    function getPersistentMiddleware()
+    public function getPersistentMiddleware()
     {
         return app(PersistentMiddleware::class)->getPersistentMiddleware();
     }
 
-    function zap()
+    public function zap()
     {
         return app('livewire.zap');
     }
 
-    function flushState()
+    public function flushState()
     {
         trigger('flush-state');
     }
 
-    function originalUrl()
+    public function originalUrl()
     {
         if ($this->isLivewireRequest()) {
             return url()->to($this->originalPath());
@@ -304,7 +304,7 @@ class LivewireManager
         return url()->current();
     }
 
-    function originalPath()
+    public function originalPath()
     {
         if ($this->isLivewireRequest()) {
             $snapshot = json_decode(request('components.0.snapshot'), true);
@@ -315,7 +315,7 @@ class LivewireManager
         return request()->path();
     }
 
-    function originalMethod()
+    public function originalMethod()
     {
         if ($this->isLivewireRequest()) {
             $snapshot = json_decode(request('components.0.snapshot'), true);
@@ -326,7 +326,7 @@ class LivewireManager
         return request()->method();
     }
 
-    function isCspSafe()
+    public function isCspSafe()
     {
         return config('livewire.csp_safe', false);
     }

@@ -13,7 +13,7 @@ class SupportNestingComponents extends ComponentHook
 {
     public static $stubbedChildren = [];
 
-    static function provide()
+    public static function provide()
     {
         on('flush-state', function () {
             static::$stubbedChildren = [];
@@ -80,7 +80,7 @@ class SupportNestingComponents extends ComponentHook
         });
     }
 
-    function hydrate($memo)
+    public function hydrate($memo)
     {
         $children = $memo['children'];
 
@@ -95,7 +95,7 @@ class SupportNestingComponents extends ComponentHook
         });
     }
 
-    function dehydrate($context)
+    public function dehydrate($context)
     {
         if ($this->component->shouldSkipRender()) {
             $this->keepRenderedChildren();
@@ -108,18 +108,18 @@ class SupportNestingComponents extends ComponentHook
         if ($this->storeHas('parent')) $context->addMemo('parent', $this->storeGet('parent'));
     }
 
-    static function parentMemo($parent, $key) { return [$parent->getId(), (string) $key]; }
+    public static function parentMemo($parent, $key) { return [$parent->getId(), (string) $key]; }
 
-    function getChildren() { return $this->storeGet('children', []); }
-    function setChild($key, $tag, $id) { $this->storePush('children', [$tag, $id], $key); }
+    public function getChildren() { return $this->storeGet('children', []); }
+    public function setChild($key, $tag, $id) { $this->storePush('children', [$tag, $id], $key); }
 
-    static function setParentChild($parent, $key, $tag, $id) { store($parent)->push('children', [$tag, $id], $key); }
-    static function setPreviouslyRenderedChildren($component, $children) { store($component)->set('previousChildren', $children); }
-    static function hasPreviouslyRenderedChild($parent, $key) {
+    public static function setParentChild($parent, $key, $tag, $id) { store($parent)->push('children', [$tag, $id], $key); }
+    public static function setPreviouslyRenderedChildren($component, $children) { store($component)->set('previousChildren', $children); }
+    public static function hasPreviouslyRenderedChild($parent, $key) {
         return array_key_exists($key, store($parent)->get('previousChildren', []));
     }
 
-    static function getPreviouslyRenderedChild($parent, $key)
+    public static function getPreviouslyRenderedChild($parent, $key)
     {
         $child = store($parent)->get('previousChildren')[$key];
 
@@ -139,12 +139,12 @@ class SupportNestingComponents extends ComponentHook
         return $child;
     }
 
-    function keepRenderedChildren()
+    public function keepRenderedChildren()
     {
         $this->storeSet('children', array_replace($this->storeGet('previousChildren', []), $this->getChildren()));
     }
 
-    static function setParametersToMatchingProperties($component, $params)
+    public static function setParametersToMatchingProperties($component, $params)
     {
         // Assign all public component properties that have matching parameters.
         collect(array_intersect_key($params, Utils::getPublicPropertiesDefinedOnSubclass($component)))

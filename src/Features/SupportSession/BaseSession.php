@@ -13,7 +13,7 @@ class BaseSession extends LivewireAttribute
 {
     protected $codec;
 
-    function __construct(
+    public function __construct(
         protected $key = null,
     ) {}
 
@@ -100,7 +100,7 @@ class BaseSession extends LivewireAttribute
         return self::replaceDynamicPlaceholders($this->key, $this->component);
     }
 
-    static function replaceDynamicPlaceholders($key, $component)
+    public static function replaceDynamicPlaceholders($key, $component)
     {
         return preg_replace_callback('/\{(.*)\}/U', function ($matches) use ($component) {
             return data_get($component, $matches[1], function () use ($matches) {

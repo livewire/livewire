@@ -7,7 +7,7 @@ use Tests\TestComponent;
 
 class TestableLivewireCanAssertRedirectUnitTest extends \Tests\TestCase
 {
-    function test_can_assert_a_redirect_without_a_uri()
+    public function test_can_assert_a_redirect_without_a_uri()
     {
         $component = Livewire::test(RedirectComponent::class);
 
@@ -16,7 +16,7 @@ class TestableLivewireCanAssertRedirectUnitTest extends \Tests\TestCase
         $component->assertRedirect();
     }
 
-    function test_can_assert_a_redirect_with_a_uri()
+    public function test_can_assert_a_redirect_with_a_uri()
     {
         $component = Livewire::test(RedirectComponent::class);
 
@@ -25,7 +25,7 @@ class TestableLivewireCanAssertRedirectUnitTest extends \Tests\TestCase
         $component->assertRedirect('/some');
     }
 
-    function test_can_detect_failed_redirect()
+    public function test_can_detect_failed_redirect()
     {
         $component = Livewire::test(RedirectComponent::class);
 
@@ -37,7 +37,7 @@ class TestableLivewireCanAssertRedirectUnitTest extends \Tests\TestCase
 
 class RedirectComponent extends TestComponent
 {
-    function performRedirect()
+    public function performRedirect()
     {
         $this->redirect('/some');
     }

@@ -110,12 +110,12 @@ class BaseUrl extends LivewireAttribute
         if ($initialValue === null) {
             $value = $this->nullable ? null : '';
         } else {
-            $value = $decoded === null ? $initialValue : $decoded;
+            $value = $decoded ?? $initialValue;
         }
 
         try {
             $this->setValue($value, $this->nullable);
-        } catch (\TypeError $e) {
+        } catch (\TypeError) {
             // Silently ignore invalid query string types and keep the default.
             return;
         }

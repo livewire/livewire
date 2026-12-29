@@ -11,7 +11,7 @@ class ReleaseToken {
     // a mismatch it will throw an error and prompt for a browser refresh.
     public static $LIVEWIRE_RELEASE_TOKEN = 'a';
 
-    static function verify($snapshot): void
+    public static function verify($snapshot): void
     {
         try {
             $componentClass = app('livewire.factory')->resolveComponentClass($snapshot['memo']['name']);
@@ -24,7 +24,7 @@ class ReleaseToken {
         }
     }
 
-    static function generate($componentOrComponentClass): string
+    public static function generate($componentOrComponentClass): string
     {
         $livewireReleaseToken = static::$LIVEWIRE_RELEASE_TOKEN;
         $appReleaseToken = app('config')->get('livewire.release_token', '');

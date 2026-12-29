@@ -17,7 +17,7 @@ class SupportFormObjects extends ComponentHook
         );
     }
 
-    function boot()
+    public function boot()
     {
         $this->initializeFormObjects();
     }

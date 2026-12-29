@@ -6,15 +6,15 @@ namespace Livewire\Mechanisms\HandleComponents\Synthesizers;
 class IntSynth extends Synth {
     public static $key = 'int';
 
-    static function match($target) {
+    public static function match($target) {
         return false;
     }
 
-    static function matchByType($type) {
+    public static function matchByType($type) {
         return $type === 'int';
     }
 
-    static function hydrateFromType($type, $value) {
+    public static function hydrateFromType($type, $value) {
         if ($value === '' || $value === null) return null;
 
         if ((int) $value == $value) return (int) $value;

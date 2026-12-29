@@ -34,7 +34,7 @@ function invade($obj)
                 return $this->{$name};
             };
 
-            $getProperty = $getProperty->bindTo($this->obj, get_class($this->obj));
+            $getProperty = $getProperty->bindTo($this->obj, $this->obj::class);
 
             return $getProperty();
         }
@@ -45,7 +45,7 @@ function invade($obj)
                 $this->{$name} = $value;
             };
 
-            $setProperty = $setProperty->bindTo($this->obj, get_class($this->obj));
+            $setProperty = $setProperty->bindTo($this->obj, $this->obj::class);
 
             $setProperty();
         }
@@ -118,12 +118,12 @@ function memoize($target) {
     static $memo = new \WeakMap;
 
     return new class ($target, $memo) {
-        function __construct(
+        public function __construct(
             protected $target,
             protected &$memo,
         ) {}
 
-        function __call($method, $params)
+        public function __call($method, $params)
         {
             $this->memo[$this->target] ??= [];
 
@@ -140,32 +140,32 @@ function store($instance = null)
     if (! $instance) $instance = app(\Livewire\Mechanisms\DataStore::class);
 
     return new class ($instance) {
-        function __construct(protected $instance) {}
+        public function __construct(protected $instance) {}
 
-        function get($key, $default = null) {
+        public function get($key, $default = null) {
             return app(\Livewire\Mechanisms\DataStore::class)->get($this->instance, $key, $default);
         }
 
-        function set($key, $value) {
+        public function set($key, $value) {
             return app(\Livewire\Mechanisms\DataStore::class)->set($this->instance, $key, $value);
         }
 
-        function push($key, $value, $iKey = null)
+        public function push($key, $value, $iKey = null)
         {
             return app(\Livewire\Mechanisms\DataStore::class)->push($this->instance, $key, $value, $iKey);
         }
 
-        function find($key, $iKey = null, $default = null)
+        public function find($key, $iKey = null, $default = null)
         {
             return app(\Livewire\Mechanisms\DataStore::class)->find($this->instance, $key, $iKey, $default);
         }
 
-        function has($key, $iKey = null)
+        public function has($key, $iKey = null)
         {
             return app(\Livewire\Mechanisms\DataStore::class)->has($this->instance, $key, $iKey);
         }
 
-        function unset($key, $iKey = null)
+        public function unset($key, $iKey = null)
         {
             return app(\Livewire\Mechanisms\DataStore::class)->unset($this->instance, $key, $iKey);
         }

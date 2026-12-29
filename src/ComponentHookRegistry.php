@@ -11,7 +11,7 @@ class ComponentHookRegistry
 
     protected static $componentHooks = [];
 
-    static function register($hook)
+    public static function register($hook)
     {
         if (method_exists($hook, 'provide')) $hook::provide();
 
@@ -20,7 +20,7 @@ class ComponentHookRegistry
         static::$componentHooks[] = $hook;
     }
 
-    static function getHook($component, $hook)
+    public static function getHook($component, $hook)
     {
         if (! isset(static::$components[$component])) return;
 
@@ -31,7 +31,7 @@ class ComponentHookRegistry
         }
     }
 
-    static function boot()
+    public static function boot()
     {
         static::$components = new WeakMap;
 
@@ -98,7 +98,7 @@ class ComponentHookRegistry
 
     static public function initializeHook($hook, $target)
     {
-        if (! isset(static::$components[$target])) static::$components[$target] = [];
+        static::$components[$target] ??= [];
 
         $hook = new $hook;
 
@@ -114,7 +114,7 @@ class ComponentHookRegistry
         return $hook;
     }
 
-    static function proxyCallToHooks($target, $method) {
+    public static function proxyCallToHooks($target, $method) {
         return function (...$params) use ($target, $method) {
             $forwardCallbacks = [];
 

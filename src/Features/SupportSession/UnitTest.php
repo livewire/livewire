@@ -24,7 +24,7 @@ class UnitTest extends TestCase
             #[Session]
             public $count = 0;
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>foo{{ $count }}</div>
                 HTML;
@@ -42,7 +42,7 @@ class UnitTest extends TestCase
             #[Session(key: 'baz.{post.id}')]
             public $count = 0;
 
-            function render() {
+            public function render() {
                 return <<<'HTML'
                     <div>foo{{ $count }}</div>
                 HTML;

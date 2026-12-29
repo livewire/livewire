@@ -429,7 +429,7 @@ class SupportMorphAwareBladeCompilation extends ComponentHook
 
         $ranges = [];
 
-        $escapedTags = array_map('preg_quote', $tags);
+        $escapedTags = array_map(preg_quote(...), $tags);
         $tagsPattern = implode('|', $escapedTags);
 
         // Match both opening and closing tags. This handles attributes like `<script type="text/javascript">`...

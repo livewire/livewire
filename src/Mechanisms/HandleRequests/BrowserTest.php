@@ -26,8 +26,8 @@ class BrowserTest extends \Tests\BrowserTestCase
 
         Livewire::visit(new class extends \Livewire\Component {
             public $count = 1;
-            function inc() { $this->count++; }
-            function render() { return <<<'HTML'
+            public function inc() { $this->count++; }
+            public function render() { return <<<'HTML'
             <div>
                 <button wire:click="inc" dusk="target">+</button>
                 <span dusk="output">{{ $count }}</span>

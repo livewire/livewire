@@ -11,7 +11,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertRenderSkipped()
+    public function assertRenderSkipped()
     {
         $this->lastState->getResponse()->assertOk();
 
@@ -26,7 +26,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertRenderNotSkipped()
+    public function assertRenderNotSkipped()
     {
         $this->lastState->getResponse()->assertOk();
 
@@ -41,7 +41,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertSee($values, $escape = true, $stripInitialData = true)
+    public function assertSee($values, $escape = true, $stripInitialData = true)
     {
         foreach (Arr::wrap($values) as $value) {
             PHPUnit::assertStringContainsString(
@@ -56,7 +56,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertDontSee($values, $escape = true, $stripInitialData = true)
+    public function assertDontSee($values, $escape = true, $stripInitialData = true)
     {
         foreach (Arr::wrap($values) as $value) {
             PHPUnit::assertStringNotContainsString(
@@ -71,7 +71,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertSeeHtml($values)
+    public function assertSeeHtml($values)
     {
         foreach (Arr::wrap($values) as $value) {
             PHPUnit::assertStringContainsString(
@@ -86,7 +86,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertSeeHtmlInOrder($values)
+    public function assertSeeHtmlInOrder($values)
     {
         PHPUnit::assertThat(
             $values,
@@ -99,7 +99,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertDontSeeHtml($values)
+    public function assertDontSeeHtml($values)
     {
         foreach (Arr::wrap($values) as $value) {
             PHPUnit::assertStringNotContainsString(
@@ -114,11 +114,11 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertSeeText($value, $escape = true)
+    public function assertSeeText($value, $escape = true)
     {
         $value = Arr::wrap($value);
 
-        $values = $escape ? array_map('e', ($value)) : $value;
+        $values = $escape ? array_map(e(...), ($value)) : $value;
 
         $content = $this->html();
 
@@ -134,11 +134,11 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertDontSeeText($value, $escape = true)
+    public function assertDontSeeText($value, $escape = true)
     {
         $value = Arr::wrap($value);
 
-        $values = $escape ? array_map('e', ($value)) : $value;
+        $values = $escape ? array_map(e(...), ($value)) : $value;
 
         $content = $this->html();
 
@@ -154,7 +154,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertSet($name, $value, $strict = false)
+    public function assertSet($name, $value, $strict = false)
     {
         $actual = $this->get($name);
 
@@ -170,7 +170,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertNotSet($name, $value, $strict = false)
+    public function assertNotSet($name, $value, $strict = false)
     {
         $actual = $this->get($name);
 
@@ -182,7 +182,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertSetStrict($name, $value)
+    public function assertSetStrict($name, $value)
     {
         $this->assertSet($name, $value, true);
 
@@ -192,7 +192,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertNotSetStrict($name, $value)
+    public function assertNotSetStrict($name, $value)
     {
         $this->assertNotSet($name, $value, true);
 
@@ -202,7 +202,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertCount($name, $value)
+    public function assertCount($name, $value)
     {
         PHPUnit::assertCount($value, $this->get($name));
 
@@ -212,7 +212,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertSnapshotSet($name, $value, $strict = false)
+    public function assertSnapshotSet($name, $value, $strict = false)
     {
         $data = $this->lastState->getSnapshotData();
 
@@ -228,7 +228,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertSnapshotNotSet($name, $value, $strict = false)
+    public function assertSnapshotNotSet($name, $value, $strict = false)
     {
         $data = $this->lastState->getSnapshotData();
 
@@ -244,7 +244,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertSnapshotSetStrict($name, $value)
+    public function assertSnapshotSetStrict($name, $value)
     {
         $this->assertSnapshotSet($name, $value, true);
 
@@ -254,7 +254,7 @@ trait MakesAssertions
     /**
      * @return $this
      */
-    function assertSnapshotNotSetStrict($name, $value)
+    public function assertSnapshotNotSetStrict($name, $value)
     {
         $this->assertSnapshotNotSet($name, $value, true);
 

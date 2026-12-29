@@ -8,7 +8,7 @@ use LegacyTests\Browser\DataBinding\Defer\Component as DeferComponent;
 
 class Test extends TestCase
 {
-    function setUp(): void
+    public function setUp(): void
     {
         parent::setUp();
 

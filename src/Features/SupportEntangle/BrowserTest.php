@@ -36,7 +36,7 @@ class BrowserTest extends BrowserTestCase
         Livewire::visit(new class extends Component {
             public $foo = 'foo';
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -67,7 +67,7 @@ class BrowserTest extends BrowserTestCase
         Livewire::visit(new class extends Component {
             public $foo = 'foo';
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -98,7 +98,7 @@ class BrowserTest extends BrowserTestCase
         Livewire::visit(new class extends Component {
             public $foo = 'foo';
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -135,7 +135,7 @@ class BrowserTest extends BrowserTestCase
                 unset($this->items[$key]);
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -212,7 +212,7 @@ class BrowserTest extends BrowserTestCase
                 unset($this->items[$key]);
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -316,7 +316,7 @@ class BrowserTest extends BrowserTestCase
                 ];
             }
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>
@@ -387,7 +387,7 @@ class BrowserTest extends BrowserTestCase
                 'three' => 'Three',
             ];
 
-            function render()
+            public function render()
             {
                 return <<<'HTML'
                 <div>

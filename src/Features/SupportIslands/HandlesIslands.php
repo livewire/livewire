@@ -52,7 +52,7 @@ trait HandlesIslands
     public function renderIslandDirective($name = null, $token = null, $lazy = false, $defer = false, $always = false, $skip = false, $with = [])
     {
         // If no name is provided, use the token...
-        $name = $name ?? $token;
+        $name ??= $token;
 
         if ($this->islandIsMounting()) {
             $this->storeIsland($name, $token);

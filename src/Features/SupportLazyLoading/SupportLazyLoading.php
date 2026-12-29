@@ -17,21 +17,21 @@ class SupportLazyLoading extends ComponentHook
 {
     protected const MOUNT_PARAMS_CONTAINER = '__mountParamsContainer';
 
-    static $disableWhileTesting = false;
+    public static $disableWhileTesting = false;
 
-    static function disableWhileTesting()
+    public static function disableWhileTesting()
     {
         static::$disableWhileTesting = true;
     }
 
-    static function provide()
+    public static function provide()
     {
         on('flush-state', function () {
             static::$disableWhileTesting = false;
         });
     }
 
-    static function registerRouteMacro()
+    public static function registerRouteMacro()
     {
         Route::macro('lazy', function ($enabled = true) {
             $this->defaults['lazy'] = $enabled;
@@ -122,12 +122,12 @@ class SupportLazyLoading extends ComponentHook
     }
 
     // A placeholder hasn't been mounted yet, so nothing but loading it may run...
-    function update($propertyName, $fullPath, $newValue)
+    public function update($propertyName, $fullPath, $newValue)
     {
         $this->ensureLoadedUnlessLoading();
     }
 
-    function dehydrate($context)
+    public function dehydrate($context)
     {
         $this->ensureLoadedUnlessLoading();
 
@@ -143,7 +143,7 @@ class SupportLazyLoading extends ComponentHook
     }
 
     // Resume a deferred lazy load once the browser requests it.
-    function call($method, $params, $returnEarly)
+    public function call($method, $params, $returnEarly)
     {
         if ($method !== '__lazyLoad') {
             $this->ensureLoadedUnlessLoading();
@@ -252,7 +252,7 @@ class SupportLazyLoading extends ComponentHook
     }
 
     // Rebuild the captured mount params from the container snapshot.
-    function resurrectMountParams($encoded)
+    public function resurrectMountParams($encoded)
     {
         $snapshot = json_decode(base64_decode($encoded), associative: true);
 
@@ -276,7 +276,7 @@ class SupportLazyLoading extends ComponentHook
         return $container->forMount;
     }
 
-    function callMountLifecycleMethod($params)
+    public function callMountLifecycleMethod($params)
     {
         $hook = new SupportLifecycleHooks;
 

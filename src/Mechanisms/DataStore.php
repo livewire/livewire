@@ -8,21 +8,19 @@ class DataStore extends Mechanism
 {
     protected $lookup;
 
-    function __construct()
+    public function __construct()
     {
         $this->lookup = new WeakMap;
     }
 
-    function set($instance, $key, $value)
+    public function set($instance, $key, $value)
     {
-        if (! isset($this->lookup[$instance])) {
-            $this->lookup[$instance] = [];
-        }
+        $this->lookup[$instance] ??= [];
 
         $this->lookup[$instance][$key] = $value;
     }
 
-    function has($instance, $key, $iKey = null) {
+    public function has($instance, $key, $iKey = null) {
         if (! isset($this->lookup[$instance])) {
             return false;
         }
@@ -38,7 +36,7 @@ class DataStore extends Mechanism
         return true;
     }
 
-    function get($instance, $key, $default = null)
+    public function get($instance, $key, $default = null)
     {
         if (! isset($this->lookup[$instance])) {
             return value($default);
@@ -51,7 +49,7 @@ class DataStore extends Mechanism
         return $this->lookup[$instance][$key];
     }
 
-    function find($instance, $key, $iKey = null, $default = null)
+    public function find($instance, $key, $iKey = null, $default = null)
     {
         if (! isset($this->lookup[$instance])) {
             return value($default);
@@ -70,15 +68,11 @@ class DataStore extends Mechanism
             : $this->lookup[$instance][$key];
     }
 
-    function push($instance, $key, $value, $iKey = null)
+    public function push($instance, $key, $value, $iKey = null)
     {
-        if (! isset($this->lookup[$instance])) {
-            $this->lookup[$instance] = [];
-        }
+        $this->lookup[$instance] ??= [];
 
-        if (! isset($this->lookup[$instance][$key])) {
-            $this->lookup[$instance][$key] = [];
-        }
+        $this->lookup[$instance][$key] ??= [];
 
         if ($iKey) {
             $this->lookup[$instance][$key][$iKey] = $value;
@@ -87,7 +81,7 @@ class DataStore extends Mechanism
         }
     }
 
-    function unset($instance, $key, $iKey = null)
+    public function unset($instance, $key, $iKey = null)
     {
         if (! isset($this->lookup[$instance])) {
             return;

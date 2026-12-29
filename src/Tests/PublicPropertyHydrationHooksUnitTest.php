@@ -70,11 +70,11 @@ class ComponentWithPublicPropertyCasters extends TestComponent
     public function storeTypeOfs()
     {
         $this->typeOfs = [
-            'date' => get_class($this->date),
-            'dateWithFormat' => get_class($this->date),
-            'collection' => get_class($this->collection),
+            'date' => $this->date::class,
+            'dateWithFormat' => $this->date::class,
+            'collection' => $this->collection::class,
             'allCaps' => $this->allCaps,
-            'stringable' => get_class($this->stringable),
+            'stringable' => $this->stringable::class,
         ];
     }
 }

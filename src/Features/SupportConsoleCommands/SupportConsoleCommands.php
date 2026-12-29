@@ -7,7 +7,7 @@ use Livewire\ComponentHook;
 
 class SupportConsoleCommands extends ComponentHook
 {
-    static function provide()
+    public static function provide()
     {
         if (! app()->runningInConsole()) return;
 
@@ -25,7 +25,7 @@ class SupportConsoleCommands extends ComponentHook
         ]);
     }
 
-    static function commands($commands)
+    public static function commands($commands)
     {
         $commands = is_array($commands) ? $commands : func_get_args();
 

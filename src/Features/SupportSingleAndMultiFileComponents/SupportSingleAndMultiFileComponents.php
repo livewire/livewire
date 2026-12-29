@@ -6,7 +6,7 @@ use Livewire\ComponentHook;
 
 class SupportSingleAndMultiFileComponents extends ComponentHook
 {
-    static function provide()
+    public static function provide()
     {
         //
     }

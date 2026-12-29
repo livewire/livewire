@@ -5,7 +5,7 @@ namespace Livewire\Mechanisms\HandleComponents\Synthesizers;
 use Livewire\Mechanisms\HandleComponents\ComponentContext;
 
 abstract class Synth {
-    function __construct(
+    public function __construct(
         public ComponentContext $context,
         public $path,
     ) {}
@@ -18,14 +18,14 @@ abstract class Synth {
         return static::$key;
     }
 
-    abstract static function match($target);
+    abstract public static function match($target);
 
-    static function matchByType($type)
+    public static function matchByType($type)
     {
         return false;
     }
 
-    function get(&$target, $key) {
+    public function get(&$target, $key) {
         if (is_array($target)) {
             return $target[$key] ?? null;
         }
@@ -33,7 +33,7 @@ abstract class Synth {
         return $target->$key;
     }
 
-    function __call($method, $params) {
+    public function __call($method, $params) {
         if ($method === 'dehydrate') {
             throw new \Exception('You must define a "dehydrate" method');
         }
@@ -47,19 +47,19 @@ abstract class Synth {
         }
 
         if ($method === 'get') {
-            throw new \Exception('This synth doesn\'t support getting properties: '.get_class($this));
+            throw new \Exception('This synth doesn\'t support getting properties: '.static::class);
         }
 
         if ($method === 'set') {
-            throw new \Exception('This synth doesn\'t support setting properties: '.get_class($this));
+            throw new \Exception('This synth doesn\'t support setting properties: '.static::class);
         }
 
         if ($method === 'unset') {
-            throw new \Exception('This synth doesn\'t support unsetting properties: '.get_class($this));
+            throw new \Exception('This synth doesn\'t support unsetting properties: '.static::class);
         }
 
         if ($method === 'call') {
-            throw new \Exception('This synth doesn\'t support calling methods: '.get_class($this));
+            throw new \Exception('This synth doesn\'t support calling methods: '.static::class);
         }
     }
 }

@@ -91,7 +91,7 @@ class BrowserTest extends \Tests\BrowserTestCase
                     $this->typedPostsInitialized = new EloquentCollection();
                 }
 
-                function changePlaceholder()
+                public function changePlaceholder()
                 {
                     $this->placeholder = 'New text';
                 }

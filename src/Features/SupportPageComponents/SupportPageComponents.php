@@ -12,17 +12,17 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class SupportPageComponents extends ComponentHook
 {
-    static function provide()
+    public static function provide()
     {
         static::registerLayoutViewMacros();
 
         static::resolvePageComponentRouteBindings();
     }
 
-    static function registerLayoutViewMacros()
+    public static function registerLayoutViewMacros()
     {
         View::macro('layoutData', function ($data = []): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->mergeParams($data);
 
@@ -30,7 +30,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('section', function ($section): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->slotOrSection = $section;
 
@@ -38,7 +38,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('title', function ($title): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->mergeParams(['title' => $title]);
 
@@ -46,7 +46,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('slot', function ($slot): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->slotOrSection = $slot;
 
@@ -54,7 +54,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('extends', function ($view, $params = []): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->type = 'extends';
             $this->layoutConfig->slotOrSection = 'content';
@@ -65,7 +65,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('layout', function ($view, $params = []): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->type = 'component';
             $this->layoutConfig->slotOrSection = 'slot';
@@ -76,7 +76,7 @@ class SupportPageComponents extends ComponentHook
         });
 
         View::macro('response', function (callable $callback): static {
-            if (! isset($this->layoutConfig)) $this->layoutConfig = new PageComponentConfig;
+            $this->layoutConfig ??= new PageComponentConfig;
 
             $this->layoutConfig->response = $callback;
 
@@ -84,7 +84,7 @@ class SupportPageComponents extends ComponentHook
         });
     }
 
-    static function interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration($callback)
+    public static function interceptTheRenderOfTheComponentAndRetreiveTheLayoutConfiguration($callback)
     {
         $layoutConfig = null;
         $slots = [];
@@ -125,7 +125,7 @@ class SupportPageComponents extends ComponentHook
         return $layoutConfig;
     }
 
-    static function gatherMountMethodParamsFromRouteParameters($component)
+    public static function gatherMountMethodParamsFromRouteParameters($component)
     {
         // This allows for route parameters like "slug" in /post/{slug},
         // to be passed into a Livewire component's mount method...
@@ -157,7 +157,7 @@ class SupportPageComponents extends ComponentHook
         return $params;
     }
 
-    static function renderContentsIntoLayout($content, $layoutConfig)
+    public static function renderContentsIntoLayout($content, $layoutConfig)
     {
         try {
             if ($layoutConfig->type === 'component') {

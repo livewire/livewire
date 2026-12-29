@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Blade;
 
 class RenderComponent extends Mechanism
 {
-    function boot()
+    public function boot()
     {
         Blade::directive('livewire', [static::class, 'livewire']);
     }
@@ -30,13 +30,9 @@ class RenderComponent extends Mechanism
             return '';
         }, $expression);
 
-        if (is_null($key)) {
-            $key = 'null';
-        }
+        $key ??= 'null';
 
-        if (is_null($slots)) {
-            $slots = '[]';
-        }
+        $slots ??= '[]';
 
         $deterministicBladeKey = app(\Livewire\Mechanisms\ExtendBlade\DeterministicBladeKeys::class)->generate();
         $deterministicBladeKey = "'{$deterministicBladeKey}'";

@@ -18,7 +18,7 @@ abstract class Attribute
 
     protected $levelName;
 
-    function __boot($component, AttributeLevel $level, $name = null, $subName = null, $subTarget = null)
+    public function __boot($component, AttributeLevel $level, $name = null, $subName = null, $subTarget = null)
     {
         $this->component = $component;
         $this->subName = $subName;
@@ -27,32 +27,32 @@ abstract class Attribute
         $this->levelName = $name;
     }
 
-    function getComponent()
+    public function getComponent()
     {
         return $this->component;
     }
 
-    function getSubTarget()
+    public function getSubTarget()
     {
         return $this->subTarget;
     }
 
-    function getSubName()
+    public function getSubName()
     {
         return $this->subName;
     }
 
-    function getLevel()
+    public function getLevel()
     {
         return $this->level;
     }
 
-    function getName()
+    public function getName()
     {
         return $this->levelName;
     }
 
-    function getValue()
+    public function getValue()
     {
         if ($this->level !== AttributeLevel::PROPERTY) {
             throw new \Exception('Can\'t get the value of a non-property attribute.');
@@ -61,7 +61,7 @@ abstract class Attribute
         return data_get($this->component->all(), $this->levelName);
     }
 
-    function setValue($value, ?bool $nullable = false)
+    public function setValue($value, ?bool $nullable = false)
     {
         if ($this->level !== AttributeLevel::PROPERTY) {
             throw new \Exception('Can\'t set the value of a non-property attribute.');
@@ -107,27 +107,27 @@ abstract class Attribute
         return false;
     }
 
-    function storeSet($key, $value)
+    public function storeSet($key, $value)
     {
         store($this->component)->set($key, $value);
     }
 
-    function storePush($key, $value, $iKey = null)
+    public function storePush($key, $value, $iKey = null)
     {
         store($this->component)->push($key, $value, $iKey);
     }
 
-    function storeGet($key, $default = null)
+    public function storeGet($key, $default = null)
     {
         return store($this->component)->get($key, $default);
     }
 
-    function storeFind($key, $iKey = null, $default = null)
+    public function storeFind($key, $iKey = null, $default = null)
     {
         return store($this->component)->find($key, $iKey, $default);
     }
 
-    function storeHas($key)
+    public function storeHas($key)
     {
         return store($this->component)->has($key);
     }

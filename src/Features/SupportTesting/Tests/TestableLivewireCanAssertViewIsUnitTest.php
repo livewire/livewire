@@ -7,7 +7,7 @@ use Tests\TestComponent;
 
 class TestableLivewireCanAssertViewIsUnitTest extends \Tests\TestCase
 {
-    function test_can_assert_view_is()
+    public function test_can_assert_view_is()
     {
         Livewire::test(ViewComponent::class)
             ->assertViewIs('null-view');
@@ -16,7 +16,7 @@ class TestableLivewireCanAssertViewIsUnitTest extends \Tests\TestCase
 
 class ViewComponent extends TestComponent
 {
-    function render()
+    public function render()
     {
         return view('null-view');
     }

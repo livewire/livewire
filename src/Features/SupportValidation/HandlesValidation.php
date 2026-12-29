@@ -482,7 +482,7 @@ trait HandlesValidation
 
     protected function providedOrGlobalRulesMessagesAndAttributes($rules, $messages, $attributes)
     {
-        $rules = is_null($rules) ? $this->getRules() : $rules;
+        $rules ??= $this->getRules();
 
         // Before we warn the user about not providing validation rules,
         // Let's make sure there are no form objects that contain them...

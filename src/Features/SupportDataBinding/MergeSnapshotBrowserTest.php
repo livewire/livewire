@@ -16,7 +16,7 @@ use Livewire\Component;
  */
 class MergeSnapshotBrowserTest extends BrowserTestCase
 {
-    function test_server_can_add_item_to_nested_array()
+    public function test_server_can_add_item_to_nested_array()
     {
         Livewire::visit(new class extends Component {
             public $config = [
@@ -47,7 +47,7 @@ class MergeSnapshotBrowserTest extends BrowserTestCase
             ->assertSeeIn('@count', 'Series count: 3');
     }
 
-    function test_server_can_modify_deep_nested_property()
+    public function test_server_can_modify_deep_nested_property()
     {
         Livewire::visit(new class extends Component {
             public $config = [
@@ -77,7 +77,7 @@ class MergeSnapshotBrowserTest extends BrowserTestCase
             ->assertSeeIn('@name', 'Name: CHANGED');
     }
 
-    function test_client_ephemeral_changes_preserved_when_server_changes_different_nested_property()
+    public function test_client_ephemeral_changes_preserved_when_server_changes_different_nested_property()
     {
         Livewire::visit(new class extends Component {
             public $config = [
@@ -116,7 +116,7 @@ class MergeSnapshotBrowserTest extends BrowserTestCase
             ->assertSeeIn('@title-ephemeral', 'CLIENT TITLE');
     }
 
-    function test_server_authoritative_changes_override_client_changes_to_same_property()
+    public function test_server_authoritative_changes_override_client_changes_to_same_property()
     {
         Livewire::visit(new class extends Component {
             public $config = [
@@ -147,7 +147,7 @@ class MergeSnapshotBrowserTest extends BrowserTestCase
             ->assertSeeIn('@ephemeral', 'SERVER VALUE');
     }
 
-    function test_server_can_remove_item_from_array()
+    public function test_server_can_remove_item_from_array()
     {
         Livewire::visit(new class extends Component {
             public $items = ['a', 'b', 'c', 'd'];
@@ -172,7 +172,7 @@ class MergeSnapshotBrowserTest extends BrowserTestCase
             ->assertSeeIn('@items', 'a,b,c');
     }
 
-    function test_client_ephemeral_changes_to_different_root_property_preserved()
+    public function test_client_ephemeral_changes_to_different_root_property_preserved()
     {
         Livewire::visit(new class extends Component {
             public $propA = ['nested' => 'value A'];
@@ -206,7 +206,7 @@ class MergeSnapshotBrowserTest extends BrowserTestCase
             ->assertSeeIn('@a-ephemeral', 'CLIENT A');
     }
 
-    function test_client_changes_during_pending_request_preserved_for_same_root_property()
+    public function test_client_changes_during_pending_request_preserved_for_same_root_property()
     {
         Livewire::visit(new class extends Component {
             public $config = [
@@ -246,7 +246,7 @@ class MergeSnapshotBrowserTest extends BrowserTestCase
             ->assertSeeIn('@title-ephemeral', 'TYPED DURING REQUEST');
     }
 
-    function test_dot_containing_keys_preserved_across_multiple_requests()
+    public function test_dot_containing_keys_preserved_across_multiple_requests()
     {
         Livewire::visit(new class extends Component {
             public $articles = [];
@@ -292,7 +292,7 @@ class MergeSnapshotBrowserTest extends BrowserTestCase
             ->assertSeeIn('@output', 'order.foo.lol:xyz');
     }
 
-    function test_nested_array_removals_at_different_levels()
+    public function test_nested_array_removals_at_different_levels()
     {
         Livewire::visit(new class extends Component {
             public $data = [

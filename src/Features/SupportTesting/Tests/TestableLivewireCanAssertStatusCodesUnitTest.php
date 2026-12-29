@@ -10,35 +10,35 @@ use Tests\TestComponent;
 
 class TestableLivewireCanAssertStatusCodesUnitTest extends \Tests\TestCase
 {
-    function test_can_assert_a_status_code_when_an_exception_is_encountered()
+    public function test_can_assert_a_status_code_when_an_exception_is_encountered()
     {
         $component = Livewire::test(NotFoundComponent::class);
 
         $component->assertStatus(404);
     }
 
-    function test_can_assert_a_404_status_code_when_an_exception_is_encountered()
+    public function test_can_assert_a_404_status_code_when_an_exception_is_encountered()
     {
         $component = Livewire::test(NotFoundComponent::class);
 
         $component->assertNotFound();
     }
 
-    function test_can_assert_a_401_status_code_when_an_exception_is_encountered()
+    public function test_can_assert_a_401_status_code_when_an_exception_is_encountered()
     {
         $component = Livewire::test(UnauthorizedComponent::class);
 
         $component->assertUnauthorized();
     }
 
-    function test_can_assert_a_403_status_code_when_an_exception_is_encountered()
+    public function test_can_assert_a_403_status_code_when_an_exception_is_encountered()
     {
         $component = Livewire::test(ForbiddenComponent::class);
 
         $component->assertForbidden();
     }
 
-    function test_can_assert_a_403_status_code_when_an_exception_is_encountered_on_an_action()
+    public function test_can_assert_a_403_status_code_when_an_exception_is_encountered_on_an_action()
     {
         $component = Livewire::test(new class extends TestComponent {
             public function someAction() {
@@ -51,7 +51,7 @@ class TestableLivewireCanAssertStatusCodesUnitTest extends \Tests\TestCase
             ->assertForbidden();
     }
 
-    function test_can_assert_status_and_continue_making_livewire_assertions()
+    public function test_can_assert_status_and_continue_making_livewire_assertions()
     {
         Livewire::test(NormalComponent::class)
             ->assertStatus(200)
@@ -59,14 +59,14 @@ class TestableLivewireCanAssertStatusCodesUnitTest extends \Tests\TestCase
             ->assertSeeHtml('</example>');
     }
 
-    function test_can_assert_not_found_when_an_action_cannot_find_a_model()
+    public function test_can_assert_not_found_when_an_action_cannot_find_a_model()
     {
         Livewire::test(MissingModelComponent::class)
             ->call('showFullDetails', 0)
             ->assertNotFound();
     }
 
-    function test_missing_model_exceptions_are_rethrown_when_exception_handling_is_disabled()
+    public function test_missing_model_exceptions_are_rethrown_when_exception_handling_is_disabled()
     {
         $this->withoutExceptionHandling();
 
@@ -87,7 +87,7 @@ class MissingModelComponent extends TestComponent
 
 class NotFoundComponent extends Component
 {
-    function render()
+    public function render()
     {
         throw new HttpException(404);
     }
@@ -95,7 +95,7 @@ class NotFoundComponent extends Component
 
 class UnauthorizedComponent extends Component
 {
-    function render()
+    public function render()
     {
         throw new HttpException(401);
     }
@@ -103,7 +103,7 @@ class UnauthorizedComponent extends Component
 
 class ForbiddenComponent extends Component
 {
-    function render()
+    public function render()
     {
         throw new HttpException(403);
     }
@@ -111,7 +111,7 @@ class ForbiddenComponent extends Component
 
 class NormalComponent extends Component
 {
-    function render()
+    public function render()
     {
         return '<example>Hello!</example>';
     }

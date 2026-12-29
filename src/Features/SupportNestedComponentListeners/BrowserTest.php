@@ -8,13 +8,13 @@ use Tests\BrowserTestCase;
 
 class BrowserTest extends BrowserTestCase
 {
-    function test_can_listen_for_child_events_directly_on_child()
+    public function test_can_listen_for_child_events_directly_on_child()
     {
         Livewire::visit([
             new class extends BaseComponent {
                 public $count = 0;
 
-                function increment() {
+                public function increment() {
                     $this->count++;
                 }
 
@@ -52,13 +52,13 @@ class BrowserTest extends BrowserTestCase
         ->waitForTextIn('@count', '3');
     }
 
-    function test_can_dispatch_parameters_to_listeners()
+    public function test_can_dispatch_parameters_to_listeners()
     {
         Livewire::visit([
             new class extends BaseComponent {
                 public $count = 0;
 
-                function increment($by = 1) {
+                public function increment($by = 1) {
                     $this->count = $this->count + $by;
                 }
 
@@ -87,13 +87,13 @@ class BrowserTest extends BrowserTestCase
         ->waitForTextIn('@count', '5');
     }
 
-    function test_can_dispatch_multi_word_event_names()
+    public function test_can_dispatch_multi_word_event_names()
     {
         Livewire::visit([
             new class extends BaseComponent {
                 public $count = 0;
 
-                function increment() {
+                public function increment() {
                     $this->count++;
                 }
 

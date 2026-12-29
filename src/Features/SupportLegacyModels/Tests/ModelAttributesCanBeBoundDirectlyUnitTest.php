@@ -81,7 +81,7 @@ class ModelAttributesCanBeBoundDirectlyUnitTest extends \Tests\TestCase
         try {
             Livewire::test(ComponentWithModelProperty::class, ['model' => $model])
                 ->set('model.touched.x', 'foo');
-        } catch (\Throwable $e) {}
+        } catch (\Throwable) {}
 
         $this->assertSame(0, ModelForAttributeBinding::$calls);
     }

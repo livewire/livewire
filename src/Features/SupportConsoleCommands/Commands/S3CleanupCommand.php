@@ -83,7 +83,7 @@ class S3CleanupCommand extends Command
             $existingConfiguration = $client->getBucketLifecycleConfiguration([
                 'Bucket' => $bucket,
             ]);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // if no configuration exists, we'll just ignore the error and continue.
             $existingConfiguration = null;
         }

@@ -77,7 +77,7 @@ class DataBindingComponent extends BaseComponent
 {
     public $author;
 
-    public ?DataBindingPost $thepost;
+    public ?DataBindingPost $thepost = null;
 
     protected $rules = [
         'author.name' => '',

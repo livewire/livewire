@@ -12,7 +12,7 @@ class SupportModels extends ComponentHook
 
     public static $staleModels = [];
 
-    static function provide()
+    public static function provide()
     {
         app('livewire')->propertySynthesizer([
             ModelSynth::class,
@@ -25,9 +25,9 @@ class SupportModels extends ComponentHook
         });
     }
 
-    static function rememberResolvedModel($model)
+    public static function rememberResolvedModel($model)
     {
-        $hash = get_class($model).':'.$model->getKey();
+        $hash = $model::class.':'.$model->getKey();
 
         // Don't track models that have gone stale, otherwise a deletion or an
         // update made through the original instance couldn't be detected...
@@ -36,7 +36,7 @@ class SupportModels extends ComponentHook
         static::$resolvedModels[$hash] = $model;
     }
 
-    static function getResolvedModel($class, $key)
+    public static function getResolvedModel($class, $key)
     {
         $hash = $class.':'.$key;
 
