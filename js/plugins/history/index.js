@@ -262,9 +262,9 @@ function fromQueryString(search, queryKey) {
         // Query string params don't always have values... (`?foo=`)
         if ( typeof value == 'undefined' ) return;
 
-        value = decodeURIComponent(value.replaceAll('+', '%20'))
+        value = decode(value.replaceAll('+', ' '))
 
-        let decodedKey = decodeURIComponent(key)
+        let decodedKey = decode(key)
 
         let dotNotatedKey = decodedKey.replaceAll('[', '.').replaceAll(']', '')
 
@@ -278,4 +278,14 @@ function fromQueryString(search, queryKey) {
     })
 
     return data
+}
+
+// A stray "%" (e.g. "?utm_content=20%off") makes decodeURIComponent throw,
+// which would stop Livewire and Alpine from booting. Keep the raw value...
+function decode(value) {
+    try {
+        return decodeURIComponent(value)
+    } catch (e) {
+        return value
+    }
 }
