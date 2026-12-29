@@ -246,19 +246,17 @@ class UploadManager {
     }
 
     cancelUpload(name, cancelledCallback = null) {
+        let uploadItem = this.uploadBag.first(name)
+
+        // Once the transfer is over, only the server can tell us how it ended.
+        if (! uploadItem || uploadItem.request?.readyState === XMLHttpRequest.DONE) return
+
         unsetUploadLoading(this.component)
 
-        let uploadItem = this.uploadBag.first(name);
+        uploadItem.request?.abort()
+        this.uploadBag.shift(name).cancelledCallback()
 
-        if (uploadItem) {
-            if (uploadItem.request) {
-                uploadItem.request.abort();
-            }
-
-            this.uploadBag.shift(name).cancelledCallback();
-
-            if (cancelledCallback) cancelledCallback()
-        }
+        if (cancelledCallback) cancelledCallback()
     }
 }
 
