@@ -21,7 +21,9 @@ function getAlpineScopeKeys(el) {
         // Stop at the Livewire component root element...
         if (currentEl.hasAttribute && currentEl.hasAttribute('wire:id')) break
 
-        currentEl = currentEl.parentElement
+        // A teleported element takes its scope from where its template is, not
+        // from where it was moved to, so carry on from the template...
+        currentEl = currentEl._x_teleportBack || currentEl.parentElement
     }
 
     return keys

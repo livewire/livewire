@@ -87,6 +87,31 @@ class BrowserTest extends BrowserTestCase
             ->assertSeeIn('@second-check', '2');
     }
 
+    public function test_actions_inside_a_teleport_can_receive_alpine_data_from_around_its_template()
+    {
+        Livewire::visit(new class extends Component {
+            public $output = 'start';
+
+            public function save($text)
+            {
+                $this->output = $text;
+            }
+
+            public function render() { return <<<'HTML'
+            <div x-data="{ text: 'from alpine' }">
+                <p dusk="output">{{ $output }}</p>
+
+                <template x-teleport="body">
+                    <button wire:click="save(text)" dusk="save">Save</button>
+                </template>
+            </div>
+            HTML; }
+        })
+            ->assertSeeIn('@output', 'start')
+            ->waitForLivewire()->click('@save')
+            ->assertSeeIn('@output', 'from alpine');
+    }
+
     public function test_conditionally_rendered_elements_initialise_in_teleport()
     {
         Livewire::visit(new class extends Component {
