@@ -20,7 +20,7 @@ class CarbonSynth extends Synth {
     public static $key = 'cbn';
 
     static function match($target) {
-        foreach (static::$types as $type => $class) {
+        foreach (static::$types as $class) {
             if ($target instanceof $class) return true;
         }
 

@@ -92,7 +92,7 @@ class PublicPropertyHydrationAndDehydrationUnitTest extends \Tests\TestCase
 
     public function test_it_uses_laravels_morph_map_instead_of_class_name_if_available_when_dehydrating()
     {
-        $post = Post::create(['id' => 1, 'title' => 'Post 1', 'description' => 'Post 1 Description', 'content' => 'Post 1 Content']);
+        Post::create(['id' => 1, 'title' => 'Post 1', 'description' => 'Post 1 Description', 'content' => 'Post 1 Content']);
 
         Relation::morphMap([
             'post' => Post::class,

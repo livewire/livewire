@@ -293,7 +293,7 @@ class ModelAttributesCanBeCastUnitTest extends \Tests\TestCase
 
         Livewire::test(ComponentForModelAttributeCasting::class)
             ->assertSet('model.object_value', (object) ['name' => 'Marian', 'email' => 'marian@likes.pizza'])
-            ->assertSnapshotSetStrict('model.object_value', (array) ['name' => 'Marian', 'email' => 'marian@likes.pizza'])
+            ->assertSnapshotSetStrict('model.object_value', ['name' => 'Marian', 'email' => 'marian@likes.pizza'])
 
             ->set('model.object_value', (object) ['name' => 'Marian', 'email' => 'marian@my-company.rocks'])
             ->call('validateAttribute', 'model.object_value')
