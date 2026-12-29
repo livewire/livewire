@@ -10,7 +10,7 @@ class SupportSlots extends ComponentHook
 {
     public static function provide()
     {
-        on('mount.stub', function ($tag, $id, $params, $parent, $key, $slots) {
+        on('mount.stub', function ($tag, $id, $params, $parent, $key, $slots): void {
             // If a child component is skipped in a subsequent render, capture slots passed
             // into to it so that the parent can add them to the response for morphing...
             $parent->withChildSlots($slots, $id);
@@ -49,7 +49,7 @@ class SupportSlots extends ComponentHook
         // content was persisted from a skipped render (e.g. lazy components); otherwise
         // placeholders are used...
         [$hydrated, $placeholders] = collect($memo['slots'] ?? [])
-            ->partition(fn ($s) => isset($s['content']));
+            ->partition(fn ($s): bool => isset($s['content']));
 
         if ($hydrated->isNotEmpty()) $this->component->withHydratedSlots($hydrated->all());
         if ($placeholders->isNotEmpty()) $this->component->withPlaceholderSlots($placeholders->all());

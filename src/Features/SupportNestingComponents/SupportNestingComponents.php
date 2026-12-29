@@ -15,13 +15,13 @@ class SupportNestingComponents extends ComponentHook
 
     static function provide()
     {
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$stubbedChildren = [];
         });
 
         // A child that a parent renders again in this request must have been
         // mounted by that same parent under that same key...
-        on('snapshot-verified', function ($snapshot) {
+        on('snapshot-verified', function ($snapshot): void {
             $id = $snapshot['memo']['id'];
 
             if (! array_key_exists($id, static::$stubbedChildren)) return;
@@ -31,7 +31,7 @@ class SupportNestingComponents extends ComponentHook
             }
         });
 
-        on('pre-mount', function ($name, $params, $key, $parent, $hijack, $slots, $attributes) {
+        on('pre-mount', function ($name, $params, $key, $parent, $hijack, $slots, $attributes): void {
             // If this has already been rendered spoof it...
             if ($parent && static::hasPreviouslyRenderedChild($parent, $key)) {
                 [$tag, $childId] = static::getPreviouslyRenderedChild($parent, $key);
@@ -60,7 +60,7 @@ class SupportNestingComponents extends ComponentHook
 
             static::setParametersToMatchingProperties($component, $params);
 
-            return function (&$html) use ($component, $key, $parent, $start) {
+            return function (&$html) use ($component, $key, $parent, $start): void {
                 if ($key !== null) {
                    $html = Utils::insertAttributesIntoHtmlRoot($html, [
                         'wire:key' => $key,
@@ -88,7 +88,7 @@ class SupportNestingComponents extends ComponentHook
 
         if (isset($memo['parent'])) $this->storeSet('parent', $memo['parent']);
 
-        $this->ifThisComponentIsAChildThatHasBeenRemovedByTheParent(function () {
+        $this->ifThisComponentIsAChildThatHasBeenRemovedByTheParent(function (): void {
             // Let's skip its render so that we aren't wasting extra rendering time
             // on a component that has already been thrown-away by its parent...
             $this->component->skipRender();
@@ -148,7 +148,7 @@ class SupportNestingComponents extends ComponentHook
     {
         // Assign all public component properties that have matching parameters.
         collect(array_intersect_key($params, Utils::getPublicPropertiesDefinedOnSubclass($component)))
-            ->each(function ($value, $property) use ($component) {
+            ->each(function ($value, $property) use ($component): void {
                 $component->{$property} = $value;
             });
     }

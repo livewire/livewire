@@ -23,7 +23,7 @@ class LivewireTagPrecompiler extends ComponentTagCompiler
     {
         $pattern = '/'.Regexes::$slotOpeningTag.'/x';
 
-        return preg_replace_callback($pattern, function (array $matches) {
+        return preg_replace_callback($pattern, function (array $matches): string {
             $name = $matches['name'] ?? 'default';
 
             $output = '';
@@ -40,7 +40,7 @@ class LivewireTagPrecompiler extends ComponentTagCompiler
     {
         $pattern = '/'.Regexes::$slotClosingTag.'/x';
 
-        return preg_replace_callback($pattern, function (array $matches) {
+        return preg_replace_callback($pattern, function (array $matches): string {
             $output = '';
 
             $output .= '<?php $__slotContent = ob_get_clean(); ?>' . PHP_EOL;
@@ -55,7 +55,7 @@ class LivewireTagPrecompiler extends ComponentTagCompiler
     {
         $pattern = '/'.Regexes::$livewireOpeningTag.'/x';
 
-        return preg_replace_callback($pattern, function (array $matches) {
+        return preg_replace_callback($pattern, function (array $matches): string {
             $attributes = $this->getAttributesFromAttributeString($matches['attributes']);
 
             $keys = array_keys($attributes);
@@ -122,7 +122,7 @@ class LivewireTagPrecompiler extends ComponentTagCompiler
     {
         $pattern = '/'.Regexes::$livewireClosingTag.'/x';
 
-        return preg_replace_callback($pattern, function (array $matches) {
+        return preg_replace_callback($pattern, function (array $matches): string {
             $output = '';
 
             $output .= "<?php \$__slots['default'] = ob_get_clean(); ?>" . PHP_EOL;
@@ -142,7 +142,7 @@ class LivewireTagPrecompiler extends ComponentTagCompiler
     {
         $pattern = '/'.Regexes::$livewireOpeningTagOrSelfClosingTag.'/x';
 
-        return preg_replace_callback($pattern, function (array $matches) {
+        return preg_replace_callback($pattern, function (array $matches): string {
             $attributes = $this->getAttributesFromAttributeString($matches['attributes']);
 
             $keys = array_keys($attributes);
@@ -190,7 +190,7 @@ class LivewireTagPrecompiler extends ComponentTagCompiler
     protected function attributesToString(array $attributes, $escapeBound = true)
     {
         return collect($attributes)
-                ->map(function (string $value, string $attribute) use ($escapeBound) {
+                ->map(function (string $value, string $attribute) use ($escapeBound): string {
                     return $escapeBound && isset($this->boundAttributes[$attribute]) && $value !== 'true' && ! is_numeric($value)
                                 ? "'{$attribute}' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute({$value})"
                                 : "'{$attribute}' => {$value}";

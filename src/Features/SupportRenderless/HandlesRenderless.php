@@ -31,8 +31,8 @@ trait HandlesRenderless
     {
         return $this->getAttributes()
             ->whereInstanceOf(BaseRenderless::class)
-            ->filter(fn ($attribute) => $attribute->getLevel() === AttributeLevel::METHOD)
-            ->contains(fn ($attribute) => $attribute->getName() === $method);
+            ->filter(fn ($attribute): bool => $attribute->getLevel() === AttributeLevel::METHOD)
+            ->contains(fn ($attribute): bool => $attribute->getName() === $method);
     }
 
 }

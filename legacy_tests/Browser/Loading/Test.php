@@ -9,10 +9,10 @@ class Test extends TestCase
 {
     public function test()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 ->tap($this->assertInitialState())
-                ->waitForLivewire(function (Browser $browser) {
+                ->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@button');
 
                     $browser->pause(50);
@@ -37,7 +37,7 @@ class Test extends TestCase
                     $browser->assertClassMissing('@self-target-button', 'foo');
                 })
                 ->tap($this->assertInitialState())
-                ->waitForLivewire(function (Browser $browser) {
+                ->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@button');
 
                     $browser->pause(101);
@@ -45,13 +45,13 @@ class Test extends TestCase
                     $browser->assertNotVisible('@show-w-delay');
                 })
                 ->tap($this->assertInitialState())
-                ->waitForLivewire(function (Browser $browser) {
+                ->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@button');
 
                     $browser->waitFor('@show-w-delay');
                 })
                 ->tap($this->assertInitialState())
-                ->waitForLivewire(function (Browser $browser) {
+                ->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@target-button');
 
                     $browser->waitFor('@targeting');
@@ -59,7 +59,7 @@ class Test extends TestCase
                     $browser->assertNotVisible('@target-top-level-property');
                 })
                 ->tap($this->assertInitialState())
-                ->waitForLivewire(function (Browser $browser) {
+                ->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@target-button-w-param');
 
                     $browser->waitFor('@targeting');
@@ -69,7 +69,7 @@ class Test extends TestCase
                     $browser->assertNotVisible('@target-top-level-property');
                 })
                 ->tap($this->assertInitialState())
-                ->waitForLivewire(function (Browser $browser) {
+                ->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@target-button-w-js-object-param');
 
                     $browser->waitFor('@targeting');
@@ -78,7 +78,7 @@ class Test extends TestCase
                     $browser->assertNotVisible('@targeting-js-wrong-object-param');
                 })
                 ->tap($this->assertInitialState())
-                ->waitForLivewire(function (Browser $browser) {
+                ->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@self-target-button');
 
                     $browser->assertNotVisible('@targeting');
@@ -87,7 +87,7 @@ class Test extends TestCase
                     $browser->assertHasClass('@self-target-button', 'foo');
                 })
                 ->tap($this->assertInitialState())
-                ->waitForLivewire(function (Browser $browser) {
+                ->waitForLivewire(function (Browser $browser): void {
                     $browser->check('@self-target-model');
 
                     $browser->assertNotVisible('@targeting');
@@ -110,7 +110,7 @@ class Test extends TestCase
                     // $browser->assertNotVisible('@show');
                 // })
                 ->tap($this->assertInitialState())
-                ->waitForLivewire(function (Browser $browser) {
+                ->waitForLivewire(function (Browser $browser): void {
                     $browser->type('@nested-property-input', 'a');
 
                     $browser->waitFor('@target-top-level-property');
@@ -125,7 +125,7 @@ class Test extends TestCase
 
     public function test_different_display_properties_when_loading()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, CustomDisplayProperty::class)
                 ->assertScript('getComputedStyle(document.querySelector(\'[dusk="default"]\')).display', 'none')
                 ->assertScript('getComputedStyle(document.querySelector(\'[dusk="inline-block"]\')).display', 'none')
@@ -135,7 +135,7 @@ class Test extends TestCase
                 ->assertScript('getComputedStyle(document.querySelector(\'[dusk="table"]\')).display', 'none')
                 ->assertScript('getComputedStyle(document.querySelector(\'[dusk="grid"]\')).display', 'none')
                 ->assertScript('getComputedStyle(document.querySelector(\'[dusk="inline-flex"]\')).display', 'none')
-                ->waitForLivewire(function ($b) {
+                ->waitForLivewire(function ($b): void {
                     $b->click('@refresh');
                     $b->pause(50);
                     $b->assertScript('getComputedStyle(document.querySelector(\'[dusk="default"]\')).display', 'inline-block');
@@ -153,14 +153,14 @@ class Test extends TestCase
 
     public function test_different_delay_durations()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, ComponentWithLoadingDelays::class)
                 ->assertNotVisible('@delay-none')
                 ->assertNotVisible('@delay-shortest')
-                ->waitForLivewire(function (Browser $browser) {
+                ->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@load')
                         ->waitFor('@delay-none');
-                })->waitForLivewire(function (Browser $browser) {
+                })->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@load')
                         ->pause(250)
                         ->assertNotVisible('@delay-long')
@@ -171,18 +171,18 @@ class Test extends TestCase
                         ->assertVisible('@delay-short')
                         ->assertVisible('@delay')
                         ->assertVisible('@delay-default');
-                })->waitForLivewire(function (Browser $browser) {
+                })->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@load')
                         ->pause(400)
                         ->assertNotVisible('@delay-longer')
                         ->assertNotVisible('@delay-longest')
                         ->assertVisible('@delay-long');
-                })->waitForLivewire(function (Browser $browser) {
+                })->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@load')
                         ->pause(750)
                         ->assertNotVisible('@delay-longest')
                         ->assertVisible('@delay-longer');
-                })->waitForLivewire(function (Browser $browser) {
+                })->waitForLivewire(function (Browser $browser): void {
                     $browser->click('@load')
                         ->pause(1250)
                         ->assertVisible('@delay-longest');
@@ -192,7 +192,7 @@ class Test extends TestCase
 
     protected function assertInitialState()
     {
-        return function (Browser $browser) {
+        return function (Browser $browser): void {
             $browser->assertNotVisible('@show');
             $browser->assertVisible('@hide');
 

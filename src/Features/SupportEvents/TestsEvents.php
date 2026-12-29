@@ -51,11 +51,11 @@ trait TestsEvents
         if (empty($params)) {
             $test = collect(data_get($this->effects, 'dispatches'))->contains('name', '=', $value);
         } elseif (isset($params[0]) && ! is_string($params[0]) && is_callable($params[0])) {
-            $test = collect(data_get($this->effects, 'dispatches'))->contains(function ($item) use ($value, $params) {
+            $test = collect(data_get($this->effects, 'dispatches'))->contains(function ($item) use ($value, $params): bool {
                 return $item['name'] === $value && $params[0]($item['name'], $item['params']);
             });
         } else {
-            $test = (bool) collect(data_get($this->effects, 'dispatches'))->first(function ($item) use ($value, $params) {
+            $test = (bool) collect(data_get($this->effects, 'dispatches'))->first(function ($item) use ($value, $params): bool {
                 $commonParams = array_intersect_key($item['params'], $params);
 
                 ksort($commonParams);
@@ -79,7 +79,7 @@ trait TestsEvents
     {
         $name = app('livewire.factory')->resolveComponentName($target);
 
-        return (bool) collect(data_get($this->effects, 'dispatches'))->first(function ($item) use ($name, $value) {
+        return (bool) collect(data_get($this->effects, 'dispatches'))->first(function ($item) use ($name, $value): bool {
             return $item['name'] === $value
                 && $item['component'] === $name;
         });

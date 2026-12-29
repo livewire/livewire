@@ -105,7 +105,7 @@ class SupportPageComponents extends ComponentHook
 
             $layoutConfig = $view->layoutConfig ?? new PageComponentConfig;
 
-            return function ($html, $replace, $viewContext) use ($view, $layoutConfig) {
+            return function ($html, $replace, $viewContext) use ($view, $layoutConfig): void {
                 // Gather up any slots and sections declared in the component template and store them
                 // to be later forwarded into the layout component itself...
                 $layoutConfig->viewContext = $viewContext;
@@ -214,7 +214,7 @@ class SupportPageComponents extends ComponentHook
     {
         // This method was introduced into Laravel 10.37.1 for this exact purpose...
         if (static::canSubstituteImplicitBindings()) {
-            app('router')->substituteImplicitBindingsUsing(function ($container, $route, $default) {
+            app('router')->substituteImplicitBindingsUsing(function ($container, $route, $default): void {
                 // If the current route is a Livewire page component...
                 if ($componentClass = static::routeActionIsAPageComponent($route)) {
                     // Resolve and set all page component parameters to the current route...

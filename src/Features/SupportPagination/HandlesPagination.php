@@ -11,7 +11,7 @@ trait HandlesPagination
 
     public function queryStringHandlesPagination()
     {
-        return collect($this->paginators)->mapWithKeys(function ($page, $pageName) {
+        return collect($this->paginators)->mapWithKeys(function ($page, $pageName): array {
             return ['paginators.'.$pageName => ['history' => true, 'as' => $pageName, 'keep' => false]];
         })->toArray();
     }

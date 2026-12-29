@@ -8,7 +8,7 @@ class Test extends TestCase
 {
     public function test()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 /**
                  * ->dispatchBrowserEvent()
@@ -77,7 +77,7 @@ class Test extends TestCase
                  * $wire.entangle
                  */
                 ->assertSeeIn('@lob.output', '6')
-                ->waitForLivewire(function ($b) {
+                ->waitForLivewire(function ($b): void {
                     $b->click('@lob.increment');
                 })
                 ->assertSeeIn('@lob.output', '7')
@@ -103,14 +103,14 @@ class Test extends TestCase
                  * Make sure property change from Livewire doesn't trigger an additional
                  * request because of @entangle.
                  */
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $b->script([
                         'window.livewireRequestCount = 0',
                         "window.Livewire.hook('request', () => { window.livewireRequestCount++ })",
                     ]);
                 })
                 ->assertScript('window.livewireRequestCount', 0)
-                ->waitForLivewire(function ($b) {
+                ->waitForLivewire(function ($b): void {
                     $b->click('@lob.reset');
                 })
                 ->assertScript('window.livewireRequestCount', 1)
@@ -132,7 +132,7 @@ class Test extends TestCase
 
     public function test_alpine_still_updates_even_when_livewire_doesnt_update_html()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, SmallComponent::class)
                 ->assertSeeIn('@output', '0')
                 ->waitForLivewire()->click('@button')
@@ -143,7 +143,7 @@ class Test extends TestCase
 
     public function test_morphdom_can_handle_adding_at_symbol_attributes()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, MorphingAtSymbolAttributeComponent::class)
                 ->assertAttributeMissing('@span', '@click', 'hey')
                 ->waitForLivewire()->click('@button')
@@ -156,7 +156,7 @@ class Test extends TestCase
 
     public function test_alpine_registers_click_handlers_properly_on_livewire_change()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, ClickComponent::class)
                 ->waitForLivewire()->click('@show')
                 ->click('@click')
@@ -177,7 +177,7 @@ class Test extends TestCase
 
     public function test_alpine_handles_responses_from_multiple_simultaneous_calls_to_livewire()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, SimultaneousCallsComponent::class)
                 ->assertDontSeeIn('@foo', 'foo')
                 ->assertDontSeeIn('@bar', 'bar')

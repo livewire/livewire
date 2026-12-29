@@ -103,7 +103,7 @@ class UnitTest extends \Tests\TestCase
 
         $reported = [];
         app(ExceptionHandler::class)
-            ->reportable(function (CannotUpdateLockedPropertyException $e) use (&$reported) {
+            ->reportable(function (CannotUpdateLockedPropertyException $e) use (&$reported): bool {
                 $reported[] = $e;
 
                 return false;
@@ -120,7 +120,7 @@ class UnitTest extends \Tests\TestCase
 
         $reported = [];
         app(ExceptionHandler::class)
-            ->reportable(function (CannotUpdateLockedPropertyException $e) use (&$reported) {
+            ->reportable(function (CannotUpdateLockedPropertyException $e) use (&$reported): bool {
                 $reported[] = $e;
 
                 return false;

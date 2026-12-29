@@ -61,11 +61,11 @@ class TestCase extends BaseTestCase
 
         Browser::mixin(new \Livewire\Features\SupportTesting\DuskBrowserMacros);
 
-        $this->afterApplicationCreated(function () {
+        $this->afterApplicationCreated(function (): void {
             $this->makeACleanSlate();
         });
 
-        $this->beforeApplicationDestroyed(function () {
+        $this->beforeApplicationDestroyed(function (): void {
             $this->makeACleanSlate();
         });
 
@@ -75,7 +75,7 @@ class TestCase extends BaseTestCase
 
         $isUsingAlpineV3 = static::$useAlpineV3;
 
-        $this->tweakApplication(function () use ($isUsingAlpineV3) {
+        $this->tweakApplication(function () use ($isUsingAlpineV3): void {
             $tmp = __DIR__ . '/_runtime_components.json';
             if (file_exists($tmp)) {
                 // We can't just "require" this file because of race conditions...
@@ -255,7 +255,7 @@ class TestCase extends BaseTestCase
 
     public function browse(Closure $callback)
     {
-        parent::browse(function (...$browsers) use ($callback) {
+        parent::browse(function (...$browsers) use ($callback): void {
             try {
                 $callback(...$browsers);
             } catch (Exception|Throwable $e) {

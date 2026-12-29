@@ -8,7 +8,7 @@ class Test extends TestCase
 {
     public function test()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 /**
                  * Basic action (click).
@@ -92,22 +92,22 @@ class Test extends TestCase
                 /**
                  * Elements are marked as read-only during form submission
                  */
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $this->assertNull($b->attribute('@blog.button', 'disabled'));
                     $this->assertNull($b->attribute('@blog.input', 'readonly'));
                     $this->assertNull($b->attribute('@blog.input.ignored', 'readonly'));
                 })
-                ->waitForLivewire(function ($b) {
+                ->waitForLivewire(function ($b): void {
                     $b->press('@blog.button');
 
-                    $b->waitUsing(6, 25, function () use ($b) {
+                    $b->waitUsing(6, 25, function () use ($b): bool {
                         return $b->attribute('@blog.button', 'disabled') === 'true';
                     }, 'Button was never disabled after press');
 
                     $this->assertEquals('true', $b->attribute('@blog.input', 'readonly'));
                     $this->assertNull($b->attribute('@blog.input.ignored', 'readonly'));
                 })
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $this->assertNull($b->attribute('@blog.button', 'disabled'));
                     $this->assertNull($b->attribute('@blog.input', 'readonly'));
                 })
@@ -116,12 +116,12 @@ class Test extends TestCase
                  * Elements are un-marked as readonly when form errors out.
                  */
                 ->press('@boo.button')
-                ->tap(function ($b) {
-                    $b->waitUsing(6, 25, function () use ($b) {
+                ->tap(function ($b): void {
+                    $b->waitUsing(6, 25, function () use ($b): bool {
                         return $b->attribute('@boo.button', 'disabled') === 'true';
                     }, 'Boo button was never disabled after press');
                 })
-                ->tap(function ($b) {
+                ->tap(function ($b): void {
                     $this->assertNull($b->attribute('@blog.button', 'disabled'));
                 })
                 ->waitFor('#livewire-error')

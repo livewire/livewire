@@ -26,7 +26,7 @@ class HandleComponents extends Mechanism
 
     public function boot()
     {
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$renderStack = [];
             static::$componentStack = [];
             Utils::flushReflectionCache();
@@ -175,7 +175,7 @@ class HandleComponents extends Mechanism
     {
         $newHtml = null;
 
-        trigger('pre-mount', $name, $params, $key, $parent, function ($html) use (&$newHtml) {
+        trigger('pre-mount', $name, $params, $key, $parent, function ($html) use (&$newHtml): void {
             $newHtml = $html;
         }, $slots, $htmlAttributes);
 
@@ -332,7 +332,7 @@ class HandleComponents extends Mechanism
             $viewContext = new ViewContext;
 
             try {
-                $html = $view->render(function ($view) use ($viewContext) {
+                $html = $view->render(function ($view) use ($viewContext): void {
                     // Extract leftover slots, sections, and pushes before they get flushed...
                     $viewContext->extractFromEnvironment($view->getFactory());
                 });
@@ -345,7 +345,7 @@ class HandleComponents extends Mechanism
                 'wire:name' => $component->getName(),
             ]);
 
-            $replaceHtml = function ($newHtml) use (&$html) {
+            $replaceHtml = function ($newHtml) use (&$html): void {
                 $html = $newHtml;
             };
 
@@ -555,7 +555,7 @@ class HandleComponents extends Mechanism
 
             $earlyReturnCalled = false;
             $earlyReturn = null;
-            $returnEarly = function ($return = null) use (&$earlyReturnCalled, &$earlyReturn) {
+            $returnEarly = function ($return = null) use (&$earlyReturnCalled, &$earlyReturn): void {
                 $earlyReturnCalled = true;
                 $earlyReturn = $return;
             };

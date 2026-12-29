@@ -10,11 +10,11 @@ class SupportNavigate extends ComponentHook
 {
     static function provide()
     {
-        Blade::directive('persist', function ($expression) {
+        Blade::directive('persist', function ($expression): string {
             return '<?php app("livewire")->forceAssetInjection(); ?><div x-persist="<?php echo e('.$expression.'); ?>">';
         });
 
-        Blade::directive('endpersist', function ($expression) {
+        Blade::directive('endpersist', function ($expression): string {
             return '</div>';
         });
 

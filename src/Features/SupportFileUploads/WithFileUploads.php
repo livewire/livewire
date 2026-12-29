@@ -108,7 +108,7 @@ trait WithFileUploads
         if (is_array($items) && isset($items[0]) && $items[0] instanceof TemporaryUploadedFile) {
             $this->dispatch('upload:removed', name: $name, tmpFilename: $tmpFilename)->self();
 
-            $filtered = array_values(array_filter($items, function ($upload) use ($tmpFilename) {
+            $filtered = array_values(array_filter($items, function ($upload) use ($tmpFilename): bool {
                 if ($upload->getFilename() === $tmpFilename) {
                     $upload->delete();
                     return false;

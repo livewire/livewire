@@ -10,7 +10,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             Livewire::component('fragment-page', FragmentPage::class);
             Route::get('/fragment', FragmentPage::class)->middleware('web');
             Route::get('/fragment-other', FragmentPage::class)->middleware('web');
@@ -19,7 +19,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 
     public function test_same_page_fragment_links_do_not_fetch_or_swap_the_page()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser->visit('/fragment')->click('@increment')->type('@draft', 'Unsaved draft');
             $browser->script('window.fragmentRequests = 0; Livewire.hook("navigate.request", () => window.fragmentRequests++)');
 
@@ -37,7 +37,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 
     public function test_fragment_history_keeps_the_live_page_and_restores_scroll()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser->visit('/fragment')->click('@increment');
             $browser->script('window.fragmentRequests = 0; Livewire.hook("navigate.request", () => window.fragmentRequests++)');
 
@@ -64,7 +64,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 
     public function test_fragment_history_works_after_visiting_another_page()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/fragment')
                 ->waitForNavigate()->click('@comments')
@@ -88,7 +88,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 
     public function test_programmatic_fragment_navigation_and_preserve_scroll()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser->visit('/fragment')->click('@increment');
             $browser->script('window.fragmentRequests = 0; Livewire.hook("navigate.request", () => window.fragmentRequests++)');
 
@@ -109,7 +109,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 
     public function test_fragment_links_support_keyboard_activation_and_repeated_clicks()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser->visit('/fragment')->click('@increment');
             $browser->script('window.fragmentRequests = 0; window.fragmentHistoryLength = history.length; Livewire.hook("navigate.request", () => window.fragmentRequests++)');
 
@@ -131,7 +131,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 
     public function test_empty_fragments_scroll_to_top_without_swapping()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/fragment')
                 ->click('@increment')
@@ -145,7 +145,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 
     public function test_fragment_navigation_is_cancellable_and_does_not_fire_swap_events()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser->visit('/fragment');
             $browser->script(<<<'JS'
                 window.fragmentRequests = 0;
@@ -169,7 +169,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 
     public function test_fragment_history_restores_marked_scroll_containers()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser->visit('/fragment');
             $browser->script('document.getElementById("pane").scrollTop = 100');
 
@@ -186,7 +186,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 
     public function test_fragment_history_works_after_a_browser_refresh()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/fragment')
                 ->waitForNavigate()->click('@comments')
@@ -204,7 +204,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 
     public function test_visiting_the_same_url_without_a_fragment_still_swaps_the_page()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser
                 ->visit('/fragment')
                 ->click('@increment')
@@ -219,7 +219,7 @@ class FragmentBrowserTest extends \Tests\BrowserTestCase
 
     public function test_a_query_string_change_still_fetches_and_swaps_the_page()
     {
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser->visit('/fragment')->click('@increment');
             $browser->script('window.fragmentRequests = 0; Livewire.hook("navigate.request", () => window.fragmentRequests++)');
 

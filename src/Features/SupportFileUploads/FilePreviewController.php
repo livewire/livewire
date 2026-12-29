@@ -12,7 +12,7 @@ class FilePreviewController implements HasMiddleware
 
     public static function middleware()
     {
-        return array_map(fn ($middleware) => new Middleware($middleware), static::$middleware);
+        return array_map(fn ($middleware): Middleware => new Middleware($middleware), static::$middleware);
     }
 
     public function handle($filename)

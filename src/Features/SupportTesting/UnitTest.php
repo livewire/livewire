@@ -282,7 +282,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
 
     function test_livewire_route_works_with_user_route_with_the_same_signature()
     {
-        Route::get('/{param1}/{param2}', function() {
+        Route::get('/{param1}/{param2}', function(): void {
             throw new \Exception('I shouldn\'t get executed!');
         });
 
@@ -327,7 +327,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertSetStrict('name', 0)
             ->assertSet(
                 'name',
-                function ($propertyValue) {
+                function ($propertyValue): bool {
                     return $propertyValue === 0;
                 }
             );
@@ -480,7 +480,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->call('dispatchFooWithParam', 'retry')
             ->assertDispatched('foo', 'retry')
             ->call('dispatchFooWithParam', 'baz')
-            ->assertDispatched('foo', function ($event, $params) {
+            ->assertDispatched('foo', function ($event, $params): bool {
                 return $event === 'foo' && $params === ['baz'];
             });
     }
@@ -497,7 +497,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->call('dispatchFooToSomeComponentWithParam', 'bar')
             ->assertDispatchedTo('some-component', 'foo', 'bar')
             ->call('dispatchFooToSomeComponentWithParam', 'bar')
-            ->assertDispatchedTo('some-component','foo', function ($event, $params) {
+            ->assertDispatchedTo('some-component','foo', function ($event, $params): bool {
                 return $event === 'foo' && $params === ['bar'];
             })
         ;
@@ -514,11 +514,11 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->call('dispatchFooWithParam', 'foo')
             ->assertNotDispatched('bar', 'foo')
             ->call('dispatchFooWithParam', 'baz')
-            ->assertNotDispatched('bar', function ($event, $params) {
+            ->assertNotDispatched('bar', function ($event, $params): bool {
                 return $event !== 'bar' && $params === ['baz'];
             })
             ->call('dispatchFooWithParam', 'baz')
-            ->assertNotDispatched('foo', function ($event, $params) {
+            ->assertNotDispatched('foo', function ($event, $params): bool {
                 return $event !== 'foo' && $params !== ['bar'];
             });
     }
@@ -535,7 +535,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertHasErrors(['foo' => 'required', 'bar' => 'required'])
             ->assertHasErrors(['foo' => 'The foo field is required.', 'bar' => 'The bar field is required.'])
             ->assertHasErrors(['foo' => ['The foo field is required.'], 'bar' => ['The bar field is required.']])
-            ->assertHasErrors(['foo' => function ($rules, $messages) {
+            ->assertHasErrors(['foo' => function ($rules, $messages): bool {
                 return in_array('required', $rules) && in_array('The foo field is required.', $messages);
             }])
         ;
@@ -550,7 +550,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
             ->assertHasErrors(['foo'])
             ->assertHasErrors(['foo' => CustomValidationRule::class])
             ->assertHasErrors(['foo' => 'My custom message'])
-            ->assertHasErrors(['foo' => function ($rules, $messages) {
+            ->assertHasErrors(['foo' => function ($rules, $messages): bool {
                 return in_array(CustomValidationRule::class, $rules) && in_array('My custom message', $messages);
             }])
             ->set('foo', true)
@@ -617,7 +617,7 @@ class UnitTest extends \LegacyTests\Unit\TestCase
         Livewire::test(ComponentWithMethodThatReturnsData::class)
             ->call('foo')
             ->assertReturned('bar')
-            ->assertReturned(fn ($data) => $data === 'bar');
+            ->assertReturned(fn ($data): bool => $data === 'bar');
     }
 
     function test_type_errors_thrown_from_component_actions_are_rethrown()

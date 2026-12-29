@@ -299,7 +299,7 @@ class Finder
     protected function generateClassFromName($name, $classNamespaces = []): string
     {
         $baseClass = collect(str($name)->explode('.'))
-            ->map(fn ($segment) => (string) str($segment)->studly())
+            ->map(fn ($segment): string => (string) str($segment)->studly())
             ->join('\\');
 
         foreach ($classNamespaces as $classNamespace) {
@@ -487,11 +487,11 @@ class Finder
         $segments = explode('.', $componentName ?? $name);
 
         // Convert segments to StudlyCase for class name
-        $classSegments = array_map(fn($segment) => str($segment)->studly()->toString(), $segments);
+        $classSegments = array_map(fn(string $segment) => str($segment)->studly()->toString(), $segments);
         $className = implode('\\', $classSegments);
 
         // Convert segments to kebab-case for view name
-        $viewSegments = array_map(fn($segment) => str($segment)->kebab()->toString(), $segments);
+        $viewSegments = array_map(fn(string $segment) => str($segment)->kebab()->toString(), $segments);
         $viewName = implode('.', $viewSegments);
 
         if ($namespace !== null) {

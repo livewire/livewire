@@ -14,7 +14,7 @@ class EloquentCollectionsBrowserTest extends TestCase
 
     public function test_it_displays_all_nested_data()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, EloquentCollectionsComponent::class)
                 ->assertValue('@authors.0.name', 'Bob')
                 ->assertValue('@authors.0.email', 'bob@bob.com')
@@ -32,7 +32,7 @@ class EloquentCollectionsBrowserTest extends TestCase
 
     public function test_it_allows_nested_data_to_be_changed()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, EloquentCollectionsComponent::class)
                 ->waitForLivewire()->type('@authors.0.name', 'Steve')
                 ->assertSeeIn('@output.authors.0.name', 'Steve')
@@ -70,7 +70,7 @@ class EloquentCollectionsBrowserTest extends TestCase
 
     public function test_hydrate_works_properly_without_rules()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, EloquentCollectionsWithoutRulesComponent::class)
                 ->waitForLivewire()->click('@something')
                 ->assertSeeIn('@output', 'Ok!');
@@ -80,7 +80,7 @@ class EloquentCollectionsBrowserTest extends TestCase
 
     public function test_hydrate_works_properly_when_collection_is_empty()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, EloquentCollectionsWithoutItemsComponent::class)
                 ->waitForLivewire()->click('@something')
                 ->assertSeeIn('@output', 'Ok!');

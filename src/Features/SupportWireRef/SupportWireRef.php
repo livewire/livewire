@@ -32,7 +32,7 @@ class SupportWireRef extends ComponentHook
 
     public function render($view, $data)
     {
-        return function ($html, $replaceHtml) {
+        return function ($html, $replaceHtml): void {
             $ref = $this->storeGet('ref');
 
             if (! $ref) return;

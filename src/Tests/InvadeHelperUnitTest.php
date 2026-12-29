@@ -11,7 +11,7 @@ class InvadeHelperUnitTest extends \Tests\TestCase
     public function test_get_property()
     {
         $thing = new class {
-            private $foo = 'bar';
+            private string $foo = 'bar';
         };
 
         $this->assertEquals('bar', invade($thing)->foo);
@@ -20,7 +20,7 @@ class InvadeHelperUnitTest extends \Tests\TestCase
     public function test_set_property()
     {
         $thing = new class {
-            private $foo = 'bar';
+            private string $foo = 'bar';
         };
 
         invade($thing)->foo = 'baz';
@@ -31,7 +31,7 @@ class InvadeHelperUnitTest extends \Tests\TestCase
     public function test_call_method()
     {
         $thing = new class {
-            private $foo = 'bar';
+            private string $foo = 'bar';
 
             private function getFoo() {
                 return $this->foo;

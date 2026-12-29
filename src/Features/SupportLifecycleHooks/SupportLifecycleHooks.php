@@ -16,7 +16,7 @@ class SupportLifecycleHooks extends ComponentHook
 
     public static function provide()
     {
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             static::$traitCache = [];
             static::$methodCache = [];
         });
@@ -85,7 +85,7 @@ class SupportLifecycleHooks extends ComponentHook
 
         $this->callHook($beforeNestedMethod, [$newValue, $keyAfterLastDot]);
 
-        return function () use ($fullPath, $afterMethod, $afterNestedMethod, $keyAfterFirstDot, $keyAfterLastDot, $newValue) {
+        return function () use ($fullPath, $afterMethod, $afterNestedMethod, $keyAfterFirstDot, $keyAfterLastDot, $newValue): void {
             $this->callHook('updated', [$fullPath, $newValue]);
             $this->callTraitHook('updated', [$fullPath, $newValue]);
 
@@ -144,7 +144,7 @@ class SupportLifecycleHooks extends ComponentHook
         $this->callHook('rendering', ['view' => $view, 'data' => $data]);
         $this->callTraitHook('rendering', ['view' => $view, 'data' => $data]);
 
-        return function ($html) use ($view) {
+        return function ($html) use ($view): void {
             $this->callHook('rendered', ['view' => $view, 'html' => $html]);
             $this->callTraitHook('rendered', ['view' => $view, 'html' => $html]);
         };

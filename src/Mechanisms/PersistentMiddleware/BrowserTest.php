@@ -34,7 +34,7 @@ class BrowserTest extends BrowserTestCase
     }
 
     public static function tweakApplicationHook() {
-        return function() {
+        return function(): void {
             Livewire::addPersistentMiddleware([AllowListedMiddleware::class, IsBanned::class]);
 
             // Overwrite the default route for these tests, so the middleware is included
@@ -44,13 +44,13 @@ class BrowserTest extends BrowserTestCase
                 return app()->call(app('livewire')->new($class));
             })->middleware(['web', AllowListedMiddleware::class, BlockListedMiddleware::class]);
 
-            Route::get('/force-login/{userId}', function ($userId) {
+            Route::get('/force-login/{userId}', function ($userId): string {
                 Auth::login(User::find($userId));
 
                 return 'You\'re logged in.';
             })->middleware('web');
 
-            Route::get('/force-logout', function () {
+            Route::get('/force-logout', function (): string {
                 Auth::logout();
 
                 return 'You\'re logged out.';
@@ -135,7 +135,7 @@ class BrowserTest extends BrowserTestCase
             ->assertSee('Protected Content')
             // We're going to make a fetch request, but store the request payload
             // so we can replay it from a different page.
-            ->tap(function ($b) {
+            ->tap(function ($b): void {
                 $script = <<<'JS'
                     let unDecoratedFetch = window.fetch
                     let decoratedFetch = (...args) => {
@@ -159,7 +159,7 @@ class BrowserTest extends BrowserTestCase
             // Now we try and re-run the request payload, expecting that
             // the "auth" middleware will be applied, recognize we've
             // logged out and throw an error in the response.
-            ->tap(function ($b) {
+            ->tap(function ($b): void {
                 $script = <<<'JS'
                     let args = JSON.parse(localStorage.getItem('lastFetchArgs'))
 
@@ -188,7 +188,7 @@ JS;
             ->visit('/with-authorization/1/livewire-dusk/'.urlencode(Component::class))
             ->waitForText('Protected Content')
             ->waitForLivewireToLoad()
-            ->tap(function ($b) {
+            ->tap(function ($b): void {
                 $script = <<<'JS'
                     let unDecoratedFetch = window.fetch
                     let decoratedFetch = (...args) => {
@@ -207,13 +207,13 @@ JS;
             ->waitForLivewire()->click('@changeProtected')
             ->assertDontSee('Protected Content')
             ->assertSee('Still Secure Content')
-            ->tap(function ($b) {
+            ->tap(function ($b): void {
                 // Wait until the fetch args have been stored in localStorage
                 // to prevent race conditions in the test.
                 $b->waitUntil("!!localStorage.getItem('lastFetchArgs')", 5);
             })
             ->visit('/force-login/2')
-            ->tap(function ($b) {
+            ->tap(function ($b): void {
                 $script = <<<'JS'
                     let args = JSON.parse(localStorage.getItem('lastFetchArgs'))
 
@@ -236,13 +236,13 @@ JS;
     public function test_that_persistent_middleware_redirects_on_subsequent_requests()
     {
         Livewire::visit(Component::class)
-            ->tap(function () {
+            ->tap(function (): void {
                 User::where('id', 1)->update(['banned' => false]); // Reset the user. Sometimes it's cached(?.
             })
             ->visit('/force-login/1')
             ->visit('/with-redirects/livewire-dusk/' . urlencode(Component::class))
             ->assertSee('Protected Content')
-            ->tap(function () {
+            ->tap(function (): void {
                 User::where('id', 1)->update(['banned' => true]);
             })
             ->waitForLivewire()
@@ -265,7 +265,7 @@ JS;
             ->visit('/with-authorization/1/inline-auth')
             ->waitForText('Protected Content')
             ->waitForLivewireToLoad()
-            ->tap(function ($b) {
+            ->tap(function ($b): void {
                 $script = <<<'JS'
                     let unDecoratedFetch = window.fetch
                     let decoratedFetch = (...args) => {
@@ -285,7 +285,7 @@ JS;
             ->assertDontSee('Protected Content')
             ->assertSee('Still Secure Content')
             ->visit('/force-login/2')
-            ->tap(function ($b) {
+            ->tap(function ($b): void {
                 $script = <<<'JS'
                     let args = JSON.parse(localStorage.getItem('lastFetchArgs'))
 

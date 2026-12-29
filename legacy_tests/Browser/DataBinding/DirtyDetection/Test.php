@@ -9,7 +9,7 @@ class Test extends TestCase
 {
     public function test()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 /**
                  * If a value is changed server-side, the input updates.

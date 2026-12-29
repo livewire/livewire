@@ -9,7 +9,7 @@ class Test extends TestCase
 {
     public function test()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 /**
                  * Can change value
@@ -30,7 +30,7 @@ class Test extends TestCase
                 /**
                  * Value will change if marked as dirty AND input is focused.
                  */
-                ->waitForLivewire(function ($b) {
+                ->waitForLivewire(function ($b): void {
                     $b->click('@foo');
                     $b->script('window.Livewire.first().updateFooTo("changed-again")');
                 })

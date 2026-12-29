@@ -9,7 +9,7 @@ class UnitTest extends \Tests\TestCase
 {
     public function test_ensure_disable_browser_cache_middleware_is_not_applied_to_a_route_that_does_not_contain_a_component()
     {
-        Route::get('test-route-without-livewire-component', function () { return 'ok'; });
+        Route::get('test-route-without-livewire-component', function (): string { return 'ok'; });
 
         $response = $this->get('test-route-without-livewire-component')->assertSuccessful();
 
@@ -32,7 +32,7 @@ class UnitTest extends \Tests\TestCase
     public function test_ensure_disable_browser_cache_middleware_is_disabled_after_a_livewire_request_so_no_following_non_livewire_requests_have_it_enabled()
     {
         Route::get('test-route-containing-livewire-component', DisableBrowserCache::class);
-        Route::get('test-route-without-livewire-component', function () { return 'ok'; });
+        Route::get('test-route-without-livewire-component', function (): string { return 'ok'; });
 
         $response = $this->get('test-route-containing-livewire-component')->assertSuccessful();
 

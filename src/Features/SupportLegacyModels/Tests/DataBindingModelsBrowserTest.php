@@ -14,7 +14,7 @@ class DataBindingModelsBrowserTest extends TestCase
 
     public function test_it_displays_all_nested_data()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, DataBindingComponent::class)
                 ->assertValue('@author.name', 'Bob')
                 ->assertValue('@author.email', 'bob@bob.com')
@@ -30,7 +30,7 @@ class DataBindingModelsBrowserTest extends TestCase
 
     public function test_it_enables_nested_data_to_be_changed()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, DataBindingComponent::class)
                 ->waitForLivewire()->type('@author.name', 'Steve')
                 ->assertSeeIn('@output.author.name', 'Steve')
@@ -65,7 +65,7 @@ class DataBindingModelsBrowserTest extends TestCase
 
     public function test_it_enables_changing_model_attributes_that_have_not_been_initialized_using_entangle()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, DataBindingComponent::class)
                 ->waitForLivewire()->type('@post.title', 'Livewire is awesome')
                 ->assertSeeIn('@output.post.title', 'Livewire is awesome');

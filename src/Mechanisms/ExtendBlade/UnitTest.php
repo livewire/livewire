@@ -30,7 +30,7 @@ class UnitTest extends \Tests\TestCase
         app()->forgetInstance('blade.compiler');
         Facade::clearResolvedInstance('blade.compiler');
 
-        app()->resolving('blade.compiler', function ($compiler) {
+        app()->resolving('blade.compiler', function ($compiler): void {
             // If we resolve the blade compiler from the container we would get a different path...
             $compiler->setPath(base_path('wrong-path.blade.php'));
         });
@@ -54,7 +54,7 @@ class UnitTest extends \Tests\TestCase
 
     public function test_livewire_only_directives_apply_to_livewire_components_and_not_normal_blade()
     {
-        Livewire::directive('foo', function ($expression) {
+        Livewire::directive('foo', function ($expression): string {
             return 'bar';
         });
 
@@ -72,7 +72,7 @@ class UnitTest extends \Tests\TestCase
     public function test_livewire_only_precompilers_apply_to_livewire_components_and_not_normal_blade()
     {
         Livewire::precompiler(function ($string) {
-            return preg_replace_callback('/@foo/sm',  function ($matches) {
+            return preg_replace_callback('/@foo/sm',  function ($matches): string {
                 return 'bar';
             }, $string);
         });
@@ -263,7 +263,7 @@ class NormalExceptionIsThrownInViewStub extends Component
     public function render()
     {
         return app('view')->make('execute-callback', [
-            'callback' => function () {
+            'callback' => function (): void {
                 throw new Exception();
             },
         ]);
@@ -275,7 +275,7 @@ class LivewireExceptionIsThrownInViewStub extends Component
     public function render()
     {
         return app('view')->make('execute-callback', [
-            'callback' => function () {
+            'callback' => function (): void {
                 throw new SomeCustomLivewireException();
             },
         ]);

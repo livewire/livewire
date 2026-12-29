@@ -397,7 +397,7 @@ class UnitTest extends TestCase
 
     public function test_it_does_not_perform_any_action_when_denied()
     {
-        Gate::define('cannot-open-post', fn () => false);
+        Gate::define('cannot-open-post', fn (): bool => false);
 
         $this->assertFalse(Session::has('should-never-be-set'));
 
@@ -417,7 +417,7 @@ class UnitTest extends TestCase
 
     public function test_authorize_is_enforced_on_event_listeners()
     {
-        Gate::define('cannot-open-post', fn () => false);
+        Gate::define('cannot-open-post', fn (): bool => false);
 
         Livewire::actingAs(AuthorizationUser::find(1))
             ->test(new class extends TestComponent {
@@ -436,7 +436,7 @@ class UnitTest extends TestCase
 
     public function test_authorize_allows_authorized_event_listeners()
     {
-        Gate::define('can-open-post', fn () => true);
+        Gate::define('can-open-post', fn (): bool => true);
 
         Livewire::actingAs(AuthorizationUser::find(1))
             ->test(new class extends TestComponent {
@@ -484,7 +484,7 @@ class UnitTest extends TestCase
 
     public function test_can_authorize_defined_gates_with_array_as_argument()
     {
-        Gate::define('create-comment', function (AuthorizationUser $user, string $commentClass, AuthorizationPost $post) {
+        Gate::define('create-comment', function (AuthorizationUser $user, string $commentClass, AuthorizationPost $post): bool {
             return (int) $user->id === 1 && $post->id === 1;
         });
 

@@ -155,7 +155,7 @@ class FileDownloadComponent extends Component
     public function streamDownload($filename = null, $headers = [])
     {
         $this->downloaded = true;
-        return response()->streamDownload(function () {
+        return response()->streamDownload(function (): void {
             echo 'alpinejs';
         }, $filename, $headers);
     }

@@ -21,7 +21,7 @@ class Test extends TestCase
         // - Assert both values are synced with Livewire
         $this->markTestSkipped();
 
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $this->visitLivewireComponent($browser, Component::class)->tinker();
         });
     }

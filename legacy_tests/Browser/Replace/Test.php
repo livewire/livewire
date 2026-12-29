@@ -63,7 +63,7 @@ class Test extends BrowserTestCase
             ->assertSeeIn('@foo.output', 'same')
             ->waitForLivewire()->click('@foo')
             ->assertSeeIn('@foo.output', 'different')
-            ->tap(function ($b) {
+            ->tap(function ($b): void {
                 $this->assertSame(
                     [true],
                     $b->script("return document.querySelector('[dusk=\"foo\"]').__livewire_replace")
@@ -85,7 +85,7 @@ class Test extends BrowserTestCase
             ->assertSeeIn('@baz.output', 'same')
             ->waitForLivewire()->click('@baz')
             ->assertSeeIn('@baz.output', 'same')
-            ->tap(function ($b) {
+            ->tap(function ($b): void {
                 // __livewire_replace_self is re-processed for the new element
                 $this->assertSame(
                     [true],
@@ -96,11 +96,11 @@ class Test extends BrowserTestCase
             /**
              * adding .__livewire_replace to element replaces children after update, but doesn't replace the element
              */
-            ->tap(function ($b) { $b->script("document.querySelector('[dusk=\"bob\"]').__livewire_replace = true"); })
+            ->tap(function ($b): void { $b->script("document.querySelector('[dusk=\"bob\"]').__livewire_replace = true"); })
             ->assertSeeIn('@bob.output', 'same')
             ->waitForLivewire()->click('@bob')
             ->assertSeeIn('@bob.output', 'different')
-            ->tap(function ($b) {
+            ->tap(function ($b): void {
                 // __livewire_replace hasn't been removed from the element because only the children were replaced
                 $this->assertSame(
                     [true],
@@ -111,11 +111,11 @@ class Test extends BrowserTestCase
             /**
              * adding .__livewire_replace_self to element replaces the element and all children
              */
-            ->tap(function ($b) { $b->script("document.querySelector('[dusk=\"lob\"]').__livewire_replace_self = true"); })
+            ->tap(function ($b): void { $b->script("document.querySelector('[dusk=\"lob\"]').__livewire_replace_self = true"); })
             ->assertSeeIn('@lob.output', 'same')
             ->waitForLivewire()->click('@lob')
             ->assertSeeIn('@lob.output', 'same')
-            ->tap(function ($b) {
+            ->tap(function ($b): void {
                 // __livewire_replace_self no longer exists because the element was replaced
                 $this->assertSame(
                     [null],

@@ -26,14 +26,14 @@ class EnforceWebMiddlewareUnitTest extends TestCase
 
         $route = $this->findCustomUpdateRoute();
 
-        $middlewareCount = count(array_filter($route->middleware(), fn ($m) => $m === 'web'));
+        $middlewareCount = count(array_filter($route->middleware(), fn ($m): bool => $m === 'web'));
 
         $this->assertEquals(1, $middlewareCount);
     }
 
     public function test_web_middleware_is_detected_from_route_group(): void
     {
-        Route::middleware('web')->group(function () {
+        Route::middleware('web')->group(function (): void {
             Livewire::setUpdateRoute(function ($handle) {
                 return Route::post('/custom/livewire/update', $handle);
             });
@@ -41,7 +41,7 @@ class EnforceWebMiddlewareUnitTest extends TestCase
 
         $route = $this->findCustomUpdateRoute();
 
-        $middlewareCount = count(array_filter($route->middleware(), fn ($m) => $m === 'web'));
+        $middlewareCount = count(array_filter($route->middleware(), fn ($m): bool => $m === 'web'));
 
         $this->assertEquals(1, $middlewareCount);
     }
@@ -64,7 +64,7 @@ class EnforceWebMiddlewareUnitTest extends TestCase
 
     protected function findCustomUpdateRoute()
     {
-        return collect(Route::getRoutes()->getRoutes())->first(function ($route) {
+        return collect(Route::getRoutes()->getRoutes())->first(function ($route): bool {
             return str($route->getName())->endsWith('livewire.update')
                 && $route->getName() !== 'default-livewire.update';
         });

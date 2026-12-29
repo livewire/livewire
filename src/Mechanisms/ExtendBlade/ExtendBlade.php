@@ -37,9 +37,9 @@ class ExtendBlade extends Mechanism
 
     function boot()
     {
-        Blade::directive('this', fn() => "window.Livewire.find('{{ \$_instance->getId() }}')");
+        Blade::directive('this', fn(): string => "window.Livewire.find('{{ \$_instance->getId() }}')");
 
-        on('render', function ($target, $view) {
+        on('render', function ($target, $view): \Closure {
             $this->startLivewireRendering($target);
 
             $undo = $this->livewireifyBladeCompiler();
@@ -62,14 +62,14 @@ class ExtendBlade extends Mechanism
         // This is a custom view engine that gets used when rendering
         // Livewire views. Things like letting certain exceptions bubble
         // to the handler, and registering custom directives like: "@this".
-        app()->make('view.engine.resolver')->register('blade', function () {
+        app()->make('view.engine.resolver')->register('blade', function (): ExtendedCompilerEngine {
             return new ExtendedCompilerEngine(app('blade.compiler'));
         });
 
         app()->singleton(DeterministicBladeKeys::class);
 
         // Reset this singleton between tests and Octane requests...
-        on('flush-state', function () {
+        on('flush-state', function (): void {
             app()->singleton(DeterministicBladeKeys::class);
 
             static::$livewireComponents = [];
@@ -109,7 +109,7 @@ class ExtendBlade extends Mechanism
 
                     invade(app('blade.compiler'))->customDirectives = $customDirectives;
 
-                    $removals[] = function () use ($name) {
+                    $removals[] = function () use ($name): void {
                         $customDirectives = app('blade.compiler')->getCustomDirectives();
 
                         unset($customDirectives[$name]);
@@ -125,7 +125,7 @@ class ExtendBlade extends Mechanism
 
                     invade(app('blade.compiler'))->precompilers = $precompilers;
 
-                    $removals[] = function () use ($handler) {
+                    $removals[] = function () use ($handler): void {
                         $precompilers = invade(app('blade.compiler'))->precompilers;
 
                         $index = array_search($handler, $precompilers);
@@ -140,7 +140,7 @@ class ExtendBlade extends Mechanism
             }
         }
 
-        return function () use ($removals) {
+        return function () use ($removals): void {
             while ($removals) array_pop($removals)();
         };
     }

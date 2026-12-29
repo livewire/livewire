@@ -65,7 +65,7 @@ class UnitTest extends TestCase
         session()->start();
 
         Livewire::test(ComponentWithSessionCollection::class)
-            ->assertSet('list', fn ($list) => $list instanceof Collection && $list->all() === [1]);
+            ->assertSet('list', fn ($list): bool => $list instanceof Collection && $list->all() === [1]);
     }
 
     public function test_synthesized_properties_survive_json_session_serialization()
@@ -84,8 +84,8 @@ class UnitTest extends TestCase
         session()->start();
 
         Livewire::test(ComponentWithSynthesizedSessionProperties::class)
-            ->assertSet('when', fn ($when) => $when instanceof Carbon && $when->equalTo($date))
-            ->assertSet('nested', fn ($nested) => $nested['list'] instanceof Collection
+            ->assertSet('when', fn ($when): bool => $when instanceof Carbon && $when->equalTo($date))
+            ->assertSet('nested', fn ($nested): bool => $nested['list'] instanceof Collection
                 && $nested['list']->all() === [1, 2]
                 && $nested['when'] instanceof Carbon
                 && $nested['when']->equalTo($date));
@@ -104,7 +104,7 @@ class UnitTest extends TestCase
         session()->start();
 
         Livewire::test(ComponentWithCustomSynthesizedSessionProperty::class)
-            ->assertSet('value', fn ($value) => $value instanceof CustomSessionValue && $value->value === 'persisted');
+            ->assertSet('value', fn ($value): bool => $value instanceof CustomSessionValue && $value->value === 'persisted');
     }
 
     public function test_model_properties_survive_json_session_serialization()
@@ -114,13 +114,13 @@ class UnitTest extends TestCase
         app('session')->forgetDrivers();
 
         Livewire::test(ComponentWithSessionModel::class)
-            ->assertSet('article', fn ($article) => $article instanceof SessionArticle && $article->title === 'First');
+            ->assertSet('article', fn ($article): bool => $article instanceof SessionArticle && $article->title === 'First');
 
         session()->save();
         session()->start();
 
         Livewire::test(ComponentWithSessionModel::class)
-            ->assertSet('article', fn ($article) => $article instanceof SessionArticle && $article->title === 'First');
+            ->assertSet('article', fn ($article): bool => $article instanceof SessionArticle && $article->title === 'First');
     }
 
     public function test_php_sessions_continue_to_store_values_raw()
@@ -173,7 +173,7 @@ class UnitTest extends TestCase
         config(['session.serialization' => 'php']);
 
         Livewire::test(ComponentWithSessionCollection::class)
-            ->assertSet('list', fn ($list) => $list instanceof Collection && $list->all() === [1]);
+            ->assertSet('list', fn ($list): bool => $list instanceof Collection && $list->all() === [1]);
     }
 
     public function test_client_authored_synth_envelopes_are_discarded_in_json_sessions()
@@ -201,7 +201,7 @@ class UnitTest extends TestCase
         FacadesSession::put('collection', $stored);
 
         Livewire::test(ComponentWithSessionCollection::class)
-            ->assertSet('list', fn ($list) => $list instanceof Collection && $list->isEmpty());
+            ->assertSet('list', fn ($list): bool => $list instanceof Collection && $list->isEmpty());
     }
 
     public function test_components_can_share_an_explicit_session_key()
@@ -217,7 +217,7 @@ class UnitTest extends TestCase
         session()->start();
 
         Livewire::test(ComponentReadingSharedSessionCollection::class)
-            ->assertSet('items', fn ($items) => $items instanceof Collection && $items->all() === [1]);
+            ->assertSet('items', fn ($items): bool => $items instanceof Collection && $items->all() === [1]);
     }
 
     public function test_values_for_synths_that_are_no_longer_registered_are_discarded()

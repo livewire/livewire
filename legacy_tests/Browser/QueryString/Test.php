@@ -11,7 +11,7 @@ class Test extends TestCase
 {
     public function test_core_query_string_pushstate_logic()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, [Component::class, 'nested' => NestedComponent::class], '?foo=baz&eoo=lob')
                 /*
                  * Check that the intial property value is set from the query string.
@@ -83,7 +83,7 @@ class Test extends TestCase
 
     public function test_query_string_format_in_rfc_1738()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, Component::class)
                 ->waitForLivewire()->type('@input', 'foo bar')
                 ->assertSeeIn('@output', 'foo bar')
@@ -97,7 +97,7 @@ class Test extends TestCase
 
     public function test_query_string_with_rfc_1738_bookmarked_url()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $queryString = '?qux[hyphen]=quux-quuz&qux[comma]=quux,quuz&qux[ampersand]=quux%26quuz&qux[space]=quux+quuz&qux[array][0]=quux&qux[array][1]=quuz';
 
             $this->visitLivewireComponent($browser, Component::class, $queryString)
@@ -112,7 +112,7 @@ class Test extends TestCase
 
     public function test_query_string_with_rfc_3986_bookmarked_url_forbackwards_compatibility()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $queryString = '?qux%5Bhyphen%5D=quux-quuz&qux%5Bcomma%5D=quux%2Cquuz&qux%5Bampersand%5D=quux%26quuz&qux%5Bspace%5D=quux%20quuz&qux%5Barray%5D%5B%5D=quux&qux%5Barray%5D%5B%5D=quuz';
 
             $this->visitLivewireComponent($browser, Component::class, $queryString)
@@ -127,7 +127,7 @@ class Test extends TestCase
 
     public function test_query_string_with_property_values_containing_ampersand_characters()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $queryString = '?foo=bar%26quux%26quuz';
 
             $this->visitLivewireComponent($browser, Component::class, $queryString)
@@ -142,7 +142,7 @@ class Test extends TestCase
     {
         $this->markTestSkipped(); // @todo: fix this...
 
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, [Component::class, 'nested' => NestedComponent::class])
                 ->waitForLivewire()->click('@show-nested')
                 ->waitForLivewire()->type('@baz-input', 'foo')
@@ -180,7 +180,7 @@ class Test extends TestCase
 
     public function test_that_input_values_are_set_after_back_button()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, DirtyDataComponent::class)
                 ->waitForLivewire()->type('@input', 'foo')
                 ->waitForLivewire()->click('@nextPage')
@@ -198,7 +198,7 @@ class Test extends TestCase
 
     public function test_dynamic_query_string_method()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, ComponentWithMethodInsteadOfProperty::class)
                 ->assertQueryStringHas('foo', 'bar')
             ;
@@ -207,7 +207,7 @@ class Test extends TestCase
 
     public function test_nested_component_query_string_works_when_parent_is_not_using_query_string()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, [ParentComponentWithNoQueryString::class, 'nested' => NestedComponent::class])
                 ->assertPathBeginsWith('/livewire-dusk')
                 ->waitForLivewire()->click('@toggle-nested')
@@ -221,7 +221,7 @@ class Test extends TestCase
 
     public function test_it_does_not_build_query_string_from_referer_if_it_is_coming_from_a_full_page_redirect()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, RedirectLinkToQueryStringComponent::class)
                 ->assertPathBeginsWith('/livewire-dusk/LegacyTests%5CBrowser%5CQueryString%5CRedirectLinkToQueryStringComponent')
                 ->click('@link')
@@ -236,7 +236,7 @@ class Test extends TestCase
 
     public function test_query_string_hooks_from_traits()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, ComponentWithTraits::class)
                 ->assertSee('Post #1')
                 ->assertSee('Post #2')
@@ -260,7 +260,7 @@ class Test extends TestCase
 
     public function test_query_string_aliases()
     {
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser): void {
             $this->visitLivewireComponent($browser, ComponentWithAliases::class)
                 ->assertQueryStringMissing('s')
                 // Search for posts where title contains "1".

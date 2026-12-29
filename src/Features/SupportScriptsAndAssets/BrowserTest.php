@@ -11,7 +11,7 @@ class BrowserTest extends \Tests\BrowserTestCase
 {
     public static function tweakApplicationHook()
     {
-        return function () {
+        return function (): void {
             app('livewire.finder')->addNamespace('assets-test', viewPath: __DIR__ . '/fixtures');
 
             Route::get('/non-livewire-asset.js', function () {
@@ -358,7 +358,7 @@ class BrowserTest extends \Tests\BrowserTestCase
     public function test_assets_directive_can_be_used_outside_of_a_livewire_compoentn_and_can_be_loaded()
     {
         // See the `tweakApplicationHook` method for the route definition.
-        $this->browse(function ($browser) {
+        $this->browse(function ($browser): void {
             $browser->visit('/non-livewire-assets')
                 ->assertSeeIn('@foo', 'non livewire evaluated');
         });

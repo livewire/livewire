@@ -103,7 +103,7 @@ class BaseSession extends LivewireAttribute
     static function replaceDynamicPlaceholders($key, $component)
     {
         return preg_replace_callback('/\{(.*)\}/U', function ($matches) use ($component) {
-            return data_get($component, $matches[1], function () use ($matches) {
+            return data_get($component, $matches[1], function () use ($matches): void {
                 throw new \Exception('Unable to evaluate dynamic session key placeholder: '.$matches[0]);
             });
         }, $key);

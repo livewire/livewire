@@ -68,7 +68,7 @@ class BrowserTest extends BrowserTestCase
             /**
              * adding .__livewire_ignore to element ignores updates to children
              */
-            ->tap(function ($b) { $b->script("document.querySelector('[dusk=\"bob\"]').__livewire_ignore = true"); })
+            ->tap(function ($b): void { $b->script("document.querySelector('[dusk=\"bob\"]').__livewire_ignore = true"); })
             ->assertSeeIn('@bob.output', 'old')
             ->waitForLivewire()->click('@bob')
             ->assertSeeIn('@bob.output', 'old')
@@ -76,7 +76,7 @@ class BrowserTest extends BrowserTestCase
             /**
              * adding .__livewire_ignore_self to element ignores updates to self, but not children
              */
-            ->tap(function ($b) { $b->script("document.querySelector('[dusk=\"lob\"]').__livewire_ignore_self = true"); })
+            ->tap(function ($b): void { $b->script("document.querySelector('[dusk=\"lob\"]').__livewire_ignore_self = true"); })
             ->assertSeeIn('@lob.output', 'old')
             ->assertAttributeMissing('@lob', 'some-new-attribute')
             ->waitForLivewire()->click('@lob')
@@ -118,7 +118,7 @@ class BrowserTest extends BrowserTestCase
             /**
              * adding .__livewire_ignore_children to element ignores updates to children, but not children
              */
-            ->tap(function ($b) { $b->script("document.querySelector('[dusk=\"lob\"]').__livewire_ignore_children = true"); })
+            ->tap(function ($b): void { $b->script("document.querySelector('[dusk=\"lob\"]').__livewire_ignore_children = true"); })
             ->assertSeeIn('@lob.child', 'old')
             ->assertAttribute('@lob', 'some-attribute', 'old')
             ->waitForLivewire()->click('@lob')
