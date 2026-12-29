@@ -109,7 +109,11 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        $keysToReset = array_diff(array_keys($this->all()), $properties);
+        $properties = array_map(fn ($property) => (string) $property, $properties);
+
+        $keysToReset = array_filter(array_keys(Arr::dot($this->all())), function ($key) use ($properties) {
+            return ! collect($properties)->contains(fn ($property) => $key === $property || str_starts_with($key, $property.'.'));
+        });
 
         if($keysToReset === []) {
             return;

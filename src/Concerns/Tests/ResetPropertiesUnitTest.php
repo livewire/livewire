@@ -117,6 +117,16 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
             ->assertSetStrict('nestedArrayProp.foo', '');
     }
 
+    public function test_can_reset_all_except_nested_array_properties()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('nestedArrayProp.foo', 'changed')
+            ->set('nestedArrayProp.nullValue', 'changed')
+            ->call('resetKeysExcept', 'nestedArrayProp.foo')
+            ->assertSetStrict('nestedArrayProp.foo', 'changed')
+            ->assertSetStrict('nestedArrayProp.nullValue', null);
+    }
+
     public function test_can_reset_dynamically_added_nested_array_key()
     {
         $component = Livewire::test(ResetPropertiesComponent::class)
