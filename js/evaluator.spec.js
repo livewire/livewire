@@ -118,6 +118,50 @@ describe('Contextualize expressions', () => {
         expect(contextualizeExpression('aboveComponent', childEl)).toBe('$wire.aboveComponent')
     })
 
+    it('teleported elements use the alpine scopes around their template', () => {
+        let rootEl = {
+            _x_dataStack: [{ outsideVar: {} }],
+            hasAttribute: (attr) => attr === 'wire:id',
+            parentElement: {
+                _x_dataStack: [{ aboveComponent: {} }],
+                hasAttribute: () => false,
+                parentElement: null,
+            },
+        }
+
+        let templateEl = {
+            hasAttribute: () => false,
+            parentElement: rootEl,
+        }
+
+        // Simulate real Alpine behavior: x-teleport moves the element, gives it an empty
+        // scope of its own and links it back to its template...
+        let teleportedEl = {
+            _x_dataStack: [{}, { outsideVar: {} }, { aboveComponent: {} }],
+            _x_teleportBack: templateEl,
+            hasAttribute: () => false,
+            parentElement: {
+                _x_dataStack: [{ aroundTarget: {} }],
+                hasAttribute: () => false,
+                parentElement: null,
+            },
+        }
+
+        let childEl = {
+            _x_dataStack: [{ innerVar: {} }],
+            hasAttribute: () => false,
+            parentElement: teleportedEl,
+        }
+
+        // innerVar and outsideVar are within the component, so they're skipped
+        expect(contextualizeExpression('innerVar', childEl)).toBe('innerVar')
+        expect(contextualizeExpression('outsideVar', childEl)).toBe('outsideVar')
+        // aboveComponent is above the wire:id root, so it gets prefixed
+        expect(contextualizeExpression('aboveComponent', childEl)).toBe('$wire.aboveComponent')
+        // aroundTarget is only around the place the element was moved to, so it gets prefixed
+        expect(contextualizeExpression('aroundTarget', childEl)).toBe('$wire.aroundTarget')
+    })
+
     it('parent alpine scope does not leak across livewire component boundary', () => {
         // Simulate real Alpine behavior: when x-data is on the wire:id element,
         // Alpine's addScopeToNode sets _x_dataStack = [ownData, ...parentDataStack].
