@@ -58,6 +58,7 @@ interceptRequest(({
 interceptMessage(({
     message,
     onCancel,
+    onFailure,
     onError,
     onSuccess,
     onFinish,
@@ -93,6 +94,10 @@ interceptMessage(({
                 effects: payload.effects,
             }))
         })
+    })
+
+    onFailure(() => {
+        failCallbacks.forEach(callback => callback())
     })
 
     onError(() => {
