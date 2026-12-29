@@ -330,6 +330,18 @@ class UnitTest extends \Tests\TestCase
         $synths->hydrateForUpdate($raw, 'data.section', ['nested' => ['x' => 2]], $context);
     }
 
+    public function test_hydrate_for_update_only_reads_nested_meta_from_synths_that_hydrate_children()
+    {
+        $synths = app(HandleSynths::class);
+        $synths->registerSynth(ScalarFriendlyThingSynth::class);
+        $context = new ComponentContext(new TestComponent);
+        $raw = ['thing' => $synths->dehydrate(
+            new ScalarFriendlyThing(['', ['s' => 'clctn', 'class' => Collection::class]]), $context, 'thing'
+        )];
+
+        $this->assertSame([1], $synths->hydrateForUpdate($raw, 'thing.value', [1], $context));
+    }
+
     /*
      * Typed public properties whose synthesizer knows how to initialize
      * them (an initialize() method on the synth) spring to life
