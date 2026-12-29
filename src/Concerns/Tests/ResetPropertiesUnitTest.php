@@ -136,6 +136,31 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
             ->assertSetStrict('nestedArrayProp.nullValue', null);
     }
 
+    public function test_can_reset_except_nested_array_property()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('foo', 'changed')
+            ->set('items', ['foo' => ['one', 'two'], 'baz' => 'wiz'])
+            ->call('resetKeysExcept', 'items.foo')
+            // The excluded nested value is kept, its siblings and the
+            // other top-level properties are reset.
+            ->assertSetStrict('items.foo', ['one', 'two'])
+            ->assertSetStrict('items.baz', ['wiz', 'hah'])
+            ->assertSetStrict('foo', 'bar');
+    }
+
+    public function test_can_reset_except_deeply_nested_array_property()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('foo', 'changed')
+            ->set('items', ['foo' => 'changed', 'baz' => ['changed', 'also changed']])
+            ->call('resetKeysExcept', ['items.baz.0', 'foo'])
+            ->assertSetStrict('items.baz.0', 'changed')
+            ->assertSetStrict('items.baz.1', 'hah')
+            ->assertSetStrict('items.foo', 'bar')
+            ->assertSetStrict('foo', 'changed');
+    }
+
     public function test_can_pull_nested_array_property()
     {
         Livewire::test(ResetPropertiesComponent::class)
@@ -204,6 +229,11 @@ class ResetPropertiesComponent extends TestComponent
     public array $nestedArrayProp = [
         'foo' => '',
         'nullValue' => null,
+    ];
+
+    public array $items = [
+        'foo' => 'bar',
+        'baz' => ['wiz', 'hah'],
     ];
 
     public function resetAll()
