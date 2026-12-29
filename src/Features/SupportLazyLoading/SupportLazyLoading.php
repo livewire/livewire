@@ -246,9 +246,7 @@ class SupportLazyLoading extends ComponentHook
 
         $properties = Utils::getPublicPropertiesDefinedOnSubclass($component);
 
-        $view = Utils::generateBladeView($viewOrString, $properties);
-
-        return $view;
+        return Utils::generateBladeView($viewOrString, $properties);
     }
 
     // Rebuild the captured mount params from the container snapshot.

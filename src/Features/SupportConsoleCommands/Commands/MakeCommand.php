@@ -337,27 +337,22 @@ class MakeCommand extends Command
 
         $stub = str_replace('[namespace]', $namespace, $stub);
         $stub = str_replace('[class]', $className, $stub);
-        $stub = str_replace('[view]', $viewName, $stub);
 
-        return $stub;
+        return str_replace('[view]', $viewName, $stub);
     }
 
     protected function buildClassBasedComponentView(): string
     {
         $stub = $this->files->get($this->getStubPath('livewire.view.stub'));
 
-        $stub = str_replace('[quote]', Inspiring::quotes()->random(), $stub);
-
-        return $stub;
+        return str_replace('[quote]', Inspiring::quotes()->random(), $stub);
     }
 
     protected function buildSingleFileComponent(): string
     {
         $stub = $this->files->get($this->getStubPath('livewire-sfc.stub'));
 
-        $stub = str_replace('[quote]', Inspiring::quotes()->random(), $stub);
-
-        return $stub;
+        return str_replace('[quote]', Inspiring::quotes()->random(), $stub);
     }
 
     protected function buildMultiFileComponentClass(): string
@@ -369,9 +364,7 @@ class MakeCommand extends Command
     {
         $stub = $this->files->get($this->getStubPath('livewire-mfc-view.stub'));
 
-        $stub = str_replace('[quote]', Inspiring::quotes()->random(), $stub);
-
-        return $stub;
+        return str_replace('[quote]', Inspiring::quotes()->random(), $stub);
     }
 
     protected function buildMultiFileComponentTest(string $name): string
@@ -382,9 +375,7 @@ class MakeCommand extends Command
             ->map(fn($segment) => Str::kebab($segment))
             ->implode('.');
 
-        $stub = str_replace('[component-name]', $componentName, $stub);
-
-        return $stub;
+        return str_replace('[component-name]', $componentName, $stub);
     }
 
     protected function buildMultiFileComponentJs(): string
@@ -412,9 +403,7 @@ class MakeCommand extends Command
             ->map(fn($segment) => Str::kebab($segment))
             ->implode('.');
 
-        $stub = str_replace('[component-name]', $componentName, $stub);
-
-        return $stub;
+        return str_replace('[component-name]', $componentName, $stub);
     }
 
     protected function getClassBasedComponentTestPath(string $name): string
@@ -445,9 +434,7 @@ class MakeCommand extends Command
             ->map(fn($segment) => Str::kebab($segment))
             ->implode('.');
 
-        $stub = str_replace('[component-name]', $componentName, $stub);
-
-        return $stub;
+        return str_replace('[component-name]', $componentName, $stub);
     }
 
     protected function getStubPath(string $stub): string
