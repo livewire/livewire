@@ -8,6 +8,9 @@ use PHPUnit\Framework\Assert as PHPUnit;
 
 trait TestsRedirects
 {
+    /**
+     * @return $this
+     */
     public function assertRedirect($uri = null)
     {
         if (is_subclass_of($uri, Component::class)) {
@@ -33,6 +36,9 @@ trait TestsRedirects
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function assertRedirectContains($uri)
     {
         if (is_subclass_of($uri, Component::class)) {
@@ -58,6 +64,9 @@ trait TestsRedirects
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function assertRedirectToRoute($name, $parameters = [])
     {
         $uri = route($name, $parameters);
@@ -65,6 +74,9 @@ trait TestsRedirects
         return $this->assertRedirect($uri);
     }
 
+    /**
+     * @return $this
+     */
     public function assertNoRedirect()
     {
         PHPUnit::assertTrue(! isset($this->effects['redirect']));

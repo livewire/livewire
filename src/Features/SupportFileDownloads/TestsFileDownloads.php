@@ -6,6 +6,9 @@ use PHPUnit\Framework\Assert as PHPUnit;
 
 trait TestsFileDownloads
 {
+    /**
+     * @return $this
+     */
     public function assertFileDownloaded($filename = null, $content = null, $contentType = null)
     {
         $downloadEffect = data_get($this->effects, 'download');
@@ -38,6 +41,9 @@ trait TestsFileDownloads
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function assertNoFileDownloaded()
     {
         $downloadEffect = data_get($this->effects, 'download');

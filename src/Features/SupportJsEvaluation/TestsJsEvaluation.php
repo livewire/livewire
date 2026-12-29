@@ -6,6 +6,9 @@ use PHPUnit\Framework\Assert;
 
 trait TestsJsEvaluation
 {
+    /**
+     * @return $this
+     */
     public function assertJs(string $expression, ...$params)
     {
         $js = $this->effects['xjs'] ?? [];
@@ -22,6 +25,9 @@ trait TestsJsEvaluation
         return $this;
     }
 
+    /**
+     * @return $this
+     */
     public function assertNoJs()
     {
         $js = $this->effects['xjs'] ?? [];
