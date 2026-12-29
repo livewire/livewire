@@ -13,6 +13,8 @@ export default class Message {
     cancelled = false
     skipped = false
     superseded = false
+    skipSnapshot = false
+    skipRender = false
     request = null
     _scope = null
 
