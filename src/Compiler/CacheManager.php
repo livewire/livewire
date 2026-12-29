@@ -7,6 +7,8 @@ use Illuminate\Support\Str;
 
 class CacheManager
 {
+    protected static array $classNames = [];
+
     public function __construct(
         public string $cacheDirectory,
     ) {}
@@ -57,7 +59,38 @@ class CacheManager
 
     public function getClassName(string $sourcePath): string
     {
-        $instance = require $this->getClassPath($sourcePath);
+        $classPath = $this->getClassPath($sourcePath);
+        $cacheKey = $this->normalizeCachePath($classPath);
+
+        $hash = @hash_file('xxh128', $classPath);
+
+        if ($hash === false) {
+            unset(static::$classNames[$cacheKey]);
+
+            $instance = require $classPath;
+
+            return $instance::class;
+        }
+
+        if (
+            isset(static::$classNames[$cacheKey])
+            && static::$classNames[$cacheKey]['hash'] === $hash
+        ) {
+            return static::$classNames[$cacheKey]['class'];
+        }
+
+        if (isset(static::$classNames[$cacheKey])) {
+            unset(static::$classNames[$cacheKey]);
+
+            $this->invalidateOpCache($classPath);
+        }
+
+        $instance = require $classPath;
+
+        static::$classNames[$cacheKey] = [
+            'hash' => $hash,
+            'class' => $instance::class,
+        ];
 
         return $instance::class;
     }
@@ -111,8 +144,6 @@ class CacheManager
 
     public function writeClassFile(string $sourcePath, string $contents): void
     {
-        $this->invalidateOpCache($sourcePath);
-
         $classPath = $this->getClassPath($sourcePath);
 
         $this->ensureCacheDirectoryExists();
@@ -121,6 +152,10 @@ class CacheManager
         // Use atomic write to prevent race conditions when multiple
         // concurrent requests try to compile the same component.
         File::replace($classPath, $contents);
+
+        $this->invalidateOpCache($classPath);
+
+        unset(static::$classNames[$this->normalizeCachePath($classPath)]);
     }
 
     public function writeViewFile(string $sourcePath, string $contents): void
@@ -233,6 +268,14 @@ class CacheManager
 
     public function clearCompiledFiles($output = null): void
     {
+        $prefix = $this->normalizeCachePath($this->cacheDirectory) . '/classes/';
+
+        foreach (array_keys(static::$classNames) as $path) {
+            if (str_starts_with($path, $prefix)) {
+                unset(static::$classNames[$path]);
+            }
+        }
+
         try {
             if (is_dir($this->cacheDirectory)) {
                 File::deleteDirectory($this->cacheDirectory);
@@ -244,5 +287,10 @@ class CacheManager
                 $output->writeln("<comment>Note: Could not clear Livewire compiled files.</comment>");
             }
         }
+    }
+
+    protected function normalizeCachePath(string $path): string
+    {
+        return rtrim(preg_replace('#/+#', '/', str_replace('\\', '/', $path)), '/');
     }
 }
