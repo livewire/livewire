@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportLocales;
 
 use Illuminate\Support\Facades\App;
@@ -12,19 +14,19 @@ class UnitTest extends \Tests\TestCase
     {
         // Set locale
         App::setLocale('en');
-        $this->assertEquals(App::getLocale(), 'en');
+        $this->assertEquals('en', App::getLocale());
 
         // Mount component and new ensure locale is set
         $component = Livewire::test(ComponentForLocalePersistanceHydrationMiddleware::class);
-        $this->assertEquals(App::getLocale(), 'es');
+        $this->assertEquals('es', App::getLocale());
 
         // Reset locale to ensure it isn't persisted in the test session
         App::setLocale('en');
-        $this->assertEquals(App::getLocale(), 'en');
+        $this->assertEquals('en', App::getLocale());
 
         // Verify locale is persisted from component mount
         $component->call('$refresh');
-        $this->assertEquals(App::getLocale(), 'es');
+        $this->assertEquals('es', App::getLocale());
     }
 }
 

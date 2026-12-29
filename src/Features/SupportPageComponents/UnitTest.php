@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportPageComponents;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;

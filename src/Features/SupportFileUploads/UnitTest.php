@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Features\SupportFileUploads;
 
 use App\Livewire\UploadFile;
@@ -728,9 +730,9 @@ class UnitTest extends \Tests\TestCase
                              ->set('obj.first_name', 'john')
                              ->set('obj.last_name', 'doe');
 
-        $this->assertSame($component->get('obj.first_name'), 'john');
+        $this->assertSame('john', $component->get('obj.first_name'));
 
-        $this->assertSame($component->get('obj.last_name'), 'doe');
+        $this->assertSame('doe', $component->get('obj.last_name'));
 
         $this->assertCount(4, $component->snapshot['data']['obj'][0]['file_uploads'][0]);
 
@@ -755,15 +757,15 @@ class UnitTest extends \Tests\TestCase
 
         $tmpFiles = $component->viewData('obj')['file_uploads'];
 
-        $this->assertSame($component->get('obj.first_name'), 'john');
+        $this->assertSame('john', $component->get('obj.first_name'));
 
-        $this->assertSame($component->get('obj.last_name'), 'doe');
+        $this->assertSame('doe', $component->get('obj.last_name'));
 
         $component->updateProperty('obj.first_number', 10);
 
-        $this->assertSame($component->get('obj.first_number'), 10);
+        $this->assertSame(10, $component->get('obj.first_number'));
 
-        $this->assertSame($component->get('obj.second_number'), 99);
+        $this->assertSame(99, $component->get('obj.second_number'));
 
         $this->assertStringStartsWith('livewire-file:', $component->snapshot['data']['obj'][0]['file_uploads'][0][0][0]);
         $this->assertStringStartsWith('livewire-file:', $component->snapshot['data']['obj'][0]['file_uploads'][0][1][0]);
@@ -782,15 +784,15 @@ class UnitTest extends \Tests\TestCase
                              ->set('obj.first_name', 'john')
                              ->set('obj.last_name', 'doe');
 
-        $this->assertSame($component->get('obj.first_name'), 'john');
+        $this->assertSame('john', $component->get('obj.first_name'));
 
-        $this->assertSame($component->get('obj.last_name'), 'doe');
+        $this->assertSame('doe', $component->get('obj.last_name'));
 
         $component->updateProperty('obj.first_number', 10);
 
-        $this->assertSame($component->get('obj.first_number'), 10);
+        $this->assertSame(10, $component->get('obj.first_number'));
 
-        $this->assertSame($component->get('obj.second_number'), 99);
+        $this->assertSame(99, $component->get('obj.second_number'));
 
         $this->assertStringStartsWith('livewire-file:', $component->snapshot['data']['obj'][0]['file_uploads'][0]);
     }

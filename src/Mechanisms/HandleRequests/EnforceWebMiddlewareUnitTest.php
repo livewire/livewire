@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Support\Facades\Route;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -28,7 +30,7 @@ class EnforceWebMiddlewareUnitTest extends TestCase
 
         $middlewareCount = count(array_filter($route->middleware(), fn ($m) => $m === 'web'));
 
-        $this->assertEquals(1, $middlewareCount);
+        $this->assertSame(1, $middlewareCount);
     }
 
     public function test_web_middleware_is_detected_from_route_group(): void
@@ -43,7 +45,7 @@ class EnforceWebMiddlewareUnitTest extends TestCase
 
         $middlewareCount = count(array_filter($route->middleware(), fn ($m) => $m === 'web'));
 
-        $this->assertEquals(1, $middlewareCount);
+        $this->assertSame(1, $middlewareCount);
     }
 
     public function test_additional_middleware_is_preserved_when_web_is_auto_added(): void

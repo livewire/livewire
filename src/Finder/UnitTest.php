@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Livewire\Finder;
 
 use Livewire\Finder\Fixtures\SelfNamedComponent\SelfNamedComponent;

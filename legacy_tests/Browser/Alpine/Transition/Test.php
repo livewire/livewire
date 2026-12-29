@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace LegacyTests\Browser\Alpine\Transition;
 
 use LegacyTests\Browser\TestCase;
