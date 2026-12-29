@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { diff, diffAndConsolidate } from './utils'
+import { dataSet, diff, diffAndConsolidate } from './utils'
 
 describe('diff (legacy)', () => {
     it('detects no changes', () => {
@@ -290,6 +290,26 @@ describe('diffAndConsolidate', () => {
             { tableFilters: rightArr }
         )).toEqual({
             'tableFilters.filter_1.value': 'foo'
+        })
+    })
+
+    it('handles arrays with zero-prefixed alphanumeric keys', () => {
+        let left = { items: [] }
+        let right = { items: [] }
+        dataSet(right, 'items.0abc', 'foo')
+
+        expect(diffAndConsolidate(left, right)).toEqual({
+            'items.0abc': 'foo'
+        })
+    })
+
+    it('handles arrays with zero-prefixed uuid keys', () => {
+        let left = { items: [] }
+        let right = { items: [] }
+        dataSet(right, 'items.0a1b2c3d-4e5f-6789-abcd-ef0123456789', 'bar')
+
+        expect(diffAndConsolidate(left, right)).toEqual({
+            'items.0a1b2c3d-4e5f-6789-abcd-ef0123456789': 'bar'
         })
     })
 
