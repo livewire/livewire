@@ -258,8 +258,8 @@ class ChildWithUpdateHooks extends Component
     #[BaseReactive]
     public $count;
 
-    public $oldValueDuringUpdating = null;
-    public $newValueDuringUpdated = null;
+    public $oldValueDuringUpdating;
+    public $newValueDuringUpdated;
 
     public function updatingCount($value)
     {

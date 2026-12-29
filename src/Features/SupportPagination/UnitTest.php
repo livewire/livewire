@@ -259,7 +259,7 @@ class ComponentExposingResolvedPageStub extends Component
 
     public int $resolvedPage = 0;
 
-    public $pageFromGetter = null;
+    public $pageFromGetter;
 
     #[Computed]
     function posts()

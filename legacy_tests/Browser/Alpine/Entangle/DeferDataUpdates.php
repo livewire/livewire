@@ -6,7 +6,7 @@ use Livewire\Component as BaseComponent;
 
 class DeferDataUpdates extends BaseComponent
 {
-    public $testing = null;
+    public $testing;
 
     public function render()
     {
