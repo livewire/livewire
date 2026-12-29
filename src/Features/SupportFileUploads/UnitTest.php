@@ -38,6 +38,24 @@ class UnitTest extends \Tests\TestCase
             ->set('photos', [UploadedFile::fake()->image('avatar.jpg')]);
     }
 
+    public function test_s3_driver_is_detected_for_a_disk_name_that_is_not_lowercase()
+    {
+        config()->set('filesystems.disks.tempUploads', ['driver' => 's3']);
+        config()->set('livewire.temporary_file_upload.disk', 'tempUploads');
+
+        $this->assertTrue(FileUploadConfiguration::isUsingS3());
+        $this->assertFalse(FileUploadConfiguration::isUsingGCS());
+    }
+
+    public function test_gcs_driver_is_detected_for_a_disk_name_that_is_not_lowercase()
+    {
+        config()->set('filesystems.disks.tempUploads', ['driver' => 'gcs']);
+        config()->set('livewire.temporary_file_upload.disk', 'tempUploads');
+
+        $this->assertTrue(FileUploadConfiguration::isUsingGCS());
+        $this->assertFalse(FileUploadConfiguration::isUsingS3());
+    }
+
     public function test_can_set_a_file_as_a_property_and_store_it()
     {
         Storage::fake('avatars');
