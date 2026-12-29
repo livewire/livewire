@@ -131,6 +131,78 @@ class UnitTest extends TestCase
         HTML);
     }
 
+    public function test_it_does_not_inject_livewire_assets_into_scripts(): void
+    {
+        $this->compare(
+            $livewireStyles = FrontendAssets::styles(),
+            $livewireScripts = FrontendAssets::scripts(),
+        <<<'HTML'
+            <!doctype html>
+            <html>
+                <head>
+                    <script>let blank = '<html><head></head><body></body></html>'</script>
+                </head>
+                <body>
+                    <script type="module">
+                        frame.srcdoc = `<html><head><title>Print</title></head><body>` + content + `</body></html>`
+                    </script>
+                </body>
+            </html>
+        HTML, <<<HTML
+            <!doctype html>
+            <html>
+                <head>
+                    <script>let blank = '<html><head></head><body></body></html>'</script>
+                $livewireStyles</head>
+                <body>
+                    <script type="module">
+                        frame.srcdoc = `<html><head><title>Print</title></head><body>` + content + `</body></html>`
+                    </script>
+                $livewireScripts</body>
+            </html>
+        HTML);
+    }
+
+    public function test_it_does_not_inject_livewire_assets_into_scripts_html_only(): void
+    {
+        $this->compare(
+            $livewireStyles = FrontendAssets::styles(),
+            $livewireScripts = FrontendAssets::scripts(),
+        <<<'HTML'
+            <html>
+                <script>let blank = '<html><head></head><body></body></html>'</script>
+            </html>
+        HTML, <<<HTML
+            <html>$livewireStyles
+                <script>let blank = '<html><head></head><body></body></html>'</script>
+            $livewireScripts</html>
+        HTML);
+    }
+
+    public function test_it_injects_livewire_assets_behind_a_script_tag_that_is_never_closed(): void
+    {
+        $this->compare(
+            $livewireStyles = FrontendAssets::styles(),
+            $livewireScripts = FrontendAssets::scripts(),
+        <<<'HTML'
+            <html>
+                <head>
+                </head>
+                <body>
+                    <!-- <script src="/old.js"> -->
+                </body>
+            </html>
+        HTML, <<<HTML
+            <html>
+                <head>
+                $livewireStyles</head>
+                <body>
+                    <!-- <script src="/old.js"> -->
+                $livewireScripts</body>
+            </html>
+        HTML);
+    }
+
     public function test_can_disable_auto_injection_using_global_method(): void
     {
         $this->markTestIncomplete();
