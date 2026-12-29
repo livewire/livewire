@@ -1,6 +1,7 @@
 
 export class MessageRequest {
     messages = new Set()
+    isolated = false
     controller = new AbortController()
     interceptors = []
     cancelled = false
