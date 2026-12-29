@@ -89,6 +89,13 @@ function walkElements(el, callback) {
 
         if (stop) return
     })
+
+    if (stop) return
+
+    // Alpine clones an x-teleport template's contents into another part of the
+    // document and keeps the clone on the template, so a fragment inside a
+    // teleported island only exists in that clone...
+    if (el._x_teleport) walkElements(el._x_teleport, callback)
 }
 
 export class Fragment {
