@@ -81,18 +81,33 @@ class SupportAutoInjectedAssets extends ComponentHook
 
     static function injectAssets($html, $assetsHead, $assetsBody)
     {
-        $html = str($html);
+        $closingHeads = $closingBodies = 0;
 
-        if ($html->test('/<\s*\/\s*head\s*>/i') && $html->test('/<\s*\/\s*body\s*>/i')) {
-            return $html
-                ->replaceMatches('/(<\s*\/\s*head\s*>)/i', $assetsHead.'$1')
-                ->replaceMatches('/(<\s*\/\s*body\s*>)/i', $assetsBody.'$1')
-                ->toString();
+        $withAssets = static::replaceOutsideScripts('/(<\s*\/\s*head\s*>)/i', $assetsHead.'$1', $html, $closingHeads);
+        $withAssets = static::replaceOutsideScripts('/(<\s*\/\s*body\s*>)/i', $assetsBody.'$1', $withAssets, $closingBodies);
+
+        if ($closingHeads > 0 && $closingBodies > 0) return $withAssets;
+
+        $html = static::replaceOutsideScripts('/(<\s*html(?:\s[^>])*>)/i', '$1'.$assetsHead, $html);
+
+        return static::replaceOutsideScripts('/(<\s*\/\s*html\s*>)/i', $assetsBody.'$1', $html);
+    }
+
+    protected static function replaceOutsideScripts($pattern, $replacement, $html, &$count = 0)
+    {
+        // Split the page before each opening and closing script tag, so every script is a part of its own...
+        $parts = preg_split('/(?=<\/?script\b)/i', $html);
+
+        foreach ($parts as $index => $part) {
+            // Skip scripts, because the tags we are looking for can be part of a string in there. Without
+            // a next part the script tag is never closed, like the one in `<!-- <script> -->`...
+            if (strncasecmp($part, '<script', 7) === 0 && isset($parts[$index + 1])) continue;
+
+            $parts[$index] = preg_replace($pattern, $replacement, $part, -1, $replaced);
+
+            $count += $replaced;
         }
 
-        return $html
-            ->replaceMatches('/(<\s*html(?:\s[^>])*>)/i', '$1'.$assetsHead)
-            ->replaceMatches('/(<\s*\/\s*html\s*>)/i', $assetsBody.'$1')
-            ->toString();
+        return implode('', $parts);
     }
 }
