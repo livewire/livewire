@@ -5,15 +5,18 @@ import { replaceNoncesInHtml, cloneScriptTag } from '../utils'
 
 let executedScripts = new WeakMap
 
-let executedAssets = new Set
+let assetLoads = new Map
 
 on('payload.intercept', async ({ assets }) => {
     if(! assets) return
 
     for (let [key, asset] of Object.entries(assets)) {
-        await onlyIfAssetsHaventBeenLoadedAlreadyOnThisPage(key, async () => {
-            await addAssetsToHeadTagOfPage(asset)
-        })
+        // Overlapping responses need to wait for the same asset, not just skip its download.
+        if (! assetLoads.has(key)) {
+            assetLoads.set(key, addAssetsToHeadTagOfPage(asset))
+        }
+
+        await assetLoads.get(key)
     }
 })
 
@@ -24,8 +27,8 @@ on('component.init', ({ component }) => {
 
     if (assets) {
         assets.forEach((key) => {
-            if (executedAssets.has(key)) return
-            executedAssets.add(key)
+            if (assetLoads.has(key)) return
+            assetLoads.set(key, Promise.resolve())
         })
     }
 })
@@ -87,14 +90,6 @@ function extractScriptTagContent(rawHtml) {
     let innards =  matches && matches[1] ? matches[1].trim() : ''
 
     return innards
-}
-
-async function onlyIfAssetsHaventBeenLoadedAlreadyOnThisPage(key, callback) {
-    if (executedAssets.has(key)) return
-
-    executedAssets.add(key)
-
-    await callback()
 }
 
 async function addAssetsToHeadTagOfPage(rawHtml) {
