@@ -79,8 +79,9 @@ class UnitTest extends \Tests\TestCase
                 ]);
             }
         })
-            ->assertSetStrict('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'baz']])
+            ->set('form.content', [1 => false, 2 => true, 'bar' => ['baz' => 'foo']])
             ->call('resetForm')
+            ->assertSetStrict('form.content', [1 => true, 2 => false, 'foo' => ['bar' => 'baz']])
         ;
     }
 
