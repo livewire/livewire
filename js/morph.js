@@ -61,9 +61,14 @@ export async function morph(component, el, html) {
         transitionOptions = component.effects.transition
     }
 
-    await transitionDomMutation(el, to, () => {
-        Alpine.morph(el, to, getMorphConfig(component))
-    }, transitionOptions)
+    try {
+        await transitionDomMutation(el, to, () => {
+            Alpine.morph(el, to, getMorphConfig(component))
+        }, transitionOptions)
+    } finally {
+        // Detach the response so Chrome stops tracking its srcset images for viewport changes.
+        wrapper.replaceChildren()
+    }
 
     trigger('morphed', { el, component })
 }
@@ -116,9 +121,13 @@ export async function morphFragment(component, startNode, endNode, toHTML) {
 
     let fromEl = islandHasTransition ? fromContainer : document.createElement('div')
 
-    await transitionDomMutation(fromEl, toContainer, () => {
-        Alpine.morphBetween(startNode, endNode, toContainer, getMorphConfig(component))
-    }, transitionOptions)
+    try {
+        await transitionDomMutation(fromEl, toContainer, () => {
+            Alpine.morphBetween(startNode, endNode, toContainer, getMorphConfig(component))
+        }, transitionOptions)
+    } finally {
+        toContainer.replaceChildren()
+    }
 
     trigger('island.morphed', { startNode, endNode, component })
 }
