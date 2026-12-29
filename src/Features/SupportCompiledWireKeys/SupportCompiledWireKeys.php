@@ -115,6 +115,14 @@ class SupportCompiledWireKeys extends ComponentHook
         static::$currentLoop = array_pop(static::$loopStack);
     }
 
+    // A `@forelse` with items never reaches the `closeLoop()` after `@empty`,
+    // so `@endforelse` closes it unless that `closeLoop()` already ran...
+    public static function closeLoopIfNotEmpty() {
+        if (static::$currentLoop['count'] === null) {
+            static::closeLoop();
+        }
+    }
+
     public static function compileKeyExpression($keyString)
     {
         // Compile Blade echo statements into PHP string concatenation
