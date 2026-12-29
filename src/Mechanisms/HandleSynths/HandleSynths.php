@@ -255,11 +255,25 @@ class HandleSynths extends Mechanism
         [$data, $meta] = Utils::isSyntheticTuple($raw) ? $raw : [$raw, null];
 
         if ($path !== '') {
+            // Only synths that hydrate their children keep child meta in their data...
+            if ($meta && ! $this->hydratesChildren($meta['s'] ?? null)) return null;
+
             $value = $data[$first] ?? null;
 
             return $this->getMetaForPath($value, implode('.', $segments));
         }
 
         return $meta;
+    }
+
+    protected function hydratesChildren($key)
+    {
+        foreach ($this->synthesizers as $synth) {
+            if ($synth::getKey() === $key) {
+                return (new \ReflectionMethod($synth, 'hydrate'))->getNumberOfParameters() >= 3;
+            }
+        }
+
+        return false;
     }
 }

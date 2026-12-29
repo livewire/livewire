@@ -7,6 +7,7 @@ use Livewire\Mechanisms\HandleComponents\ComponentContext;
 use Illuminate\Queue\SerializesAndRestoresModelIdentifiers;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Database\Eloquent\Model;
 
 class EloquentCollectionSynth extends Synth {
     use SerializesAndRestoresModelIdentifiers, IsLazy;
@@ -69,10 +70,19 @@ class EloquentCollectionSynth extends Synth {
             $modelClass = $modelAlias;
         }
 
+        // Verify the classes even though the checksum protects this...
+        if (! is_a($class, EloquentCollection::class, true)) {
+            throw new \Exception('Livewire: Invalid Eloquent collection class.');
+        }
+
         $keys = $meta['keys'] ?? [];
 
         if (count($keys) === 0) {
             return new $class();
+        }
+
+        if (! is_a($modelClass, Model::class, true)) {
+            throw new \Exception('Livewire: Invalid Eloquent model class.');
         }
 
         return $this->makeLazyProxy($class, $meta, function () use ($modelClass, $keys, $meta) {
