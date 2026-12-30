@@ -1,7 +1,9 @@
 
 export function storeScrollInformationInHtmlBeforeNavigatingAway() {
-    document.body.setAttribute('data-scroll-x', document.body.scrollLeft)
-    document.body.setAttribute('data-scroll-y', document.body.scrollTop)
+    // The page's position is kept on <body> whether the window scrolls or <body> does.
+    // With a doctype the window scrolls <html>, and <body>'s own offsets stay at 0...
+    document.body.setAttribute('data-scroll-x', Math.max(window.scrollX, document.body.scrollLeft))
+    document.body.setAttribute('data-scroll-y', Math.max(window.scrollY, document.body.scrollTop))
 
     document.querySelectorAll(['[x-navigate\\:scroll]', '[wire\\:navigate\\:scroll]']).forEach(el => {
         // Match saved scroll positions to live containers during fragment history visits.
@@ -25,11 +27,16 @@ export function restoreScrollPositionOrScrollToTop({ scrollToFragment = false, s
         if (! source.hasAttribute('data-scroll-x')) {
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
         } else {
-            el.scrollTo({
+            let position = {
                 top: Number(source.getAttribute('data-scroll-y')),
                 left: Number(source.getAttribute('data-scroll-x')),
                 behavior: 'instant',
-            })
+            }
+
+            // Only one of them can scroll: the window, or a <body> given its own overflow...
+            if (el === document.body) window.scrollTo(position)
+
+            el.scrollTo(position)
             el.removeAttribute('data-scroll-x')
             el.removeAttribute('data-scroll-y')
         }
