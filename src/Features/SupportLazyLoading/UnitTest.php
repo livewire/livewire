@@ -47,6 +47,34 @@ class UnitTest extends \Tests\TestCase
         ->assertSee('Hello world!');
     }
 
+    public function test_without_lazy_loading_applies_to_subsequent_test_requests()
+    {
+        Livewire::component('versioned-lazy', VersionedLazyComponent::class);
+
+        Livewire::withoutLazyLoading()->test(new class extends Component {
+            public $version = 1;
+
+            public function render()
+            {
+                return <<<'HTML'
+                    <div>
+                        <livewire:versioned-lazy :version="$version" :key="$version" />
+                    </div>
+                HTML;
+            }
+        })
+        ->assertSee('version:1')
+        ->set('version', 2)
+        ->assertSee('version:2')
+        ->assertDontSee('Loading...');
+
+        // The setting is scoped to that test instance and does not leak
+        // into a later test that did not ask for it...
+        Livewire::test('versioned-lazy', ['version' => 3])
+            ->assertSee('Loading...')
+            ->assertDontSee('version:3');
+    }
+
     public function test_can_disable_lazy_loading_with_lazy_false_parameter()
     {
         Livewire::test(BasicLazyComponent::class, ['lazy' => false])
@@ -230,6 +258,23 @@ class BasicDeferComponent extends Component {
     public function render()
     {
         return '<div>Hello world!</div>';
+    }
+}
+
+#[Lazy]
+class VersionedLazyComponent extends Component {
+    public $version;
+
+    public function mount($version = 0) {
+        $this->version = $version;
+    }
+
+    public function placeholder() {
+        return '<div>Loading...</div>';
+    }
+
+    public function render() {
+        return '<div>version:'.$this->version.'</div>';
     }
 }
 
