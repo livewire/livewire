@@ -16,6 +16,8 @@ class RequestBroker
 
     protected $app;
 
+        public bool $withoutLazyLoading = false;
+
     function __construct($app)
     {
         $this->app = $app;
