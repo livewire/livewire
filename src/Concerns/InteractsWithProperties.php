@@ -109,13 +109,65 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        $keysToReset = array_diff(array_keys($this->all()), $properties);
+        // A trailing wildcard means the same thing as its parent...
+        $properties = preg_replace('/\.\*$/', '', $properties);
 
-        if($keysToReset === []) {
+        $resettable = $this->all();
+
+        $defaults = ($this instanceof Form 
+            ? new static($this->getComponent(), $this->getPropertyName()) 
+            : new static
+        )->all();
+
+        // Current values, plus any default keys that have since been removed...
+        $state = array_replace_recursive($defaults, $resettable);
+
+        $paths = array_diff(array_keys($resettable), $properties);
+
+        $keysToReset = [];
+
+        // Reset each path as a whole, unless something inside it is excepted,
+        // in which case we go one level deeper and check its children...
+        while ($paths) {
+            $path = array_shift($paths);
+
+            // "form.title" becomes "title" when we are on "form"...
+            $nested = collect(is_scalar(data_get($state, $path)) ? [] : $properties)
+                ->filter(fn ($property) => str($property)->startsWith("{$path}."))
+                ->map(fn ($property) => str($property)->after("{$path}."))
+                ->all();
+
+            $value = data_get($state, $path);
+
+            // A form knows its own defaults, so let it handle its own paths...
+            if ($nested && $value instanceof Form) {
+                $value->resetExcept($nested);
+
+                continue;
+            }
+
+            if ($nested && is_array($value)) {
+                $children = array_keys(Arr::prependKeysWith($value, "{$path}."));
+
+                array_push($paths, ...array_diff($children, $properties));
+
+                continue;
+            }
+
+            $keysToReset[] = $path;
+        }
+
+        // Keys without a default were added at runtime, so they are removed...
+        [$keysToReset, $keysToForget] = collect($keysToReset)->partition(fn ($key) => Arr::has($defaults, $key));
+
+        $keysToForget->each(fn ($key) => data_forget($this, $key));
+
+        // Passing an empty array to reset() would reset everything...
+        if ($keysToReset->isEmpty()) {
             return;
         }
 
-        $this->reset($keysToReset);
+        $this->reset($keysToReset->all());
     }
 
     public function pull($properties = null)
