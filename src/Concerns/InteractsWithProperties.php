@@ -146,7 +146,7 @@ trait InteractsWithProperties
                 continue;
             }
 
-            if ($nested && is_array($value)) {
+            if ($nested && is_array($value) && Arr::hasAny($value, $nested)) {
                 $children = array_keys(Arr::prependKeysWith($value, "{$path}."));
 
                 array_push($paths, ...array_diff($children, $properties));

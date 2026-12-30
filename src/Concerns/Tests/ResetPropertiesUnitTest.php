@@ -203,6 +203,14 @@ class ResetPropertiesUnitTest extends \Tests\TestCase
             ->assertSetStrict('nestedArrayProp', ['foo' => ['bar' => 'changed', 'baz' => 'kept'], 'nullValue' => 'baz'])
             ->assertSetStrict('foo', 'bar');
     }
+
+    public function test_reset_except_with_non_existent_nested_property()
+    {
+        Livewire::test(ResetPropertiesComponent::class)
+            ->set('foo', ['newKey' => 'dynamic'])
+            ->call('resetKeysExcept', 'foo.missing')
+            ->assertSetStrict('foo', 'bar');
+    }
 }
 
 class ResetPropertiesComponent extends TestComponent
