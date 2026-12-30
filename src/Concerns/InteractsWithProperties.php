@@ -131,13 +131,13 @@ trait InteractsWithProperties
         while ($paths) {
             $path = array_shift($paths);
 
+            $value = data_get($state, $path);
+
             // "form.title" becomes "title" when we are on "form"...
-            $nested = collect(is_scalar(data_get($state, $path)) ? [] : $properties)
+            $nested = collect(is_scalar($value) ? [] : $properties)
                 ->filter(fn ($property) => str($property)->startsWith("{$path}."))
                 ->map(fn ($property) => str($property)->after("{$path}."))
                 ->all();
-
-            $value = data_get($state, $path);
 
             // A form knows its own defaults, so let it handle its own paths...
             if ($nested && $value instanceof Form) {
