@@ -16,6 +16,13 @@ class Checksum {
         // Check if this IP is already blocked due to too many failures
         static::enforceRateLimit();
 
+        if (! is_array($snapshot) || ! isset($snapshot['checksum']) || ! is_string($snapshot['checksum'])) {
+            // Malformed snapshots may occur during legitimate client requests.
+            // Only actual checksum mismatches trigger checksum.fail and count
+            // toward the checksum failure rate limit.
+            throw new CorruptComponentPayloadException;
+        }
+
         $checksum = $snapshot['checksum'];
 
         unset($snapshot['checksum']);
