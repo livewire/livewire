@@ -425,6 +425,83 @@ class UnitTest extends \Tests\TestCase
         $this->assertCount(2, FileUploadConfiguration::storage()->allFiles());
     }
 
+public function test_cleanup_old_uploads_ignores_files_deleted_between_exists_and_last_modified()
+    {
+        config()->set('livewire.temporary_file_upload.disk', 'tmp-for-tests');
+
+        $base = Storage::fake('tmp-for-tests');
+        $vanishedPath = FileUploadConfiguration::path('a-vanished-old.txt');
+        $remainingOldPath = FileUploadConfiguration::path('z-remaining-old.txt');
+
+        $disk = new class($base->getDriver(), $base->getAdapter(), $base->getConfig(), $vanishedPath) extends FilesystemAdapter {
+            public bool $simulatedRace = false;
+
+            public function __construct($driver, $adapter, array $config, private string $vanishedPath)
+            {
+                parent::__construct($driver, $adapter, $config);
+            }
+
+            public function lastModified($path)
+            {
+                if ($path === $this->vanishedPath && ! $this->simulatedRace) {
+                    // Simulate another request deleting the file after exists() returned true.
+                    $this->simulatedRace = unlink($this->path($path));
+                }
+
+                return parent::lastModified($path);
+            }
+        };
+
+        Storage::set('tmp-for-tests', $disk);
+        Storage::fake('avatars');
+
+        $disk->put($vanishedPath, 'old');
+        $disk->put($remainingOldPath, 'old');
+        touch($disk->path($vanishedPath), now()->subDays(2)->timestamp);
+        touch($disk->path($remainingOldPath), now()->subDays(2)->timestamp);
+
+        Livewire::test(FileUploadComponent::class)
+            ->set('photo', UploadedFile::fake()->image('avatar.jpg'))
+            ->call('upload', 'uploaded-avatar.png');
+
+        $this->assertTrue($disk->simulatedRace);
+        $disk->assertMissing($vanishedPath);
+        $disk->assertMissing($remainingOldPath);
+        Storage::disk('avatars')->assertExists('uploaded-avatar.png');
+    }
+
+    public function test_cleanup_old_uploads_rethrows_metadata_errors_when_file_still_exists()
+    {
+        config()->set('livewire.temporary_file_upload.disk', 'tmp-for-tests');
+
+        $base = Storage::fake('tmp-for-tests');
+        $existingPath = FileUploadConfiguration::path('still-present.txt');
+
+        $disk = new class($base->getDriver(), $base->getAdapter(), $base->getConfig(), $existingPath) extends FilesystemAdapter {
+            public function __construct($driver, $adapter, array $config, private string $existingPath)
+            {
+                parent::__construct($driver, $adapter, $config);
+            }
+
+            public function lastModified($path)
+            {
+                if ($path === $this->existingPath) {
+                    throw \League\Flysystem\UnableToRetrieveMetadata::lastModified($path, 'Permission denied');
+                }
+
+                return parent::lastModified($path);
+            }
+        };
+
+        Storage::set('tmp-for-tests', $disk);
+        $disk->put($existingPath, 'old');
+
+        $this->expectException(\League\Flysystem\UnableToRetrieveMetadata::class);
+
+        Livewire::test(FileUploadComponent::class)
+            ->set('photo', UploadedFile::fake()->image('avatar.jpg'));
+    }
+
     public function test_temporary_files_older_than_24_hours_are_not_cleaned_up_if_configuration_specifies()
     {
         config()->set('livewire.temporary_file_upload.cleanup', false);

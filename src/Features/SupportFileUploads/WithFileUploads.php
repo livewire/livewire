@@ -4,6 +4,7 @@ namespace Livewire\Features\SupportFileUploads;
 
 use Illuminate\Validation\ValidationException;
 use Illuminate\Http\UploadedFile;
+use League\Flysystem\UnableToRetrieveMetadata;
 use Livewire\Attributes\Renderless;
 use Livewire\Facades\GenerateSignedUploadUrlFacade;
 use Livewire\Mechanisms\HandleSynths\HandleSynths;
@@ -138,8 +139,16 @@ trait WithFileUploads
             // of allFiles() to have already been deleted by another thread.
             if (! $storage->exists($filePathname)) continue;
 
+            try {
+                $lastModified = $storage->lastModified($filePathname);
+            } catch (UnableToRetrieveMetadata $e) {
+                if ($storage->exists($filePathname)) throw $e;
+
+                continue;
+            }
+
             $yesterdaysStamp = now()->subDay()->timestamp;
-            if ($yesterdaysStamp > $storage->lastModified($filePathname)) {
+            if ($yesterdaysStamp > $lastModified) {
                 $storage->delete($filePathname);
             }
         }
