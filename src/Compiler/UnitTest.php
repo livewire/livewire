@@ -404,6 +404,49 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame('<div>Second version</div>', view()->file($viewPath)->render());
     }
 
+    public function test_recompiling_an_unchanged_component_does_not_delete_its_compiled_blade_view()
+    {
+        $cacheManager = new CacheManager($this->cacheDir);
+        $compiler = new Compiler($cacheManager);
+
+        $source = __DIR__ . '/Fixtures/sfc-component.blade.php';
+
+        $compiler->compile($source);
+
+        $viewPath = $cacheManager->getViewPath($source);
+        $compiledPath = app('blade.compiler')->getCompiledPath($viewPath);
+
+        app('blade.compiler')->compile($viewPath);
+
+        // A concurrent request that saw the component as not compiled yet compiles it again
+        // while this request is about to include the compiled Blade view...
+        $compiler->compilePath($source);
+
+        $this->assertFileExists($compiledPath);
+    }
+
+    public function test_recompiling_an_expired_component_with_unchanged_view_contents_leaves_it_fresh()
+    {
+        $cacheManager = new CacheManager($this->cacheDir);
+        $compiler = new Compiler($cacheManager);
+
+        File::copy(__DIR__ . '/Fixtures/sfc-component.blade.php', $source = $this->tempPath . '/component.blade.php');
+
+        touch($source, time() - 10);
+
+        $compiler->compile($source);
+
+        // Make the compiled files older than the source, as if the source was edited...
+        touch($cacheManager->getClassPath($source), time() - 20);
+        touch($cacheManager->getViewPath($source), time() - 20);
+
+        $this->assertTrue($cacheManager->isExpired($source));
+
+        $compiler->compile($source);
+
+        $this->assertFalse($cacheManager->isExpired($source));
+    }
+
     public function test_compiler_will_recompile_if_source_file_is_older_than_compiled_file()
     {
         $compiler = new Compiler($cacheManager = new CacheManager($this->cacheDir));
