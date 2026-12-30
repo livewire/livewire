@@ -28,13 +28,15 @@ class InitialRender extends Render
             ]);
         });
 
-        [$response, $componentInstance, $componentView] = $this->extractComponentAndBladeView(function () use ($uri, $fromQueryString, $cookies, $headers) {
-            return $this->requestBroker->temporarilyDisableExceptionHandlingAndMiddleware(function ($requestBroker) use ($uri, $fromQueryString, $cookies, $headers) {
-                return $requestBroker->addHeaders($headers)->call('GET', $uri, $fromQueryString, $cookies);
+        try {
+            [$response, $componentInstance, $componentView] = $this->extractComponentAndBladeView(function () use ($uri, $fromQueryString, $cookies, $headers) {
+                return $this->requestBroker->temporarilyDisableExceptionHandlingAndMiddleware(function ($requestBroker) use ($uri, $fromQueryString, $cookies, $headers) {
+                    return $requestBroker->addHeaders($headers)->call('GET', $uri, $fromQueryString, $cookies);
+                });
             });
-        });
-
-        app('livewire')->flushState();
+        } finally {
+            app('livewire')->flushState();
+        }
 
         $html = $response->getContent();
 
