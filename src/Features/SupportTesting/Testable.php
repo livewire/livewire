@@ -3,6 +3,7 @@
 namespace Livewire\Features\SupportTesting;
 
 use Livewire\Features\SupportFileDownloads\TestsFileDownloads;
+use Livewire\Features\SupportLazyLoading\SupportLazyLoading;
 use Livewire\Features\SupportJsEvaluation\TestsJsEvaluation;
 use Livewire\Features\SupportValidation\TestsValidation;
 use Livewire\Features\SupportRedirects\TestsRedirects;
@@ -50,6 +51,10 @@ class Testable
         $name = static::normalizeAndRegisterComponentName($name);
 
         $requestBroker = new RequestBroker(app());
+
+        // Remember the setting for this test instance, so it can be re-applied
+        // on subsequent requests after the initial render flushes state...
+        $requestBroker->withoutLazyLoading = SupportLazyLoading::$disableWhileTesting;
 
         $initialState = InitialRender::make(
             $requestBroker,

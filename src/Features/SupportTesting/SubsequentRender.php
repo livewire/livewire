@@ -2,6 +2,8 @@
 
 namespace Livewire\Features\SupportTesting;
 
+use Livewire\Features\SupportLazyLoading\SupportLazyLoading;
+
 class SubsequentRender extends Render
 {
     function __construct(
@@ -30,6 +32,10 @@ class SubsequentRender extends Render
                 ],
             ],
         ];
+
+        if ($this->requestBroker->withoutLazyLoading) {
+            SupportLazyLoading::disableWhileTesting();
+        }
 
         [$response, $componentInstance, $componentView] = $this->extractComponentAndBladeView(function () use ($uri, $payload, $cookies) {
             return $this->requestBroker->temporarilyDisableExceptionHandlingAndMiddleware(function ($requestBroker) use ($uri, $payload, $cookies) {

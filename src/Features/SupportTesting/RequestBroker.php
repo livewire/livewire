@@ -15,6 +15,8 @@ class RequestBroker
     use MakesHttpRequests, InteractsWithExceptionHandling;
 
     protected $app;
+    
+    public bool $withoutLazyLoading = false;
 
     function __construct($app)
     {
