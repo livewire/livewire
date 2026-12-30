@@ -3,6 +3,7 @@
 namespace Livewire\Features\SupportTesting;
 
 use Livewire\Drawer\Utils;
+use Livewire\Features\SupportLazyLoading\SupportLazyLoading;
 
 class InitialRender extends Render
 {
@@ -27,6 +28,10 @@ class InitialRender extends Render
                 'params' => $params,
             ]);
         });
+
+        if ($this->requestBroker->withoutLazyLoading) {
+            SupportLazyLoading::disableWhileTesting();
+        }
 
         [$response, $componentInstance, $componentView] = $this->extractComponentAndBladeView(function () use ($uri, $fromQueryString, $cookies, $headers) {
             return $this->requestBroker->temporarilyDisableExceptionHandlingAndMiddleware(function ($requestBroker) use ($uri, $fromQueryString, $cookies, $headers) {
