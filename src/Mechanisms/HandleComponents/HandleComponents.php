@@ -287,6 +287,10 @@ class HandleComponents extends Mechanism
     {
         $data = Utils::getPublicPropertiesDefinedOnSubclass($component);
 
+        if ($this->synths->usesNativeArraySnapshots() && ($packed = \livewire_native_pack_snapshot_data($data)) !== null) {
+            return $packed;
+        }
+
         foreach ($data as $key => $value) {
             $data[$key] = $this->synths->dehydrate($value, $context, $key);
         }
@@ -296,10 +300,14 @@ class HandleComponents extends Mechanism
 
     protected function hydrateProperties($component, $data, $context)
     {
+        $unpacked = is_array($data) && $this->synths->usesNativeArraySnapshots()
+            ? \livewire_native_unpack_snapshot_data($data)
+            : null;
+
         foreach ($data as $key => $value) {
             if (! property_exists($component, $key)) continue;
 
-            $child = $this->synths->hydrate($value, $context, $key);
+            $child = $unpacked === null ? $this->synths->hydrate($value, $context, $key) : $unpacked[$key];
 
             // Typed properties shouldn't be set back to "null". It will throw an error...
             if ((new \ReflectionProperty($component, $key))->getType() && is_null($child)) continue;

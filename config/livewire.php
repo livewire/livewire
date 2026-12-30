@@ -3,6 +3,18 @@
 return [
 
     /*
+    |--------------------------------------------------------------------------
+    | Native Array Snapshots (Experimental)
+    |--------------------------------------------------------------------------
+    |
+    | Use the optional native extension for arrays and scalars in component
+    | snapshots. Other values and custom synthesizers use PHP synthesis.
+    |
+    */
+
+    'native_array_snapshots' => false,
+
+    /*
     |---------------------------------------------------------------------------
     | Component Locations
     |---------------------------------------------------------------------------
