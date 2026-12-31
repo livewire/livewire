@@ -122,37 +122,40 @@ trait InteractsWithProperties
 
         // Current values, plus any default keys that have since been removed...
         $state = array_replace_recursive($defaults, $resettable);
+        $paths = array_values(array_diff(array_keys($resettable), $properties));
 
-        $paths = array_diff(array_keys($resettable), $properties);
-
-        $keysToReset = [];
+        // "form.title" becomes ['form' => ['title' => ...]]...
+        $tree = Arr::undot(array_flip($properties));
 
         // Reset each path as a whole, unless something inside it is excepted,
         // in which case we go one level deeper and check its children...
-        while ($paths) {
-            $path = array_shift($paths);
+        $keysToReset = [];
+        for ($i = 0; $i < count($paths); $i++) {
+            $path = $paths[$i];
 
-            $value = data_get($state, $path);
+            // Only look inside when something in there is excepted...
+            if (is_array(Arr::get($tree, $path))) {
+                $nested = collect($properties)
+                    ->filter(fn ($property) => Str::startsWith($property, "{$path}."))
+                    ->map(fn ($property) => Str::after($property, "{$path}."))
+                    ->all();
 
-            // "form.title" becomes "title" when we are on "form"...
-            $nested = collect(is_scalar($value) ? [] : $properties)
-                ->filter(fn ($property) => Str::startsWith($property, "{$path}."))
-                ->map(fn ($property) => Str::after($property, "{$path}."))
-                ->all();
+                $value = data_get($state, $path);
 
-            // A form knows its own defaults, so let it handle its own paths...
-            if ($nested && $value instanceof Form) {
-                $value->resetExcept($nested);
+                // A form knows its own defaults, so let it handle its own paths...
+                if ($value instanceof Form) {
+                    $value->resetExcept($nested);
 
-                continue;
-            }
+                    continue;
+                }
 
-            if (is_array($value) && Arr::hasAny($value, $nested)) {
-                $children = array_keys(Arr::prependKeysWith($value, "{$path}."));
+                if (is_array($value) && Arr::hasAny($value, $nested)) {
+                    $children = array_keys(Arr::prependKeysWith($value, "{$path}."));
 
-                array_push($paths, ...array_diff($children, $properties));
+                    array_push($paths, ...array_diff($children, $properties));
 
-                continue;
+                    continue;
+                }
             }
 
             $keysToReset[] = $path;
@@ -163,12 +166,9 @@ trait InteractsWithProperties
 
         $keysToForget->each(fn ($key) => data_forget($this, $key));
 
-        // Passing an empty array to reset() would reset everything...
-        if ($keysToReset->isEmpty()) {
-            return;
+        if ($keysToReset->isNotEmpty()) {
+            $this->reset($keysToReset->all());
         }
-
-        $this->reset($keysToReset->all());
     }
 
     public function pull($properties = null)
