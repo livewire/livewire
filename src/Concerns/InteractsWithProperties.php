@@ -4,6 +4,7 @@ namespace Livewire\Concerns;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 use Livewire\Drawer\Utils;
 use Livewire\Form;
 
@@ -135,8 +136,8 @@ trait InteractsWithProperties
 
             // "form.title" becomes "title" when we are on "form"...
             $nested = collect(is_scalar($value) ? [] : $properties)
-                ->filter(fn ($property) => str($property)->startsWith("{$path}."))
-                ->map(fn ($property) => str($property)->after("{$path}."))
+                ->filter(fn ($property) => Str::startsWith($property, "{$path}."))
+                ->map(fn ($property) => Str::after($property, "{$path}."))
                 ->all();
 
             // A form knows its own defaults, so let it handle its own paths...
@@ -146,7 +147,7 @@ trait InteractsWithProperties
                 continue;
             }
 
-            if ($nested && is_array($value) && Arr::hasAny($value, $nested)) {
+            if (is_array($value) && Arr::hasAny($value, $nested)) {
                 $children = array_keys(Arr::prependKeysWith($value, "{$path}."));
 
                 array_push($paths, ...array_diff($children, $properties));
