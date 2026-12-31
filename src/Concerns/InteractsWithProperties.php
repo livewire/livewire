@@ -115,6 +115,16 @@ trait InteractsWithProperties
 
         $resettable = $this->all();
 
+        $paths = array_values(array_diff(array_keys($resettable), $properties));
+
+        if (! array_filter($properties, fn ($property) => str_contains($property, '.'))) {
+            if ($paths !== []) {
+                $this->reset($paths);
+            }
+
+            return;
+        }
+
         $defaults = ($this instanceof Form 
             ? new static($this->getComponent(), $this->getPropertyName()) 
             : new static
@@ -122,7 +132,6 @@ trait InteractsWithProperties
 
         // Current values, plus any default keys that have since been removed...
         $state = array_replace_recursive($defaults, $resettable);
-        $paths = array_values(array_diff(array_keys($resettable), $properties));
 
         // "form.title" becomes ['form' => ['title' => ...]]...
         $tree = Arr::undot(array_flip($properties));
