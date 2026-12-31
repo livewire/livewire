@@ -85,18 +85,18 @@ class PayloadGuardsUnitTest extends TestCase
 
         $component = Livewire::test(new class extends Component {
             public static $updatedRan = false;
-
-            public $name = '';
+            public string $name = '';
 
             public function updatedName()
             {
                 static::$updatedRan = true;
             }
 
-            public function render()
-            {
-                return '<div></div>';
-            }
+            public function saveDraft() {}
+
+            public function refreshPreview() {}
+
+            public function render() { return '<div></div>'; }
         });
 
         try {
@@ -108,8 +108,8 @@ class PayloadGuardsUnitTest extends TestCase
                             'snapshot' => json_encode($component->snapshot),
                             'updates' => ['name' => 'changed'],
                             'calls' => [
-                                ['method' => '$refresh', 'params' => [], 'metadata' => []],
-                                ['method' => '$refresh', 'params' => [], 'metadata' => []],
+                                ['method' => 'saveDraft', 'params' => [], 'metadata' => []],
+                                ['method' => 'refreshPreview', 'params' => [], 'metadata' => []],
                             ],
                         ],
                     ],
