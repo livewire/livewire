@@ -4,6 +4,7 @@ namespace Livewire\Concerns;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 use Livewire\Drawer\Utils;
 use Livewire\Form;
 
@@ -109,13 +110,74 @@ trait InteractsWithProperties
             $properties = $properties[0];
         }
 
-        $keysToReset = array_diff(array_keys($this->all()), $properties);
+        // A trailing wildcard means the same thing as its parent...
+        $properties = preg_replace('/\.\*$/', '', $properties);
 
-        if($keysToReset === []) {
+        $resettable = $this->all();
+
+        $paths = array_values(
+            array_diff(array_keys($resettable), $properties)
+        );
+
+        if (! array_filter($properties, fn ($property) => Utils::containsDots($property))) {
+            if ($paths) $this->reset($paths);
+
             return;
         }
 
-        $this->reset($keysToReset);
+        $defaults = ($this instanceof Form 
+            ? new static($this->getComponent(), $this->getPropertyName()) 
+            : new static
+        )->all();
+
+        // Current values, plus any default keys that have since been removed...
+        $source = array_replace_recursive($defaults, $resettable);
+
+        // "form.title" becomes ['form' => ['title' => ...]]...
+        $excluded = Arr::undot(array_flip($properties));
+
+        // Reset each path as a whole, unless something inside it is excepted,
+        // in which case we go one level deeper and check its children...
+        $keysToReset = [];
+        for ($i = 0; $i < count($paths); $i++) {
+            $path = $paths[$i];
+
+            // Only look inside when something in there is excepted...
+            if (is_array(Arr::get($excluded, $path))) {
+                $nested = collect($properties)
+                    ->filter(fn ($property) => Str::startsWith($property, "{$path}."))
+                    ->map(fn ($property) => Str::after($property, "{$path}."))
+                    ->all();
+
+                $value = data_get($source, $path);
+
+                // A form knows its own defaults, so let it handle its own paths...
+                if ($value instanceof Form) {
+                    $value->resetExcept($nested);
+
+                    continue;
+                }
+
+                if (is_array($value) && Arr::hasAny($value, $nested)) {
+                    $children = array_keys(Arr::prependKeysWith($value, "{$path}."));
+
+                    array_push($paths, ...array_diff($children, $properties));
+
+                    continue;
+                }
+            }
+
+            $keysToReset[] = $path;
+        }
+
+        // Keys without a default were added at runtime, so they are removed...
+        [$keysToReset, $keysToForget] = collect($keysToReset)->partition(fn ($key) => Arr::has($defaults, $key));
+
+        $keysToForget->each(fn ($key) => data_forget($this, $key));
+
+        if ($keysToReset->isNotEmpty()) {
+            $this->reset($keysToReset->all());
+        }
     }
 
     public function pull($properties = null)
