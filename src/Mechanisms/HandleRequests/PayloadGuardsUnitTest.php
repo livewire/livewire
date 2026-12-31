@@ -79,6 +79,48 @@ class PayloadGuardsUnitTest extends TestCase
             ]);
     }
 
+    public function test_rejects_too_many_calls_before_applying_updates()
+    {
+        config()->set('livewire.payload.max_calls', 1);
+
+        $component = Livewire::test(new class extends Component {
+            public static $updatedRan = false;
+
+            public $name = '';
+
+            public function updatedName()
+            {
+                static::$updatedRan = true;
+            }
+
+            public function render()
+            {
+                return '<div></div>';
+            }
+        });
+
+        try {
+            $this->withoutExceptionHandling()
+                ->withHeaders(['X-Livewire' => 'true'])
+                ->postJson(EndpointResolver::updatePath(), [
+                    'components' => [
+                        [
+                            'snapshot' => json_encode($component->snapshot),
+                            'updates' => ['name' => 'changed'],
+                            'calls' => [
+                                ['method' => '$refresh', 'params' => [], 'metadata' => []],
+                                ['method' => '$refresh', 'params' => [], 'metadata' => []],
+                            ],
+                        ],
+                    ],
+                ]);
+
+            $this->fail('Expected TooManyCallsException was not thrown.');
+        } catch (TooManyCallsException) {
+            $this->assertFalse($component->instance()::$updatedRan);
+        }
+    }
+
     public function test_allows_components_within_limit()
     {
         config()->set('livewire.payload.max_components', 10);

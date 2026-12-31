@@ -208,6 +208,12 @@ class HandleComponents extends Mechanism
             }
         }
 
+        $maxCalls = config('livewire.payload.max_calls');
+
+        if ($maxCalls !== null && count($calls) > $maxCalls) {
+            throw new TooManyCallsException(count($calls), $maxCalls);
+        }
+
         $data = $snapshot['data'];
         $memo = $snapshot['memo'];
 
@@ -539,12 +545,6 @@ class HandleComponents extends Mechanism
 
     protected function callMethods($root, $calls, $componentContext)
     {
-        $maxCalls = config('livewire.payload.max_calls');
-
-        if ($maxCalls !== null && count($calls) > $maxCalls) {
-            throw new TooManyCallsException(count($calls), $maxCalls);
-        }
-
         $returns = [];
         $shouldSkipRender = $this->shouldSkipRenderAfterCalls($root, $calls);
 
