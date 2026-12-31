@@ -115,12 +115,12 @@ trait InteractsWithProperties
 
         $resettable = $this->all();
 
-        $paths = array_values(array_diff(array_keys($resettable), $properties));
+        $paths = array_values(
+            array_diff(array_keys($resettable), $properties)
+        );
 
-        if (! array_filter($properties, fn ($property) => str_contains($property, '.'))) {
-            if ($paths !== []) {
-                $this->reset($paths);
-            }
+        if (! array_filter($properties, fn ($property) => Utils::containsDots($property))) {
+            if ($paths) $this->reset($paths);
 
             return;
         }
@@ -131,10 +131,10 @@ trait InteractsWithProperties
         )->all();
 
         // Current values, plus any default keys that have since been removed...
-        $state = array_replace_recursive($defaults, $resettable);
+        $source = array_replace_recursive($defaults, $resettable);
 
         // "form.title" becomes ['form' => ['title' => ...]]...
-        $tree = Arr::undot(array_flip($properties));
+        $excluded = Arr::undot(array_flip($properties));
 
         // Reset each path as a whole, unless something inside it is excepted,
         // in which case we go one level deeper and check its children...
@@ -143,13 +143,13 @@ trait InteractsWithProperties
             $path = $paths[$i];
 
             // Only look inside when something in there is excepted...
-            if (is_array(Arr::get($tree, $path))) {
+            if (is_array(Arr::get($excluded, $path))) {
                 $nested = collect($properties)
                     ->filter(fn ($property) => Str::startsWith($property, "{$path}."))
                     ->map(fn ($property) => Str::after($property, "{$path}."))
                     ->all();
 
-                $value = data_get($state, $path);
+                $value = data_get($source, $path);
 
                 // A form knows its own defaults, so let it handle its own paths...
                 if ($value instanceof Form) {
