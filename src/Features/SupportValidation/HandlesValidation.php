@@ -313,8 +313,14 @@ trait HandlesValidation
             $e->validator->errors()->merge($cumulativeErrors);
 
             // The component and a form can both fail the same field (e.g. "form.title"),
-            // and "array_merge" would replace one set of failed rules with the other...
-            invade($e->validator)->failedRules = array_replace_recursive($cumulativeFailedRules, $e->validator->failed());
+            // so merge them per rule name, keeping each rule's parameters intact...
+            $failedRules = $cumulativeFailedRules;
+
+            foreach ($e->validator->failed() as $attribute => $rules) {
+                $failedRules[$attribute] = array_replace($failedRules[$attribute] ?? [], $rules);
+            }
+
+            invade($e->validator)->failedRules = $failedRules;
 
             throw $e;
         }

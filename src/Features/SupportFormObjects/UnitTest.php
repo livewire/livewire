@@ -776,9 +776,14 @@ class UnitTest extends \Tests\TestCase
     function test_component_and_form_object_failed_rules_for_the_same_field_are_both_kept()
     {
         Livewire::test(new class extends TestComponent {
-            public PostFormWithAlphaNumRule $form;
+            public PostFormStub $form;
 
-            protected $rules = ['form.title' => 'min:5'];
+            protected $rules = ['form.title' => 'min:5|in:foo'];
+
+            function boot()
+            {
+                $this->form->addRulesFromOutside(['title' => 'alpha_num|in:bar,baz']);
+            }
 
             function save()
             {
@@ -787,7 +792,10 @@ class UnitTest extends \Tests\TestCase
         })
         ->set('form.title', 'a b')
         ->call('save')
-        ->assertHasErrors(['form.title' => ['min', 'alpha_num']])
+        ->tap(fn ($component) => $this->assertEquals(
+            ['AlphaNum' => [], 'Min' => ['5'], 'In' => ['foo']],
+            $component->failedRules()['form.title'],
+        ))
         ;
     }
 
@@ -1467,13 +1475,6 @@ class PostFormValidateWithInterceptStub extends Form
             });
         });
     }
-}
-
-class PostFormWithAlphaNumRule extends Form
-{
-    public $title = '';
-
-    protected $rules = ['title' => 'alpha_num'];
 }
 
 class PostFormRuleAttributeStub extends Form
