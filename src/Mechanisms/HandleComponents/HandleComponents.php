@@ -89,8 +89,7 @@ class HandleComponents extends Mechanism
         $componentParams = [];
         $htmlAttributes = [];
 
-        // Get component's properties and mount method parameters
-        $componentProperties = Utils::getPublicPropertiesDefinedOnSubclass($component);
+        // Get component's mount method parameters
         $mountParams = $this->getMountMethodParameters($component);
 
         foreach ($params as $key => $value) {
@@ -108,7 +107,7 @@ class HandleComponents extends Mechanism
 
             // Check if this maps to a component property or mount param
             elseif (
-                array_key_exists($processedKey, $componentProperties)
+                Utils::hasPublicPropertyDefinedOnSubclass($component, $processedKey)
                 || in_array($processedKey, $mountParams)
                 || is_numeric($key) // if the key is numeric, it's likely a mount parameter...
             ) {
@@ -451,7 +450,7 @@ class HandleComponents extends Mechanism
         $finish = trigger('update', $component, $path, $value);
 
         // Ensure that it's a public property, not on the base class first...
-        if (! in_array($property, array_keys(Utils::getPublicPropertiesDefinedOnSubclass($component)))) {
+        if (! Utils::hasPublicPropertyDefinedOnSubclass($component, $property)) {
             throw new PublicPropertyNotFoundException($property, $component->getName());
         }
 
