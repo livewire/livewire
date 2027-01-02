@@ -755,6 +755,41 @@ class UnitTest extends \Tests\TestCase
         $this->assertSame(2, PostFormWithCountedRules::$rulesCalls);
     }
 
+    function test_form_object_failed_rules_are_kept_when_component_validation_also_fails()
+    {
+        Livewire::test(new class extends TestComponent {
+            public PostFormRuleAttributeStub $form;
+
+            #[Validate('required')]
+            public $username = '';
+
+            function save()
+            {
+                $this->validate();
+            }
+        })
+        ->call('save')
+        ->assertHasErrors(['username' => 'required', 'form.title' => 'required', 'form.content' => 'required'])
+        ;
+    }
+
+    function test_failed_rules_are_kept_when_multiple_form_objects_fail_validation()
+    {
+        Livewire::test(new class extends TestComponent {
+            public PostFormValidateStub $first;
+
+            public PostFormValidateStub $second;
+
+            function save()
+            {
+                $this->validate();
+            }
+        })
+        ->call('save')
+        ->assertHasErrors(['first.title' => 'required', 'second.title' => 'required'])
+        ;
+    }
+
     function test_form_object_validation_wont_run_if_rules_are_passed_into_validate()
     {
         PostFormWithCountedRules::$rulesCalls = 0;
