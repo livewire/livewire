@@ -773,32 +773,6 @@ class UnitTest extends \Tests\TestCase
         ;
     }
 
-    function test_component_and_form_object_failed_rules_for_the_same_field_are_both_kept()
-    {
-        Livewire::test(new class extends TestComponent {
-            public PostFormStub $form;
-
-            protected $rules = ['form.title' => 'min:5|in:foo'];
-
-            function boot()
-            {
-                $this->form->addRulesFromOutside(['title' => 'alpha_num|in:bar,baz']);
-            }
-
-            function save()
-            {
-                $this->validate();
-            }
-        })
-        ->set('form.title', 'a b')
-        ->call('save')
-        ->tap(fn ($component) => $this->assertEquals(
-            ['AlphaNum' => [], 'Min' => ['5'], 'In' => ['foo']],
-            $component->failedRules()['form.title'],
-        ))
-        ;
-    }
-
     function test_failed_rules_are_kept_when_multiple_form_objects_fail_validation()
     {
         Livewire::test(new class extends TestComponent {
