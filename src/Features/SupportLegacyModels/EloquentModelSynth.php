@@ -121,6 +121,15 @@ class EloquentModelSynth extends Synth implements ArrayShapedSynth
 
     public function get(&$target, $key)
     {
+        // Only read what the model already holds: its attributes and the
+        // relations that are already loaded...
+        if (! array_key_exists($key, $target->getAttributes())
+            && ! $target->relationLoaded($key)
+            && $target->isRelation($key)
+        ) {
+            return null;
+        }
+
         return $target->$key;
     }
 

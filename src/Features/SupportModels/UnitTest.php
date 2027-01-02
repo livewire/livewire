@@ -715,6 +715,30 @@ class UnitTest extends \Tests\TestCase
         ->assertSee('Second-0');
     }
 
+    public function test_a_nested_update_path_only_reads_through_synths()
+    {
+        foreach (['article.touched.x', '{last}.touched.x'] as $path) {
+            ArticleWithMethod::$calls = 0;
+
+            try {
+                Livewire::test(ArticleWithMethodComponent::class)->set($path, 'foo');
+            } catch (\Throwable $e) {}
+
+            $this->assertSame(0, ArticleWithMethod::$calls, $path);
+        }
+    }
+
+    public function test_removing_an_upload_only_reads_through_synths()
+    {
+        ArticleWithMethod::$calls = 0;
+
+        try {
+            Livewire::test(ArticleWithMethodComponent::class)->call('_removeUpload', 'article.touched', 'foo');
+        } catch (\Throwable $e) {}
+
+        $this->assertSame(0, ArticleWithMethod::$calls);
+    }
+
     protected function resetMutableArticles()
     {
         // Reset the table as these tests modify or delete its rows...
@@ -813,6 +837,41 @@ class ExtendedArticle extends Article
 class RouteModelBindingComponent extends \Livewire\Component
 {
     public Article $article;
+
+    public function render()
+    {
+        return '<div>{{ $article->title }}</div>';
+    }
+}
+
+class ArticleWithMethod extends Model
+{
+    use Sushi;
+
+    public static $calls = 0;
+
+    protected $rows = [
+        ['title' => 'First'],
+    ];
+
+    public function touched()
+    {
+        static::$calls++;
+
+        return $this;
+    }
+}
+
+class ArticleWithMethodComponent extends \Livewire\Component
+{
+    use \Livewire\WithFileUploads;
+
+    public ArticleWithMethod $article;
+
+    public function mount()
+    {
+        $this->article = ArticleWithMethod::first();
+    }
 
     public function render()
     {

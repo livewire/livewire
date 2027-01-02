@@ -127,6 +127,7 @@ class BrowserTest extends \Tests\BrowserTestCase
             Route::get('/no-javascript', fn () => '<div dusk="no-javascript-side">No javascript side triggered.</div>')
                 ->middleware('web')->name('no-javascript');
             Route::get('/page-with-link-to-an-error-page', PageWithLinkToAnErrorPage::class)->middleware('web');
+            Route::get('/plain-text', fn () => response('<b dusk="bold">Plain</b>')->header('Content-Type', 'text/plain'))->middleware('web');
         };
     }
 
@@ -1822,6 +1823,19 @@ class BrowserTest extends \Tests\BrowserTestCase
         });
     }
 
+    public function test_a_navigate_link_to_a_plain_text_response_is_loaded_by_the_browser()
+    {
+        $this->browse(function (Browser $browser) {
+            $browser
+                ->visit('/first')
+                ->waitForText('On first')
+                ->click('@link.to.plain.text')
+                ->waitForLocation('/plain-text')
+                ->waitForText('<b dusk="bold">Plain</b>')
+                ->assertMissing('@bold');
+        });
+    }
+
     public function test_data_current_is_automatically_added_to_wire_navigate_links()
     {
         $this->browse(function ($browser) {
@@ -2031,6 +2045,7 @@ class FirstPage extends Component
             <button type="button" wire:click="redirectToPageTwoUsingNavigate" dusk="redirect.to.second">Redirect to second page</button>
             <a href="/redirect-to-second" wire:navigate dusk="redirect.to.second.link">Redirect to second page from link</a>
             <button type="button" wire:click="redirectToPageTwoUsingNavigateAndDestroyingSession" dusk="redirect.to.second.and.destroy.session">Redirect to second page and destroy session</button>
+            <a href="/plain-text" wire:navigate dusk="link.to.plain.text">Plain text</a>
 
             <a href="/first" wire:navigate dusk="link.to.first.no.wire.current">First (no wire:current)</a>
             <a href="/second" wire:navigate dusk="link.to.second.no.wire.current">Second (no wire:current)</a>

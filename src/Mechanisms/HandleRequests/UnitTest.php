@@ -308,6 +308,18 @@ class UnitTest extends TestCase
             ->post(EndpointResolver::updatePath(), ['components' => []]);
 
         $response->assertNotFound();
+
+        $snapshotJson = json_encode(Livewire::test(new class extends TestComponent { public $foo = ''; })->snapshot);
+
+        $response = $this->call(
+            'POST',
+            EndpointResolver::updatePath().'?'.http_build_query(['components' => [[
+                'snapshot' => $snapshotJson, 'updates' => ['foo' => 'bar'], 'calls' => [['method' => '$refresh', 'params' => [0]]],
+            ]]]),
+            server: ['HTTP_X_LIVEWIRE' => 'true', 'CONTENT_TYPE' => 'multipart/form-data; boundary=b/json'],
+        );
+
+        $response->assertNotFound();
     }
 
     public function test_update_endpoint_returns_404_without_either_required_header(): void

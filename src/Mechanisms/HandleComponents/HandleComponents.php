@@ -200,6 +200,7 @@ class HandleComponents extends Mechanism
             if (! is_array($call)
                 || ! is_string($call['method'] ?? null)
                 || ! is_array($call['params'] ?? null)
+                || ! Utils::hasUnambiguousParameterKeys($call['params'])
             ) {
                 if (config('app.debug')) throw new \InvalidArgumentException('Invalid Livewire call structure: each call must contain [method] (string) and [params] (array).');
 
@@ -578,8 +579,8 @@ class HandleComponents extends Mechanism
 
             $methods = Utils::getPublicMethodsDefinedBySubClass($root);
 
-            // Also remove "render" from the list...
-            $methods =  array_values(array_diff($methods, ['render']));
+            // Also remove "render" and "with" from the list...
+            $methods =  array_values(array_diff($methods, ['render', 'with']));
 
             // @todo: put this in a better place:
             $methods[] = '__dispatch';

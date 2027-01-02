@@ -6,6 +6,7 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\Http\UploadedFile;
 use Livewire\Attributes\Renderless;
 use Livewire\Facades\GenerateSignedUploadUrlFacade;
+use Livewire\Mechanisms\HandleSynths\HandleSynths;
 
 trait WithFileUploads
 {
@@ -49,7 +50,7 @@ trait WithFileUploads
             $this->dispatch('upload:finished', name: $name, tmpFilenames: collect($file)->map->getFilename()->toArray())->self();
 
             if ($append) {
-                $existing = $this->getPropertyValue($name);
+                $existing = app(HandleSynths::class)->getFromPath($this, $name);
                 if ($existing instanceof \Illuminate\Support\Collection) {
                     $file = $existing->merge($file);
                 } elseif (is_array($existing)) {
@@ -62,7 +63,7 @@ trait WithFileUploads
 
             // If the property is an array, but the upload ISNT set to "multiple"
             // then APPEND the upload to the array, rather than replacing it.
-            if (is_array($value = $this->getPropertyValue($name))) {
+            if (is_array($value = app(HandleSynths::class)->getFromPath($this, $name))) {
                 $file = array_merge($value, [$file]);
             }
         }
@@ -98,7 +99,7 @@ trait WithFileUploads
 
     function _removeUpload($name, $tmpFilename)
     {
-        $uploads = $this->getPropertyValue($name);
+        $uploads = app(HandleSynths::class)->getFromPath($this, $name);
 
         $isCollection = $uploads instanceof \Illuminate\Support\Collection;
 

@@ -72,6 +72,20 @@ class ModelAttributesCanBeBoundDirectlyUnitTest extends \Tests\TestCase
             ->assertSetStrict('model.id', null);
     }
 
+    public function test_a_nested_update_path_only_reads_what_the_model_holds()
+    {
+        $model = ModelForAttributeBinding::create(['id' => 1, 'title' => 'foo']);
+
+        ModelForAttributeBinding::$calls = 0;
+
+        try {
+            Livewire::test(ComponentWithModelProperty::class, ['model' => $model])
+                ->set('model.touched.x', 'foo');
+        } catch (\Throwable $e) {}
+
+        $this->assertSame(0, ModelForAttributeBinding::$calls);
+    }
+
     public function test_an_eloquent_models_meta_cannot_be_hijacked_by_tampering_with_data()
     {
         $this->expectException(CorruptComponentPayloadException::class);
@@ -109,6 +123,15 @@ class ModelForAttributeBinding extends Model
 {
     protected $connection = 'testbench';
     protected $guarded = [];
+
+    public static $calls = 0;
+
+    public function touched()
+    {
+        static::$calls++;
+
+        return $this;
+    }
 }
 
 class ComponentWithModelProperty extends TestComponent

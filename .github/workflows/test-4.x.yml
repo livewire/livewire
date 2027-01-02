@@ -144,6 +144,12 @@ jobs:
       - name: Install Composer dependencies
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update --dev
+          # Keep legacy Laravel installable for compatibility tests, while retaining audit reports.
+          composer config --json policy.advisories.ignore '{"laravel/framework":{"constraint":"<12","on-audit":false,"reason":"Legacy Laravel compatibility tests only."}}'
+          if [ "${{ matrix.laravel }}" = "10.*" ]; then
+            composer config --json --merge policy.advisories.ignore '{"nesbot/carbon":{"constraint":"2.73.0","on-audit":false,"reason":"Laravel 10 compatibility tests only."}}'
+            composer config --json --merge policy.advisories.ignore '{"laravel/serializable-closure":{"constraint":"1.3.7","on-audit":false,"reason":"Laravel 10 compatibility tests only."}}'
+          fi
           composer update --prefer-stable --no-interaction
 
       - name: Download built assets
@@ -211,6 +217,12 @@ jobs:
       - name: Install Composer dependencies
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update --dev
+          # Keep legacy Laravel installable for compatibility tests, while retaining audit reports.
+          composer config --json policy.advisories.ignore '{"laravel/framework":{"constraint":"<12","on-audit":false,"reason":"Legacy Laravel compatibility tests only."}}'
+          if [ "${{ matrix.laravel }}" = "10.*" ]; then
+            composer config --json --merge policy.advisories.ignore '{"nesbot/carbon":{"constraint":"2.73.0","on-audit":false,"reason":"Laravel 10 compatibility tests only."}}'
+            composer config --json --merge policy.advisories.ignore '{"laravel/serializable-closure":{"constraint":"1.3.7","on-audit":false,"reason":"Laravel 10 compatibility tests only."}}'
+          fi
           composer update --prefer-stable --no-interaction
 
       - name: Download built assets
@@ -288,6 +300,12 @@ jobs:
       - name: Install Composer dependencies
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update --dev
+          # Keep legacy Laravel installable for compatibility tests, while retaining audit reports.
+          composer config --json policy.advisories.ignore '{"laravel/framework":{"constraint":"<12","on-audit":false,"reason":"Legacy Laravel compatibility tests only."}}'
+          if [ "${{ matrix.laravel }}" = "10.*" ]; then
+            composer config --json --merge policy.advisories.ignore '{"nesbot/carbon":{"constraint":"2.73.0","on-audit":false,"reason":"Laravel 10 compatibility tests only."}}'
+            composer config --json --merge policy.advisories.ignore '{"laravel/serializable-closure":{"constraint":"1.3.7","on-audit":false,"reason":"Laravel 10 compatibility tests only."}}'
+          fi
           composer update --prefer-stable --no-interaction
 
       - name: Download built assets

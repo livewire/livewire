@@ -3,6 +3,7 @@
 namespace Livewire\Features\SupportLazyLoading;
 
 use Livewire\Features\SupportLifecycleHooks\SupportLifecycleHooks;
+use Livewire\Mechanisms\HandleComponents\Checksum;
 use Livewire\Mechanisms\HandleComponents\ComponentContext;
 use Livewire\Mechanisms\HandleComponents\CorruptComponentPayloadException;
 use Livewire\Mechanisms\HandleComponents\ViewContext;
@@ -120,8 +121,16 @@ class SupportLazyLoading extends ComponentHook
         $this->storeSet('isLazyLoadHydrating', true);
     }
 
+    // A placeholder hasn't been mounted yet, so nothing but loading it may run...
+    function update($propertyName, $fullPath, $newValue)
+    {
+        $this->ensureLoadedUnlessLoading();
+    }
+
     function dehydrate($context)
     {
+        $this->ensureLoadedUnlessLoading();
+
         if ($this->storeGet('isLazyLoadMounting') === true) {
             $context->addMemo('lazyLoaded', false);
             $context->addMemo('lazyIsolated', $this->storeGet('isLazyIsolated'));
@@ -136,7 +145,11 @@ class SupportLazyLoading extends ComponentHook
     // Resume a deferred lazy load once the browser requests it.
     function call($method, $params, $returnEarly)
     {
-        if ($method !== '__lazyLoad') return;
+        if ($method !== '__lazyLoad') {
+            $this->ensureLoadedUnlessLoading();
+
+            return;
+        }
 
         // Ignore repeat calls after the component has already been loaded.
         if ($this->storeGet('isLazyLoadAlreadyLoaded') === true) {
@@ -154,7 +167,18 @@ class SupportLazyLoading extends ComponentHook
 
         $this->callMountLifecycleMethod($mountParams);
 
+        $this->storeSet('isLazyLoadResumed', true);
+
         $returnEarly();
+    }
+
+    protected function ensureLoadedUnlessLoading()
+    {
+        if ($this->storeGet('isLazyLoadHydrating') !== true) return;
+
+        if ($this->storeGet('isLazyLoadResumed') === true) return;
+
+        throw new CorruptComponentPayloadException;
     }
 
     // Render the placeholder and capture the mount params for the resume request.
@@ -168,6 +192,7 @@ class SupportLazyLoading extends ComponentHook
 
         // Remember which component these params belong to.
         $container->forComponent = $this->component->getName();
+        $container->forId = $this->component->getId();
 
         $context = new ComponentContext($container, mounting: true);
 
@@ -233,6 +258,15 @@ class SupportLazyLoading extends ComponentHook
 
         $this->registerContainerComponent();
 
+        // Only this component's own params may load it, so check before any other hooks see them...
+        if (! is_array($snapshot)) throw new CorruptComponentPayloadException;
+
+        Checksum::verify($snapshot);
+
+        if (($snapshot['data']['forId'] ?? null) !== $this->component->getId()) {
+            throw new CorruptComponentPayloadException;
+        }
+
         [ $container ] = app('livewire')->fromSnapshot($snapshot);
 
         if ($container->forComponent !== $this->component->getName()) {
@@ -257,6 +291,7 @@ class SupportLazyLoading extends ComponentHook
         app('livewire')->component(static::MOUNT_PARAMS_CONTAINER, new class extends Component {
             public $forMount;
             public $forComponent;
+            public $forId;
         });
     }
 }

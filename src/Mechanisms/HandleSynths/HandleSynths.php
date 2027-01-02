@@ -139,7 +139,7 @@ class HandleSynths extends Mechanism
 
         // If we don't, let's check to see if it's a typed property and fetch the synth that way...
         $parent = str($path)->contains('.')
-            ? data_get($context->component, str($path)->beforeLast('.')->toString())
+            ? $this->getFromPath($context->component, str($path)->beforeLast('.')->toString())
             : $context->component;
 
         $childKey = str($path)->afterLast('.');
@@ -157,6 +157,29 @@ class HandleSynths extends Mechanism
         }
 
         return $value;
+    }
+
+    // Read a dot path that came from the browser. It starts at a public
+    // property and steps through each value's synth, like an update does...
+    public function getFromPath($component, $path)
+    {
+        $segments = explode('.', $path);
+
+        $properties = $component->all();
+
+        if (! array_key_exists($property = array_shift($segments), $properties)) return null;
+
+        $target = $properties[$property];
+
+        $context = new ComponentContext($component);
+
+        foreach ($segments as $segment) {
+            if (! is_array($target) && ! is_object($target)) return null;
+
+            $target = $this->resolve($target, $context, $path)->get($target, $segment);
+        }
+
+        return $target;
     }
 
     public function find($keyOrTarget, $component): ?Synth
@@ -232,11 +255,25 @@ class HandleSynths extends Mechanism
         [$data, $meta] = Utils::isSyntheticTuple($raw) ? $raw : [$raw, null];
 
         if ($path !== '') {
+            // Only synths that hydrate their children keep child meta in their data...
+            if ($meta && ! $this->hydratesChildren($meta['s'] ?? null)) return null;
+
             $value = $data[$first] ?? null;
 
             return $this->getMetaForPath($value, implode('.', $segments));
         }
 
         return $meta;
+    }
+
+    protected function hydratesChildren($key)
+    {
+        foreach ($this->synthesizers as $synth) {
+            if ($synth::getKey() === $key) {
+                return (new \ReflectionMethod($synth, 'hydrate'))->getNumberOfParameters() >= 3;
+            }
+        }
+
+        return false;
     }
 }

@@ -18,6 +18,12 @@ class SupportEvents extends ComponentHook
         if ($method === '__dispatch') {
             [$name, $params] = $params;
 
+            if (! is_array($params) || ! Utils::hasUnambiguousParameterKeys($params)) {
+                if (config('app.debug')) throw new \InvalidArgumentException('Invalid Livewire event parameters: expected a list or named parameters.');
+
+                abort(404);
+            }
+
             $names = static::getListenerEventNames($this->component);
 
             if (! in_array($name, $names)) {
@@ -36,11 +42,13 @@ class SupportEvents extends ComponentHook
             // Run any authorization checks on the listener method since
             // its normal "call" hook doesn't get run when the method
             // is called as an event listener...
-            $this->component->getAttributes()
+            $authorized = $this->component->getAttributes()
                 ->filter(fn ($i) => $i instanceof BaseAuthorize)
                 ->filter(fn ($i) => $i->getName() === $method)
                 ->filter(fn ($i) => $i->getLevel() === AttributeLevel::METHOD)
-                ->each(fn ($i) => $i->call($params));
+                ->every(fn ($i) => $i->call($params));
+
+            if (! $authorized) return $returnEarly();
 
             $returnEarly(
                 wrap($this->component)->$method(...$params)
